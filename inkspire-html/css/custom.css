@@ -1,0 +1,30 @@
+.dropdown-menu {
+    position: absolute;
+    color: #333; 
+    padding: 10px 20px; 
+    display: none; 
+    text-decoration: none; 
+    margin-top: 5px;
+    transition: background-color 0.3s; 
+    border-radius: 10px;
+    transform: translateX(-25%);
+    margin-top: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+#shop-button {
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) translateX(-25%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(-25%);
+    }
+  }
+
+  

@@ -1,0 +1,44 @@
+.icon-hover:hover {
+    border-color: #3b71ca !important;
+    background-color: white !important;
+    color: #3b71ca !important;
+  }
+  
+  .icon-hover:hover i {
+    color: #3b71ca !important;
+  }
+
+  a.btn {
+    padding: 8px 35px;
+    outline: none;
+    border: none;
+    text-transform: uppercase;
+}
+
+a.btn.btn-warning.shadow-0,
+a.btn.btn-primary.shadow-0 {
+  padding: 8px 35px;
+  outline: none;
+  border: none;
+  color: #ffffff;
+  background: #f89cab;
+  text-transform: uppercase;
+}
+
+a.btn.btn-warning.shadow-0:hover,
+a.btn.btn-primary.shadow-0:hover {
+    background: #ffffff; 
+    color: #f89cab; 
+    border: solid transparent;
+    border-color: #f89cab;
+}
+
+
+a.btn.btn-primary.shadow-0:hover .fa.fa-shopping-basket {
+    color: #f89cab; 
+}
+
+
+#ex1-tab-1{
+  background: #f89cab;
+}
