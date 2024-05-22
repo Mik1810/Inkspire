@@ -1,3 +1,5 @@
+USE Inkspire;
+
 -- Popolamento della tabella categoria
 INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli');
 
