@@ -1,0 +1,3 @@
+- Refactoring degli utenti all'interno dello schema del db: aggiunfere tabelle dei servizi e tabella generica degli utenti. Cosa può fare un utente è determinato dai servizi a cui ha accesso
+- Creazione dei controllori delle viste all'interno dell'applicazione
+- Refacotoring dell'html delle pagine per aggiungere i placeholder per il template engine
