@@ -14,6 +14,7 @@
 
     $config['auth'] = "true";
 
-    $session_json = json_encode($_SESSION);
-    echo "<script>console.log('Session: ' + JSON.parse('".$session_json."'));</script>";
+    //$session = json_encode($_SESSION);
+    //echo "<script>console.log('Session: ', $session);</script>";
+    echo print_r($_SESSION);
 ?>
