@@ -25,11 +25,30 @@ INSERT INTO promozione (prodotto, prezzo_nuovo) VALUES
 (3, 0.39);
 
 -- Popolamento della tabella utente
-INSERT INTO utente (email, password, nome, cognome) VALUES 
+INSERT INTO utente (email, password, nome, cognome) VALUES
+('admin@example.com', 'admin', 'Admin', 'Admin'),
 ('michael@example.com', 'password123', 'Michael', 'Piccirilli'),
 ('giulia@example.com', 'securepass', 'Giulia', 'Di Flamminio'),
 ('gea@example.com', '123456', 'Gea', 'Viozzi'),
 ('emanuele@example.com', 'password000', 'Emanuele', 'Scardecchia');
+
+-- Popolamento della tabella gruppo
+INSERT INTO gruppo (nome) VALUES ('Amministratore'), ('Utente');
+
+INSERT INTO utente_con_gruppo (id_utente, id_gruppo) VALUES
+(1, 1),
+(2, 2),
+(3, 2),
+(4, 2),
+(5, 2);
+
+INSERT INTO servizio (script) VALUES
+('admin_dashboard.php'),
+('ciao.php');
+
+INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
+(1, 1),
+(2, 2);
 
 -- Popolamento della tabella carrello
 INSERT INTO carrello (id_variante, id_utente, quantita, is_regalo) VALUES 
@@ -87,13 +106,8 @@ INSERT INTO preferiti (utente, prodotto) VALUES
 (2, 2),
 (3, 3);
 
--- Popolamento della tabella amministratore
-INSERT INTO amministratore (username, password) VALUES 
-('admin1', 'adminpass1'),
-('admin2', 'adminpass2');
-
 -- Popolamento della tabella richiesta_produzione
-INSERT INTO richiesta_produzione (amministratore, gravita) VALUES 
+INSERT INTO richiesta_produzione (id_amministratore, gravita) VALUES
 (1, 'Rosso'),
 (2, 'Giallo'),
 (2, 'Arancione');

@@ -4,7 +4,6 @@ USE Inkspire;
 
 DROP TABLE IF EXISTS `include`;
 DROP TABLE IF EXISTS richiesta_produzione;
-DROP TABLE IF EXISTS amministratore;
 DROP TABLE IF EXISTS recensione;
 DROP TABLE IF EXISTS ticket;
 DROP TABLE IF EXISTS problema;
@@ -19,6 +18,10 @@ DROP TABLE IF EXISTS indirizzo;
 DROP TABLE IF EXISTS carrello;
 DROP TABLE IF EXISTS promozione;
 DROP TABLE IF EXISTS variante;
+DROP TABLE IF EXISTS gruppo_con_servizio;
+DROP TABLE IF EXISTS servizio;
+DROP TABLE IF EXISTS utente_con_gruppo;
+DROP TABLE IF EXISTS gruppo;
 DROP TABLE IF EXISTS utente;
 DROP TABLE IF EXISTS prodotto;
 DROP TABLE IF EXISTS categoria;
@@ -61,12 +64,48 @@ CREATE TABLE promozione (
     prezzo_nuovo DECIMAL(10 , 2 ) UNSIGNED NOT NULL
 );
 
+-- Da qui parte la gestione degli utenti come la vuole il prof
+
 CREATE TABLE utente (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
     `password` VARCHAR(100) NOT NULL,
     nome VARCHAR(100) NOT NULL,
     cognome VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE gruppo (
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE utente_con_gruppo(
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_utente INTEGER UNSIGNED NOT NULL,
+    id_gruppo INTEGER UNSIGNED NOT NULL,
+    CONSTRAINT utente_con_gruppo_utente FOREIGN KEY (id_utente)
+        REFERENCES utente (id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT utente_con_gruppo_gruppo FOREIGN KEY (id_gruppo)
+        REFERENCES gruppo (id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE servizio (
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    script VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE gruppo_con_servizio (
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_gruppo INTEGER UNSIGNED NOT NULL,
+    id_servizio INTEGER UNSIGNED NOT NULL,
+    CONSTRAINT gruppo_con_servizio_gruppo FOREIGN KEY (id_gruppo)
+        REFERENCES gruppo (id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT gruppo_con_servizio_servizio FOREIGN KEY (id_servizio)
+        REFERENCES servizio (id)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 -- Relazione tra variante e utente
@@ -214,7 +253,7 @@ CREATE TABLE ticket (
 CREATE TABLE recensione (
 	id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     stelle INTEGER UNSIGNED NOT NULL,
-    commento VARCHAR(1024) DEFAULT "" NOT NULL, 
+    commento VARCHAR(1024) DEFAULT '' NOT NULL,
     /*
     Se non è presente un commento ma solo una valutazione con
 	le stelle, allora preferisco avere il commento settato di 
@@ -232,18 +271,13 @@ CREATE TABLE recensione (
 	CONSTRAINT stelle_check CHECK (stelle >= 1 AND stelle <= 5)
 );
 
-CREATE TABLE amministratore(
-	id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-	username VARCHAR(100) NOT NULL UNIQUE,
-    `password` VARCHAR(100) NOT NULL
-);
 
 CREATE TABLE richiesta_produzione (
 	id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    amministratore INTEGER UNSIGNED,
+    id_amministratore INTEGER UNSIGNED,
     data_emissione TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     gravita ENUM('Rosso', 'Arancione', 'Giallo') NOT NULL,
-    CONSTRAINT richiestaproduzione_amministratore FOREIGN KEY (amministratore)
+    CONSTRAINT richiestaproduzione_amministratore FOREIGN KEY (id_amministratore)
         REFERENCES amministratore (id)
         ON DELETE SET NULL ON UPDATE CASCADE
 );
@@ -312,7 +346,7 @@ DELIMITER ;
 /* 
 trigger per impedire di creare ordini con indirizzi null
 */
-DROP TRIGGER IF EXISTS before_insert_ordine_trigger
+DROP TRIGGER IF EXISTS before_insert_ordine_trigger;
 DELIMITER $$
 CREATE TRIGGER before_insert_ordine_trigger
 BEFORE INSERT ON ordine

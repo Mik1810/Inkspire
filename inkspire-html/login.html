@@ -28,7 +28,6 @@
 
   <!-- Custom styles for this template -->
   <link href="inkspire-html/css/style.css" rel="stylesheet" />
-  <link href="inkspire-html/css/login.css" rel="stylesheet" />
   <!-- responsive style -->
   <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
 
@@ -111,13 +110,13 @@
               <h3 class="mb-5">Sign in</h3>
               <form method="POST" action="ciao.php">
                 <div class="form-outline mb-4">
-                  <input type="email" id="typeEmailX-2" class="form-control form-control-lg" id="email" name="email"/>
-                  <label class="form-label" for="typeEmailX-2">Email</label>
+                  <input type="email" id="email" name="email" class="form-control form-control-lg" autocomplete="email" />
+                  <label class="form-label" for="email">Email</label>
                 </div>
     
                 <div class="form-outline mb-4">
-                  <input type="password" id="typePasswordX-2" class="form-control form-control-lg" id="password" name="password"/>
-                  <label class="form-label" for="typePasswordX-2">Password</label>
+                  <input type="password" id="password" name="password" class="form-control form-control-lg"/>
+                  <label class="form-label" for="password">Password</label>
                 </div>
     
                 <!-- Checkbox -->
@@ -126,11 +125,11 @@
                   <label class="form-check-label" for="form1Example3"> Remember password </label>
                 </div>
     
-                <input type="submit" class="btn btn-primary btn-lg btn-block btn-dark" type="submit">Login</button>
+                <input type="submit" id="login-button" name="login-button" class="btn btn-primary btn-lg btn-block btn-dark" value="Login"/>
               </form>
               
               <p class="my-2"></p>
-              <p><a href="login_admin.html" class="link-secondary" style="text-decoration: underline; color: var(--text-color) !important;">
+              <p><a href="login_admin.php" class="link-secondary" style="text-decoration: underline; color: var(--text-color) !important;">
                 Sign in as admin</a>
               </p>
               <hr class="my-4">
@@ -187,7 +186,7 @@
                 Newsletter
               </h5>
               <form action="#">
-                <input type="email" placeholder="Enter your email">
+                <input type="email" name="email-newsletter" id="name-newsletter" placeholder="Enter your email" autocomplete="email">
                 <button>
                   Subscribe
                 </button>
