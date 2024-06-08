@@ -1,0 +1,30 @@
+<?php
+
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
+
+    require "include/config.inc.php";
+    require "include/db.inc.php";
+    require "include/template2.inc.php";
+    require "include/config.inc.php";
+
+    $body = new Template("shop");
+
+
+    $statement = DB::getInstance()->prepare("SELECT variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome FROM variante JOIN prodotto ON variante.prodotto = prodotto.id LIMIT 8");
+    $statement->execute();
+    $result = $statement->get_result();
+
+    if($result->num_rows > 0)  {
+        for($i = 0; $i < $result->num_rows; $i++) {
+            $row = $result->fetch_assoc();
+            $body->setContent("url_immagine", "inkspire-html/images/" . "dog1.jpg");
+            $body->setContent("prezzo", $row['prezzo']);
+            $body->setContent("nome", $row['nome'].'-'.$row['colore']);
+        }
+    }
+
+    $body->close();
+
+?>
