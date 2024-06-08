@@ -8,4 +8,4 @@
 - Sezione sign up
 - Sezione dati personali —> fare una cosa che quando cliccata si apre a destra e collassa (gioca con dislpay hidden)
 - Popolare db
-- Tutta parte admin e crud
+- Tutta parte admin e crud
