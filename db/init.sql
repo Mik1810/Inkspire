@@ -69,7 +69,7 @@ CREATE TABLE promozione (
 CREATE TABLE utente (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
-    `password` VARCHAR(100) NOT NULL,
+    `password` VARCHAR(256) NOT NULL,
     nome VARCHAR(100) NOT NULL,
     cognome VARCHAR(100) NOT NULL
 );
@@ -278,7 +278,7 @@ CREATE TABLE richiesta_produzione (
     data_emissione TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     gravita ENUM('Rosso', 'Arancione', 'Giallo') NOT NULL,
     CONSTRAINT richiestaproduzione_amministratore FOREIGN KEY (id_amministratore)
-        REFERENCES amministratore (id)
+        REFERENCES utente (id)
         ON DELETE SET NULL ON UPDATE CASCADE
 );
 

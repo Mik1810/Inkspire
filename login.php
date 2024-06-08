@@ -8,9 +8,29 @@
     require "include/db.inc.php";
     
     $body = new Template("login");
+    if (isset($_GET['error'])) {
+        $error_code = $_GET['error'];
+        switch ($error_code) {
+            case 1:
+                $body->setContent("error_message", "Non hai accesso a questa pagina!");
+                break;
+            case 2:
+                $body->setContent("error_message", "Tempo scaduto. Effettua nuovamente il login.");
+                break;
+            case 3:
+                $body->setContent("error_message", "Credenziali errate!");
+                break;
+            default:
+                $body->setContent("error_message", "Errore sconosciuto!");
+                break;
+        }
+        $body->setContent("visibility", "visible");
+    } else {
+        $body->setContent("error_message", "Nessun errore");
+        $body->setContent("visibility", "hidden");
+    }
 
     $body->close();
 
-    $config['auth'] = "true";
 
 ?>

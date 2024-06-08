@@ -200,20 +200,22 @@
         </h2>
       </div>
       <div class="row">
-        <div class="col-sm-6 col-md-4 col-lg-3">
+        <!-- Qua mettiamo le cardbox dei prodotti -->
+        <[foreach]>
+          <div class="col-sm-6 col-md-4 col-lg-3">
           <div class="box">
             <a href="">
               <div class="img-box">
-                <img src="inkspire-html/images/p1.png" alt="">
+                <img src="<[url_immagine]>" alt="">
               </div>
               <div class="detail-box">
                 <h6>
-                  Ring
+                  <[nome]>
                 </h6>
                 <h6>
                   Price
                   <span>
-                    $200
+                    <[prezzo]>
                   </span>
                 </h6>
               </div>
@@ -225,6 +227,8 @@
             </a>
           </div>
         </div>
+        <[/foreach]>
+        <!--
         <div class="col-sm-6 col-md-4 col-lg-3">
           <div class="box">
             <a href="">
@@ -400,6 +404,7 @@
             </a>
           </div>
         </div>
+        -->
       </div>
       <div class="btn-box">
         <a href="">

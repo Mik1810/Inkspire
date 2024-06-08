@@ -109,8 +109,8 @@ INSERT INTO preferiti (utente, prodotto) VALUES
 -- Popolamento della tabella richiesta_produzione
 INSERT INTO richiesta_produzione (id_amministratore, gravita) VALUES
 (1, 'Rosso'),
-(2, 'Giallo'),
-(2, 'Arancione');
+(1, 'Giallo'),
+(1, 'Arancione');
 
 -- Popolamento della tabella include
 INSERT INTO include (richiesta, variante, quantita) VALUES 

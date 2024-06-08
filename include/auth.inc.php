@@ -10,7 +10,7 @@
                 AND password = ?");
 
         $email = htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8');
-        $password = htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8');
+        $password = hash("SHA-256", htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8'));
         $statement->bind_param("ss", $email, $password);
         $statement->execute();
         $result = $statement->get_result();
@@ -19,12 +19,17 @@
             die("Error!");
         }
 
+        if($result->num_rows == 0) {
+            Header("Location: login.php?error=3");
+            exit;
+        }
+
         //Salvataggio dati utente in $_SESSION
         $user = $result->fetch_assoc();
 
         $_SESSION['user'] = $user;
 
-        $statement = DBMS::getInstance()->prepare("
+        $statement = DB::getInstance()->prepare("
             SELECT servizio.script
             FROM utente
             LEFT JOIN utente_con_gruppo
@@ -44,12 +49,13 @@
         // Salvo il timestamp di quando è stato fatto l'autenticazione
         $_SESSION['login_time'] = time();
         echo "Login Time: " . $_SESSION['login_time'];
+
         if (!$result) {
             die("Error!");
         }
 
         // Se il numero di righe ritornate è 0 allora non è stato trovato
-        // nessuno script a cu ha accesso quell'utente, quindi lo reindirizzo
+        // nessuno script a cui ha accesso quell'utente, quindi lo reindirizzo
         // alla login
         if ($result->num_rows == 0) {
             Header("Location: login.php?error=1");
@@ -68,20 +74,12 @@
 
         $_SESSION['user']['service'] = $script;
 
-    } else {
-
-
-        // Se non sono presenti nell'array $_POST email e password
-        // controllo se è stato autenticato prima
-        if (!isset($_SESSION['user'])) {
-            Header("Location: login.php?error=2");
-            exit;
-        }
     }
+
     // Se l'utente è autenticato ma sono passati più di 10 minuti
     if(time() - $_SESSION['login_time'] > 600) {
         session_destroy();
-        Header("Location: login.php?error=4");
+        Header("Location: login.php?error=2");
         exit;
     }
 
@@ -90,7 +88,7 @@
     // Se un utente è autenticato ma non per quello script allora
     // lo rimando alla login.php
     if (!isset($_SESSION['user']['service'][$script])) {
-        Header("Location: login.php?error=3");
+        Header("Location: login.php?error=1");
         exit;
     }
 

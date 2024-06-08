@@ -13,6 +13,19 @@
 
     $body->setContent("home", "Ciao, sono Michael e qui non funziona niente :)!");
 
+    $statement = DB::getInstance()->prepare("SELECT variante.url_immagine, variante.prezzo, prodotto.nome FROM variante JOIN prodotto ON variante.prodotto = prodotto.id");
+    $statement->execute();
+    $result = $statement->get_result();
+
+    if($result->num_rows > 0)  {
+        for($i = 0; $i < $result->num_rows; $i++) {
+            $row = $result->fetch_assoc();
+            $body->setContent("url_immagine", "inkspire-html/images/" . "dog1.jpg");
+            $body->setContent("prezzo", $row['prezzo']);
+            $body->setContent("nome", $row['nome']);
+        }
+    }
+
     $body->close();
 
 ?>
