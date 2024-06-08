@@ -1,1 +1,5 @@
-.idea 
+.idea
+composer.json
+composer.lock
+./composer.lock
+./composer.json
