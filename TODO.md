@@ -1,3 +1,11 @@
-- Refactoring degli utenti all'interno dello schema del db: aggiunfere tabelle dei servizi e tabella generica degli utenti. Cosa può fare un utente è determinato dai servizi a cui ha accesso
 - Creazione dei controllori delle viste all'interno dell'applicazione
 - Refacotoring dell'html delle pagine per aggiungere i placeholder per il template engine
+- Ricontrollare triggers
+- Cambiare highlight shop etc
+- View all products
+- Sezione login
+- Cambiare tutti gli href
+- Sezione sign up
+- Sezione dati personali —> fare una cosa che quando cliccata si apre a destra e collassa (gioca con dislpay hidden)
+- Popolare db
+- Tutta parte admin e crud
