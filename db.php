@@ -1,7 +1,7 @@
 <?php
 
 
-    require "include/dbms.inc.php";
+    require "include/db.inc.php";
 
     $result = $mysqli->query("SELECT * FROM amministratore");
     foreach ($result as $row) {
