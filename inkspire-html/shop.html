@@ -104,6 +104,7 @@
   <!-- shop section -->
 
   <section class="shop_section layout_padding">
+    <span id="page" style="display: none">1</span>
     <div class="container">
       <div class="heading_container heading_center">
         <h2>
@@ -111,40 +112,40 @@
         </h2>
       </div>
         <div class="row">
-          <div class="prodotti-container row">
-          <[foreach]>
-          <div class="col-sm-6 col-md-4 col-lg-3">
-          <div class="box">
-            <a href="">
-              <div class="img-box">
-                <img src="<[url_immagine]>" alt="">
-              </div>
-              <div class="detail-box">
-                <h6>
-                  <[nome]>
-                </h6>
-                <h6>
-                  Price
+          <div class="prodotti-container row" id="list-cardbox">
+            <[foreach]>
+            <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="box">
+              <a href="">
+                <div class="img-box">
+                  <img src="<[url_immagine]>" alt="">
+                </div>
+                <div class="detail-box">
+                  <h6>
+                    <[nome]>
+                  </h6>
+                  <h6>
+                    Price
+                    <span>
+                      <[prezzo]>
+                    </span>
+                  </h6>
+                </div>
+                <div class="new">
                   <span>
-                    <[prezzo]>
+                    New
                   </span>
-                </h6>
-              </div>
-              <div class="new">
-                <span>
-                  New
-                </span>
-              </div>
-            </a>
+                </div>
+              </a>
+            </div>
           </div>
-        </div>
-        <[/foreach]>
-      </div>
+            <[/foreach]>
+          </div>
       </div>
       <div class="btn-box" id="viewAllProducts">
-        <a href="">
+        <button>
           View Other Products
-        </a>
+        </button>
       </div>
     </div>
   </section>
@@ -242,23 +243,23 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
     $(document).ready(function() {
-      var start = 8; //prodotti già caricati
-    
+      let page = $('#page').text();
+
       $('#viewAllProducts').on('click', function(e) {
         e.preventDefault();
-        console.log('start: ' + start);
-    
+
         $.ajax({
           url: 'get_all_products.php',
-          type: 'GET',
-          data: { start: start },
-          success: function(response) {
-            console.log('response:');
-            console.log(response);
-            $('.row').append(response);
-            start += 8;
+          type: 'POST',
+          data: {page: page},
+
+          success: function (response) {
+            $('#list-cardbox').append(response);
+            page++;
+            $('#page').text(page);
           },
-          error: function(xhr, status, error) {
+
+          error: function (xhr, status, error) {
             console.error(xhr.responseText);
           }
         });
@@ -275,12 +276,11 @@
 
 
 
-  <script src="js/jquery-3.4.1.min.js"></script>
-  <script src="js/bootstrap.js"></script>
+  <script src="inkspire-html/js/bootstrap.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">
   </script>
-  <script src="js/dropdown-menu.js"></script>
-  <script src="js/custom.js"></script>
+  <script src="inkspire-html/js/dropdown-menu.js"></script>
+  <script src="inkspire-html/js/custom.js"></script>
 
 </body>
 

@@ -4,17 +4,25 @@ require "include/config.inc.php";
 require "include/db.inc.php";
 
 //vedo se start e' stato passato e se e' valido
-if (isset($_GET['start']) && is_numeric($_GET['start'])) {
-    $start = intval($_GET['start']); // to be sure
+if (isset($_POST['page']) && is_numeric($_POST['page'])) {
+    $page = intval($_POST['page']); // to be sure
 } else {
     echo "Errore: parametro start non valido.";
-    exit();
+    exit;
 }
 
-$limit = 8; // max prodotti caricati per volta
+$offset = 2; // max prodotti caricati per volta
+$start = $page*$offset;
 
-$statement = DB::getInstance()->prepare("SELECT variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome FROM variante JOIN prodotto ON variante.prodotto = prodotto.id LIMIT ?, ?");
-$statement->bind_param('ii', $start, $limit);
+$statement = DB::getInstance()->prepare(
+        "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome 
+                FROM variante 
+                JOIN prodotto ON variante.prodotto = prodotto.id 
+                ORDER BY prodotto.nome, variante.colore
+                LIMIT ?, ?");
+
+
+$statement->bind_param('ii', $start, $offset);
 
 $statement->execute();
 $result = $statement->get_result();
@@ -22,6 +30,7 @@ $result = $statement->get_result();
 $output = '';
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
+        //print_r($row);
         $output .= '<div class="col-sm-6 col-md-4 col-lg-3">';
         $output .= '<div class="box">';
         $output .= '<a href="">';

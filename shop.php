@@ -12,7 +12,13 @@
     $body = new Template("shop");
 
 
-    $statement = DB::getInstance()->prepare("SELECT variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome FROM variante JOIN prodotto ON variante.prodotto = prodotto.id LIMIT 8");
+    $statement = DB::getInstance()->prepare(
+                "SELECT variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome 
+                        FROM variante 
+                        JOIN prodotto ON variante.prodotto = prodotto.id
+                        ORDER BY prodotto.nome, variante.colore
+                        LIMIT 2");
+    // Limit 2 for testing purposes, it must be 8
     $statement->execute();
     $result = $statement->get_result();
 
