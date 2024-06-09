@@ -1,7 +1,7 @@
 USE Inkspire;
 
 -- Popolamento della tabella categoria
-INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli');
+INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli'), ('Zaino');
 
 -- Popolamento della tabella prodotto
 INSERT INTO prodotto (nome, descrizione, categoria) VALUES 
@@ -9,7 +9,12 @@ INSERT INTO prodotto (nome, descrizione, categoria) VALUES
 ('Penna a sfera', 'Penna a sfera blu con punta media', 'Penne'),
 ('Matita HB', 'Matita con durezza HB, ideale per scrittura e disegno', 'Matite'),
 ('Gomma bianca', 'Gomma per cancellare tratti a matita', 'Gomme'),
-('Righello 30 cm', 'Righello trasparente lungo 30 cm', 'Righelli');
+('Righello 30 cm', 'Righello trasparente lungo 30 cm', 'Righelli'),
+('Quaderno a quadretti', 'Quaderno formato A4 a quadretti, 100 pagine', 'Quaderni'),
+('Penna cancellabile', 'Penna cancellabile con gomma incorporata', 'Penne'),
+('Righello 60 cm', 'Righello blu lungo 60 cm', 'Righelli'),
+('Zaino 10L', 'Zaino capacità 10 litri, con tasca frontale e spallacci imbottiti', 'Zaino'),
+('Zaino 20L', 'Zaino capacità 20 litri, con tasca frontale e spallacci imbottiti', 'Zaino');
 
 -- Popolamento della tabella variante
 INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES 
@@ -17,12 +22,26 @@ INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VAL
 ('Blu', 'url_immagine_penna_blu.jpg', 0.99, 200, 2),
 ('Giallo', 'url_immagine_matita_gialla.jpg', 0.49, 150, 3),
 ('Bianco', 'url_immagine_gomma_bianca.jpg', 1.49, 300, 4),
-('Trasparente', 'url_immagine_righello_trasparente.jpg', 0.79, 250, 5);
+('Trasparente', 'url_immagine_righello_trasparente.jpg', 0.79, 250, 5),
+('Rosso', 'url_immagine_quaderno_rosso.jpg', 2.99, 100, 6),
+('Nero', 'url_immagine_penna_nera_canc.jpg', 0.99, 200, 7),
+('Blu', 'url_immagine_penna_blu_canc.jpg', 0.99, 200, 7),
+('Rosso', 'url_immagine_penna_rossa_canc.jpg', 0.99, 200, 7),
+('Blu', 'url_immagine_righello_blu.jpg', 1.99, 250, 8),
+('Rosso', 'url_immagine_zaino_rosso_10l.jpg', 29.99, 50, 9),
+('Rosa', 'url_immagine_zaino_rosa_10l.jpg', 29.99, 50, 9),
+('Azzurro', 'url_immagine_zaino_azzurro_10l.jpg', 29.99, 50, 9),
+('Blu', 'url_immagine_zaino_blu_20l.jpg', 39.99, 30, 10),
+('Nero', 'url_immagine_zaino_nero_20l.jpg', 39.99, 30, 10),
+('Bordeaux', 'url_immagine_zaino_bordeaux_20l.jpg', 39.99, 30, 10);
 
 -- Popolamento della tabella promozione
 INSERT INTO promozione (prodotto, prezzo_nuovo) VALUES 
 (1, 1.99),
-(3, 0.39);
+(3, 0.39),
+(6, 1.99),
+(9, 24.99),
+(10, 34.99);
 
 -- Popolamento della tabella utente
 INSERT INTO utente (email, password, nome, cognome) VALUES
@@ -54,7 +73,9 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 INSERT INTO carrello (id_variante, id_utente, quantita, is_regalo) VALUES 
 (1, 1, 2, 0),
 (2, 2, 3, 0),
-(3, 2, 1, 1);
+(3, 2, 1, 1),
+(16, 3, 1, 1),
+(8, 3, 1, 0);
 
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 
@@ -103,7 +124,11 @@ INSERT INTO domicilio (utente, indirizzo) VALUES
 -- Popolamento della tabella preferiti
 INSERT INTO preferiti (utente, prodotto) VALUES 
 (1, 1),
+(1, 5),
+(1, 7),
 (2, 2),
+(2, 4),
+(3, 6),
 (3, 3);
 
 -- Popolamento della tabella richiesta_produzione
@@ -131,5 +156,8 @@ INSERT INTO ticket (descrizione, stato, utente, problema) VALUES
 -- Popolamento della tabella recensione
 INSERT INTO recensione (stelle, commento, prodotto, utente) VALUES 
 (4, 'Ottimo quaderno, carta di buona qualità', 1, 1),
-(5, 'Penna scrive in modo fluido, la consiglio', 2, 2);
-
+(5, 'Penna scrive in modo fluido, la consiglio', 2, 2),
+(3, 'Comodo per scuola e lavoro, ma purtroppo il tessuto non è molto resistente e si sta iniziando a rovinare', 9, 3),
+(5, 'Zaino molto capiente e comodo, lo consiglio', 10, 3),
+(4, 'Ottima penna, inchiostro fluido ma la gomma lascia qualche residuo sul foglio', 7, 5),
+(2, 'Matita di bassa qualità, si rompe facilmente', 3, 4);
