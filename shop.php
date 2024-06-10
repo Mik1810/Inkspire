@@ -18,6 +18,7 @@
                     variante.prodotto, 
                     variante.url_immagine, 
                     variante.prezzo,
+                    variante.colore,
                     ROW_NUMBER() OVER (PARTITION BY variante.prodotto ORDER BY variante.colore) AS rn
                     FROM 
                     variante
@@ -25,6 +26,7 @@
                 SELECT
                 prodotto.id AS id,
                 prodotto.nome AS nome, 
+                fv.colore AS colore
                 fv.url_immagine AS url_immagine, 
                 fv.prezzo AS prezzo
                 FROM 
