@@ -15,28 +15,10 @@ $offset = 8; // max prodotti caricati per volta
 $start = $page*$offset;
 
 $statement = DB::getInstance()->prepare(
-        "WITH first_variants AS (
-          SELECT 
-              variante.prodotto, 
-              variante.url_immagine, 
-              variante.prezzo,
-              ROW_NUMBER() OVER (PARTITION BY variante.prodotto ORDER BY variante.colore) AS rn
-          FROM 
-              variante
-      )
-      SELECT 
-          prodotto.id
-          prodotto.nome AS nome, 
-          fv.url_immagine AS url_immagine, 
-          fv.prezzo AS prezzo
-      FROM 
-          prodotto
-      JOIN 
-          first_variants fv ON prodotto.id = fv.prodotto
-      WHERE 
-          fv.rn = 1
-      ORDER BY 
-          prodotto.nome, fv.colore
+        "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome 
+        FROM variante 
+        JOIN prodotto ON variante.prodotto = prodotto.id 
+        ORDER BY prodotto.nome, variante.colore
                 LIMIT ?, ?");
 
 
@@ -57,7 +39,7 @@ if ($result->num_rows > 0) {
         $output .= '</div>';
         $output .= '<div class="detail-box">';
         $output .= '<h6>' . $row['nome'] . '-' . $row['colore'] . '</h6>';
-        $output .= '<h6>Price <span>' . $row['prezzo'] . '</span></h6>';
+        $output .= '<h6>Price <span>' . $row['prezzo'] . ' - ' . $row['colore'] .  '</span></h6>';
         $output .= '</div>';
         $output .= '<div class="new"><span>New</span></div>';
         $output .= '</a>';
