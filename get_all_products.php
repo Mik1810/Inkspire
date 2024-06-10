@@ -15,7 +15,7 @@ $offset = 8; // max prodotti caricati per volta
 $start = $page*$offset;
 
 $statement = DB::getInstance()->prepare(
-        "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome 
+        "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome, prodotto.id 
         FROM variante 
         JOIN prodotto ON variante.prodotto = prodotto.id 
         ORDER BY prodotto.nome, variante.colore
