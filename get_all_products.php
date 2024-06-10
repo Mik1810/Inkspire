@@ -11,14 +11,32 @@ if (isset($_POST['page']) && is_numeric($_POST['page'])) {
     exit;
 }
 
-$offset = 2; // max prodotti caricati per volta
+$offset = 8; // max prodotti caricati per volta
 $start = $page*$offset;
 
 $statement = DB::getInstance()->prepare(
-        "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome 
-                FROM variante 
-                JOIN prodotto ON variante.prodotto = prodotto.id 
-                ORDER BY prodotto.nome, variante.colore
+        "WITH first_variants AS (
+          SELECT 
+              variante.prodotto, 
+              variante.url_immagine, 
+              variante.prezzo,
+              ROW_NUMBER() OVER (PARTITION BY variante.prodotto ORDER BY variante.colore) AS rn
+          FROM 
+              variante
+      )
+      SELECT 
+          prodotto.id
+          prodotto.nome AS nome, 
+          fv.url_immagine AS url_immagine, 
+          fv.prezzo AS prezzo
+      FROM 
+          prodotto
+      JOIN 
+          first_variants fv ON prodotto.id = fv.prodotto
+      WHERE 
+          fv.rn = 1
+      ORDER BY 
+          prodotto.nome, fv.colore
                 LIMIT ?, ?");
 
 
@@ -33,7 +51,7 @@ if ($result->num_rows > 0) {
         //print_r($row);
         $output .= '<div class="col-sm-6 col-md-4 col-lg-3">';
         $output .= '<div class="box">';
-        $output .= '<a href="">';
+        $output .= '<a href="detail.php?id="'. $row['id'] . '">';
         $output .= '<div class="img-box">';
         $output .= '<img src="inkspire-html/images/' . $row['url_immagine'] . '" alt="">';
         $output .= '</div>';
