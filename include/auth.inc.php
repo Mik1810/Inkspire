@@ -10,7 +10,7 @@
                 AND password = ?");
 
         $email = htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8');
-        $password = hash("SHA-256", htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8'));
+        $password = hash("sha256", htmlspecialchars($_POST['password'], ENT_QUOTES, 'UTF-8'));
         $statement->bind_param("ss", $email, $password);
         $statement->execute();
         $result = $statement->get_result();

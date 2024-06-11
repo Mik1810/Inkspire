@@ -45,11 +45,11 @@ INSERT INTO promozione (prodotto, prezzo_nuovo) VALUES
 
 -- Popolamento della tabella utente
 INSERT INTO utente (email, password, nome, cognome) VALUES
-('admin@example.com', 'admin', 'Admin', 'Admin'),
-('michael@example.com', 'password123', 'Michael', 'Piccirilli'),
-('giulia@example.com', 'securepass', 'Giulia', 'Di Flamminio'),
-('gea@example.com', '123456', 'Gea', 'Viozzi'),
-('emanuele@example.com', 'password000', 'Emanuele', 'Scardecchia');
+('admin@example.com', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'Admin', 'Admin'), #admin
+('michael@example.com', 'ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f', 'Michael', 'Piccirilli'), #password123
+('giulia@example.com', 'fbb4a8a163ffa958b4f02bf9cabb30cfefb40de803f2c4c346a9d39b3be1b544', 'Giulia', 'Di Flamminio'), #securepass
+('gea@example.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Gea', 'Viozzi'), #123456
+('emanuele@example.com', '11f52f7857db2224674e279053d9b4778bf921d894cebd1e8bd402e4310e9ca6', 'Emanuele', 'Scardecchia'); #password000
 
 -- Popolamento della tabella gruppo
 INSERT INTO gruppo (nome) VALUES ('Amministratore'), ('Utente');
@@ -63,7 +63,7 @@ INSERT INTO utente_con_gruppo (id_utente, id_gruppo) VALUES
 
 INSERT INTO servizio (script) VALUES
 ('admin_dashboard.php'),
-('ciao.php');
+('logged-in.php');
 
 INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (1, 1),

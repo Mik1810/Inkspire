@@ -1,8 +1,11 @@
 <?php
 
+    session_start();
+
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
+
 
     require "include/config.inc.php";
     require "include/db.inc.php";
@@ -13,7 +16,13 @@
 
     $body->setContent("home", "Ciao, sono Michael e qui non funziona niente :)!");
 
-    $statement = DB::getInstance()->prepare("SELECT variante.url_immagine, variante.prezzo, prodotto.nome FROM variante JOIN prodotto ON variante.prodotto = prodotto.id");
+    $statement = DB::getInstance()->prepare("
+                SELECT variante.url_immagine, variante.prezzo, prodotto.nome 
+                FROM variante 
+                JOIN prodotto ON variante.prodotto = prodotto.id
+                ORDER BY RAND()
+                LIMIT 8");
+
     $statement->execute();
     $result = $statement->get_result();
 

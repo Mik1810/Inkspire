@@ -721,15 +721,17 @@ Class Template {
 		$this->setContent("server", $_SERVER['SERVER_NAME']);
 		$this->setContent("skin", isset($GLOBALS['config']['skin'])?$GLOBALS['config']['skin']:"" );
 		$this->setContent("base", isset($GLOBALS['config']['base'])?$GLOBALS['config']['base']:"" );
-		
+
 		if (isset($_SESSION['user'])) {
-		
 			$this->setContent("user.nome", $_SESSION['user']['nome']);
 			//$this->setContent("user.name", $_SESSION['user']['name']);
 			//$this->setContent("user.surname", $_SESSION['user']['surname']);
 			//$this->setContent("user.lastlogin", $_SESSION['user']['lastlogin']);
 		
 			$this->setContent("user.email", $_SESSION['user']['email']);
+		} else {
+			$this->setContent("user.nome", "Login");
+
 		}
 
 		if ($this->cache->caching == TRUE){
