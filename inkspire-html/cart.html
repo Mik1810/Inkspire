@@ -10,18 +10,18 @@
     <!-- Google Fonts Roboto -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
     <!-- MDB -->
-    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="inkspire-html/css/mdb.min.css" />
     <!-- Custom styles -->
-    <link rel="stylesheet" href="css/cart.css" />
+    <link rel="stylesheet" href="inkspire-html/css/cart.css" />
 
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
 
     <!-- bootstrap core css -->
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
 
-    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
 
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="inkspire-html/css/style.css" rel="stylesheet" />
 </head>
 <body>
 <header>
@@ -100,115 +100,48 @@
                   <div class="p-5">
                     <div class="d-flex justify-content-between align-items-center mb-5">
                       <h1 class="fw-bold mb-0 text-black">Shopping Cart</h1>
-                      <h6 class="mb-0 text-muted">3 items</h6>
+                      <h6 class="mb-0 text-muted"><[numero_articoli]> articoli</h6>
                     </div>
-                    <hr class="my-4">
-  
-                    <div class="row mb-4 d-flex justify-content-between align-items-center">
+
+                    <[foreach]>
+
+                      <div class="row mb-4 d-flex justify-content-between align-items-center">
+                        <hr class="my-4">
                       <div class="col-md-2 col-lg-2 col-xl-2">
                         <img
-                          src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img5.webp"
-                          class="img-fluid rounded-3" alt="Cotton T-shirt">
+                          src="inkspire-html/images/<[url_immagine]>"
+                          class="img-fluid rounded-3" alt="<[nome]>">
                       </div>
                       <div class="col-md-3 col-lg-3 col-xl-3">
-                        <h6 class="text-muted">Shirt</h6>
-                        <h6 class="text-black mb-0">Cotton T-shirt</h6>
+                        <h6 class="text-muted"><[categoria]></h6>
+                        <h6 class="text-black mb-0"><[nome]></h6>
                       </div>
-                      <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
+                      <div class="col-md-3 col-lg-3 col-xl-2 d-flex justify-content-center align-items-center">
+                        <span id="id_variante" style="display: none"><[id]></span>
+                        <button class="btn btn-link px-2" onclick="stepDown(event)">
                           <i class="fas fa-minus icon-pink"></i>
                         </button>
   
-                        <input id="form1" min="0" name="quantity" value="1" type="number"
-                          class="form-control form-control-sm" />
+                        <span id="quantity"><[quantita]></span>
   
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
+                        <button class="btn btn-link px-2" onclick="stepUp(event)">
                           <i class="fas fa-plus icon-pink"></i>
                         </button>
                   
                       </div>
                       <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                        <h6 class="mb-0">€ 44.00</h6>
+                        <h6 class="mb-0"><[prezzo]></h6>
                       </div>
                       <div class="col-md-1 col-lg-1 col-xl-1 text-end">
                         <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
                       </div>
                     </div>
-  
+                    <[/foreach]>
+
                     <hr class="my-4">
-  
-                    <div class="row mb-4 d-flex justify-content-between align-items-center">
-                      <div class="col-md-2 col-lg-2 col-xl-2">
-                        <img
-                          src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img6.webp"
-                          class="img-fluid rounded-3" alt="Cotton T-shirt">
-                      </div>
-                      <div class="col-md-3 col-lg-3 col-xl-3">
-                        <h6 class="text-muted">Shirt</h6>
-                        <h6 class="text-black mb-0">Cotton T-shirt</h6>
-                      </div>
-                      <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                          <i class="fas fa-minus  icon-pink"></i>
-                        </button>
-  
-                        <input id="form1" min="0" name="quantity" value="1" type="number"
-                          class="form-control form-control-sm" />
-  
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                          <i class="fas fa-plus icon-pink"></i>
-                        </button>
-                      </div>
-                      <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                        <h6 class="mb-0">€ 44.00</h6>
-                      </div>
-                      <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                        <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
-                      </div>
-                    </div>
-  
-                    <hr class="my-4">
-  
-                    <div class="row mb-4 d-flex justify-content-between align-items-center">
-                      <div class="col-md-2 col-lg-2 col-xl-2">
-                        <img
-                          src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img7.webp"
-                          class="img-fluid rounded-3" alt="Cotton T-shirt">
-                      </div>
-                      <div class="col-md-3 col-lg-3 col-xl-3">
-                        <h6 class="text-muted">Shirt</h6>
-                        <h6 class="text-black mb-0">Cotton T-shirt</h6>
-                      </div>
-                      <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                          <i class="fas fa-minus icon-pink"></i>
-                        </button>
-  
-                        <input id="form1" min="0" name="quantity" value="1" type="number"
-                          class="form-control form-control-sm" />
-  
-                        <button class="btn btn-link px-2"
-                          onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                          <i class="fas fa-plus icon-pink"></i>
-                        </button>
-                      </div>
-                      <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                        <h6 class="mb-0">€ 44.00</h6>
-                      </div>
-                      <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                        <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
-                      </div>
-                    </div>
-  
-                    <hr class="my-4">
-  
+
                     <div class="pt-5">
-                      <h6 class="mb-0"><a href="#!" class="text-body"><i
+                      <h6 class="mb-0"><a href="shop.php" class="text-body"><i
                             class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
                     </div>
                   </div>
@@ -219,8 +152,8 @@
                     <hr class="my-4">
   
                     <div class="d-flex justify-content-between mb-4">
-                      <h5 class="text-uppercase">items 3</h5>
-                      <h5>€ 132.00</h5>
+                      <h5 class="text-uppercase">Articoli</h5>
+                      <h5 id="items-price"><[prezzo_articoli]></h5>
                     </div>
   
                     <h5 class="text-uppercase mb-3">Shipping</h5>
@@ -262,95 +195,176 @@
       </div>
     </div>
   </section>
-</body>  
-<!-- info section -->
+    <p class="p-2"></p>
 
-<section class="info_section  layout_padding2-top">
-  <div class="social_container">
-    <div class="social_box">
-      <a href="">
-        <i class="fa fa-facebook" aria-hidden="true"></i>
-      </a>
-      <a href="">
-        <i class="fa fa-twitter" aria-hidden="true"></i>
-      </a>
-      <a href="">
-        <i class="fa fa-instagram" aria-hidden="true"></i>
-      </a>
-      <a href="">
-        <i class="fa fa-youtube" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-  <div class="info_container ">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 col-lg-3">
-          <h6>
-            ABOUT US
-          </h6>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doLorem ipsum dolor sit amet, consectetur
-            adipiscing elit, sed doLorem ipsum dolor sit amet,
-          </p>
+    <section class="info_section  layout_padding2-top">
+      <div class="social_container">
+        <div class="social_box">
+          <a href="">
+            <i class="fa fa-facebook" aria-hidden="true"></i>
+          </a>
+          <a href="">
+            <i class="fa fa-twitter" aria-hidden="true"></i>
+          </a>
+          <a href="">
+            <i class="fa fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="">
+            <i class="fa fa-youtube" aria-hidden="true"></i>
+          </a>
         </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="info_form ">
-            <h5>
-              Newsletter
-            </h5>
-            <form action="#">
-              <input type="email" placeholder="Enter your email">
-              <button>
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <h6>
-            NEED HELP
-          </h6>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doLorem ipsum dolor sit amet, consectetur
-            adipiscing elit, sed doLorem ipsum dolor sit amet,
-          </p>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <h6>
-            CONTACT US
-          </h6>
-          <div class="info_link-box">
-            <a href="">
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
-              <span> Gb road 123 london Uk </span>
-            </a>
-            <a href="">
-              <i class="fa fa-phone" aria-hidden="true"></i>
-              <span>+01 12345678901</span>
-            </a>
-            <a href="">
-              <i class="fa fa-envelope" aria-hidden="true"></i>
-              <span> demo@gmail.com</span>
-            </a>
+      </div>
+      <div class="info_container ">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                ABOUT US
+              </h6>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doLorem ipsum dolor sit amet, consectetur
+                adipiscing elit, sed doLorem ipsum dolor sit amet,
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="info_form ">
+                <h5>
+                  Newsletter
+                </h5>
+                <form action="#">
+                  <input type="email" placeholder="Enter your email">
+                  <button>
+                    Subscribe
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                NEED HELP
+              </h6>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doLorem ipsum dolor sit amet, consectetur
+                adipiscing elit, sed doLorem ipsum dolor sit amet,
+              </p>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <h6>
+                CONTACT US
+              </h6>
+              <div class="info_link-box">
+                <a href="">
+                  <i class="fa fa-map-marker" aria-hidden="true"></i>
+                  <span> Gb road 123 london Uk </span>
+                </a>
+                <a href="">
+                  <i class="fa fa-phone" aria-hidden="true"></i>
+                  <span>+01 12345678901</span>
+                </a>
+                <a href="">
+                  <i class="fa fa-envelope" aria-hidden="true"></i>
+                  <span> demo@gmail.com</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <!-- footer section -->
-  <footer class=" footer_section">
-    <div class="container">
-      <p>
-        &copy; <span id="displayYear"></span> All Rights Reserved By
-        <a href="https://html.design/">Free Html Templates</a>
-      </p>
-    </div>
-  </footer>
-  <!-- footer section -->
+      <!-- footer section -->
+      <footer class=" footer_section">
+        <div class="container">
+          <p>
+            &copy; <span id="displayYear"></span> All Rights Reserved By
+            <a href="https://html.design/">Free Html Templates</a>
+          </p>
+        </div>
+      </footer>
+    </section>
+      <!-- footer section -->
 
-</section>
 
+<!-- info section -->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  function stepUp(event) {
+    let target = event.target
+    if(target.tagName === 'I') {
+      console.log("ciao")
+      target = target.parentNode
+    }
+    console.log("Target: ",target)
+    const id = target.parentNode.querySelector('#id_variante').innerText
+    const quantitySpan = target.parentNode.querySelector('#quantity')
+    console.log(id)
+      $.ajax({
+        url: 'add_to_cart.php',
+        type: 'POST',
+        data: {
+          id: id,
+          action: 'add'
+        },
+
+        success: function (response) {
+          json = JSON.parse(response)
+          console.log(json)
+          quantitySpan.innerText = json['items'][id]
+          const number = parseFloat(json['price']);
+          if (!isNaN(number)) {
+            const roundedNumber = Math.round(number * 100) / 100
+            document.querySelector('#items-price').innerText = json['price'] = roundedNumber.toString();
+          } else {
+            document.querySelector('#items-price').innerText = json['price'] = str;
+          }
+        },
+
+        error: function (xhr, status, error) {
+          console.error(xhr.responseText);
+        }
+      });
+
+  }
+
+  function stepDown(event) {
+    let target = event.target
+    if(target.tagName === 'I') {
+      target = target.parentNode
+    }
+    const id = target.parentNode.querySelector('#id_variante').innerText
+    const quantitySpan = target.parentNode.querySelector('#quantity')
+    $.ajax({
+      url: 'add_to_cart.php',
+      type: 'POST',
+      data: {
+        id: id,
+        action: 'remove'
+      },
+
+      success: function (response) {
+        json = JSON.parse(response)
+        console.log(json)
+        quantitySpan.innerText = json['items'][id]
+        const number = parseFloat(json['price']);
+        if (!isNaN(number)) {
+          const roundedNumber = Math.round(number * 100) / 100
+          console.log(roundedNumber)
+          document.querySelector('#items-price').innerText = json['price'] = roundedNumber.toString();
+        } else {
+          document.querySelector('#items-price').innerText = json['price'] = str;
+        }
+        if(json['items'][id] === 0) {
+            target.parentNode.parentNode.remove()
+        }
+      },
+
+      error: function (xhr, status, error) {
+        console.error(xhr.responseText);
+      }
+    })
+
+  }
+</script>
+</body>
 <!-- end info section -->
 </html>
   

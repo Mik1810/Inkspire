@@ -3,18 +3,26 @@ USE Inkspire;
 -- Popolamento della tabella categoria
 INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli'), ('Zaino');
 
+INSERT INTO venditore (nome, email, partita_iva, telefono) VALUES
+('Legami S.p.A.', 'info@legami.com', '12345678901', '0862893282'),
+('Stabilo GmbH', 'contact@stabilo.com', '98765432109', '0862758391'),
+('Moleskine S.r.l.', 'support@moleskine.com', '11223344556', '0862114689'),
+('Faber-Castell AG', 'info@fabercastell.com', '22334455667', '0862256676'),
+('Paper Mate Inc.', 'sales@papermate.com', '33445566778', '0862340991'),
+('Pilot Corporation', 'service@pilot.com', '44556677889', '0862311590');
+
 -- Popolamento della tabella prodotto
-INSERT INTO prodotto (nome, descrizione, categoria) VALUES 
-('Quaderno a righe', 'Quaderno formato A4 a righe, 100 pagine', 'Quaderni'),
-('Penna a sfera', 'Penna a sfera blu con punta media', 'Penne'),
-('Matita HB', 'Matita con durezza HB, ideale per scrittura e disegno', 'Matite'),
-('Gomma bianca', 'Gomma per cancellare tratti a matita', 'Gomme'),
-('Righello 30 cm', 'Righello trasparente lungo 30 cm', 'Righelli'),
-('Quaderno a quadretti', 'Quaderno formato A4 a quadretti, 100 pagine', 'Quaderni'),
-('Penna cancellabile', 'Penna cancellabile con gomma incorporata', 'Penne'),
-('Righello 60 cm', 'Righello blu lungo 60 cm', 'Righelli'),
-('Zaino 10L', 'Zaino capacità 10 litri, con tasca frontale e spallacci imbottiti', 'Zaino'),
-('Zaino 20L', 'Zaino capacità 20 litri, con tasca frontale e spallacci imbottiti', 'Zaino');
+INSERT INTO prodotto (nome, descrizione, categoria, id_venditore) VALUES
+('Quaderno a righe', 'Quaderno formato A4 a righe, 100 pagine', 'Quaderni', 1),
+('Penna a sfera', 'Penna a sfera blu con punta media', 'Penne', 2),
+('Matita HB', 'Matita con durezza HB, ideale per scrittura e disegno', 'Matite', 3),
+('Gomma bianca', 'Gomma per cancellare tratti a matita', 'Gomme', 4),
+('Righello 30 cm', 'Righello trasparente lungo 30 cm', 'Righelli', 5),
+('Quaderno a quadretti', 'Quaderno formato A4 a quadretti, 100 pagine', 'Quaderni', 6),
+('Penna cancellabile', 'Penna cancellabile con gomma incorporata', 'Penne', 1),
+('Righello 60 cm', 'Righello blu lungo 60 cm', 'Righelli', 3),
+('Zaino 10L', 'Zaino capacità 10 litri, con tasca frontale e spallacci imbottiti', 'Zaino', 4),
+('Zaino 20L', 'Zaino capacità 20 litri, con tasca frontale e spallacci imbottiti', 'Zaino', 6);
 
 -- Popolamento della tabella variante
 INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES 

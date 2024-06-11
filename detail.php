@@ -16,17 +16,23 @@
 
     $statement = DB::getInstance()->prepare(
                 "SELECT 
+                    variante.id AS id,
                     prodotto.nome AS nome, 
                     variante.url_immagine AS url_immagine,
                     variante.disponibilita AS disponibilita, 
                     variante.prezzo AS prezzo,
                     variante.colore AS colore,
                     prodotto.descrizione AS descrizione,
-                    prodotto.categoria as categoria
+                    prodotto.categoria as categoria,
+                    venditore.nome AS nome_venditore,
+                    venditore.email AS email_venditore,
+                    venditore.telefono AS telefono_venditore
                 FROM 
                     prodotto
                 JOIN 
                     variante ON prodotto.id = variante.prodotto
+                JOIN 
+                    venditore ON prodotto.id_venditore = venditore.id
                 WHERE 
                     prodotto.id = ?
                 ");
@@ -39,10 +45,14 @@
         $row = $result->fetch_assoc();
         $template = new Template("detail");
         $template->setContent("prezzo", $row['prezzo']);
+        $template->setContent("id", $row['id']);
         $template->setContent("nome", $row['nome']);
         $template->setContent("colore", $row['colore']);
         $template->setContent("descrizione", $row['descrizione']);
         $template->setContent("url_immagine", $row['url_immagine']);
+        $template->setContent("venditore.nome", $row['nome_venditore']);
+        $template->setContent("venditore.email", $row['email_venditore']);
+        $template->setContent("venditore.telefono", $row['telefono_venditore']);
 
         $categoria = $row['categoria'];
         if ($row['disponibilita'] > 0){
@@ -61,8 +71,9 @@
                     prodotto
                 JOIN 
                     variante ON prodotto.id = variante.prodotto
-                WHERE prodotto.categoria = ?
-                LIMIT 2
+                WHERE 
+                    prodotto.categoria = ?
+                LIMIT 3
                 ");
 
         $statement->bind_param('s', $categoria);

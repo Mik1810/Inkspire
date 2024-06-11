@@ -24,6 +24,7 @@ DROP TABLE IF EXISTS utente_con_gruppo;
 DROP TABLE IF EXISTS gruppo;
 DROP TABLE IF EXISTS utente;
 DROP TABLE IF EXISTS prodotto;
+DROP TABLE IF EXISTS venditore;
 DROP TABLE IF EXISTS categoria;
 
 
@@ -32,14 +33,26 @@ CREATE TABLE categoria (
     nome VARCHAR(100) PRIMARY KEY
 );
 
+CREATE TABLE venditore (
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    partita_iva VARCHAR(11) NOT NULL UNIQUE,
+    telefono VARCHAR(10) NOT NULL
+);
+
 CREATE TABLE prodotto (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     descrizione VARCHAR(256) NOT NULL,
     categoria VARCHAR(100),
+    id_venditore INTEGER UNSIGNED NOT NULL,
     CONSTRAINT prodotto_categoria FOREIGN KEY (categoria)
         REFERENCES categoria (nome)
-        ON DELETE SET NULL ON UPDATE CASCADE
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT prodotto_venditore FOREIGN KEY (id_venditore)
+        REFERENCES venditore (id)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 

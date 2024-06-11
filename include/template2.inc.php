@@ -454,7 +454,12 @@ Class Template {
 	}
 	
 	function loadEmptyContent($buffer){
-		
+
+		//Fix di Michael
+		if (strpos($buffer, "<[foreach0_1]><[/foreach0_1]>") === false) {
+			$buffer = preg_replace("~<\[foreach0_1\]>(.*)<\[\/foreach0_1\]>~Us","",$buffer);
+		}
+
 		$finalContent = NULL;
 		$result = preg_match_all("~<\[(?!foreach\d+_\d+|\/foreach\d+_\d+)(.+)\]>~Us",$buffer,$token,PREG_SET_ORDER);
 		
@@ -482,9 +487,17 @@ Class Template {
 			for($i=0;$i<count($finalContent[0]);$i++){
 				$currentParsedContentName = $finalContent[0][$i];
 				$currentParsedContentValue = $finalContent[1][$i];
-				$buffer = preg_replace("~{$this->escaped_tags['open']}$currentParsedContentName{$this->escaped_tags['close']}~Us",$currentParsedContentValue,$buffer,1);
+
+				//Fix di Michael
+				if($currentParsedContentValue !== null) {
+					$buffer = preg_replace("~{$this->escaped_tags['open']}$currentParsedContentName{$this->escaped_tags['close']}~Us",$currentParsedContentValue,$buffer,1);
+				} else {
+					$buffer = preg_replace("~{$this->escaped_tags['open']}$currentParsedContentName{$this->escaped_tags['close']}~Us",'',$buffer,1);
+				}
 			}
-		} 
+		}
+
+
 		
 		return $buffer;
 	}
@@ -1168,7 +1181,7 @@ Class ForeachCode {
 	
 	
 	function getForeachEnumeration($buffer){
-		
+
 		$deep = -1;
 		$ID = 0;
 		$IDarray[0] = 1;
@@ -1179,6 +1192,7 @@ Class ForeachCode {
 				$deep++;
 				$ID++;
 				array_push($IDarray,$ID);
+
 				$buffer = preg_replace("~<\[foreach\]>~Us","<[foreach".$deep."_".$ID."]>",$buffer,1);
 			}
 			else if($foreachOpenTag[0]=="<[/foreach]>"){
@@ -1690,7 +1704,6 @@ Class Skin extends Template {
 		
 		
 		if (is_array($this->templates)) {
-		
 			foreach($this->templates as $name => $template) {
 				$this->setContent($this->placeholders[$name], $template->get());
 			}
@@ -1699,11 +1712,20 @@ Class Skin extends Template {
 		if ($this->private) {
 			
 		
-			$this->addentContent("javascript", "<script language=\"javascript\" type=\"text/javascript\" src=\"js/tinymce/tinymce.min.js\"></script>\n");
 			$this->addentContent("javascript", "<script language=\"javascript\" type=\"text/javascript\" src=\"js/becontent.js\"></script>\n");
 			
 			$this->addentContent("head", "<link rel=\"stylesheet\" type=\"text/css\" media=\"screen, print\" href=\"css/beContent.css\" />");
 
+		}
+
+		$stringa = "La tua stringa contenente <[foreach0_1]><[/foreach0_1]> e altro ancora.";
+
+		if (strpos($stringa, "<[foreach0_1]><[/foreach0_1]>") !== false) {
+			echo "La stringa contiene l'occorrenza specificata.";
+			exit;
+		} else {
+			echo "La stringa non contiene l'occorrenza specificata.";
+			exit;
 		}
 		
 		Template::close();
