@@ -26,7 +26,7 @@
     if($result->num_rows > 0)  {
         for($i = 0; $i < $result->num_rows; $i++) {
             $row = $result->fetch_assoc();
-            $body->setContent("url_immagine", "inkspire-html/images/" . "dog1.jpg");
+            $body->setContent("url_immagine", "inkspire-html/images/" . $row['url_immagine']);
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("nome", $row['nome'] . ' - ' . $row['colore']);
             $body->setContent("id", $row['id']);

@@ -21,7 +21,8 @@
                     variante.disponibilita AS disponibilita, 
                     variante.prezzo AS prezzo,
                     variante.colore AS colore,
-                    prodotto.descrizione AS descrizione
+                    prodotto.descrizione AS descrizione,
+                    prodotto.categoria as categoria
                 FROM 
                     prodotto
                 JOIN 
@@ -37,14 +38,44 @@
     if($result->num_rows > 0)  {
         $row = $result->fetch_assoc();
         $template = new Template("detail");
-        $template->setContent("url_immagine", "inkspire-html/images/" . "dog1.jpg");
         $template->setContent("prezzo", $row['prezzo']);
         $template->setContent("nome", $row['nome']);
         $template->setContent("colore", $row['colore']);
         $template->setContent("descrizione", $row['descrizione']);
-        if ($row['dipsonibilita']!= 0){
+        $template->setContent("url_immagine", $row['url_immagine']);
+
+        $categoria = $row['categoria'];
+        if ($row['disponibilita'] > 0){
             $template->setContent("disponibilita", "In stock");
-        } else {$template->setContent("descrizione", "Out of stock");}
+        } else {
+            $template->setContent("descrizione", "Out of stock");
+        }
+
+        $statement = DB::getInstance()->prepare(
+            "SELECT 
+                    prodotto.nome AS nome, 
+                    variante.url_immagine AS url_immagine,
+                    variante.prezzo AS prezzo,
+                    variante.id AS id
+                FROM 
+                    prodotto
+                JOIN 
+                    variante ON prodotto.id = variante.prodotto
+                WHERE prodotto.categoria = ?
+                LIMIT 2
+                ");
+
+        $statement->bind_param('s', $categoria);
+        $statement->execute();
+        $result = $statement->get_result();
+
+        foreach ($result as $row) {
+            $template->setContent("altro.url_immagine", $row['url_immagine']);
+            $template->setContent("altro.prezzo", $row['prezzo']);
+            $template->setContent("altro.nome", $row['nome']);
+            $template->setContent("altro.id", $row['id']);
+        }
+
         $template->close();
     } else {
         echo "Product not found.";

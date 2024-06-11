@@ -18,8 +18,8 @@ INSERT INTO prodotto (nome, descrizione, categoria) VALUES
 
 -- Popolamento della tabella variante
 INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES 
-('Bianco', 'url_immagine_quaderno_bianco.jpg', 2.99, 100, 1),
-('Blu', 'url_immagine_penna_blu.jpg', 0.99, 200, 2),
+('Bianco', 'quaderno_a_righe.webp', 2.99, 100, 1),
+('Blu', 'penna_a_sfera.webp', 0.99, 200, 2),
 ('Giallo', 'url_immagine_matita_gialla.jpg', 0.49, 150, 3),
 ('Bianco', 'url_immagine_gomma_bianca.jpg', 1.49, 300, 4),
 ('Trasparente', 'url_immagine_righello_trasparente.jpg', 0.79, 250, 5),
