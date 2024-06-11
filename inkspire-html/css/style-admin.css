@@ -22757,6 +22757,14 @@ dl li {
   .sidebar-icon-only .main-panel {
     width: calc(100% - 70px);
   }
+  .table input[type="text"] {
+    border: none;
+    background-color: transparent;
+    outline: none;
+  }
+
+
+ 
 }
 
 /*# sourceMappingURL=maps/style.css.map */

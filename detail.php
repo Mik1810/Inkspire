@@ -58,7 +58,7 @@
         if ($row['disponibilita'] > 0){
             $template->setContent("disponibilita", "In stock");
         } else {
-            $template->setContent("descrizione", "Out of stock");
+            $template->setContent("disponibilita", "Out of stock");
         }
 
         $statement = DB::getInstance()->prepare(
