@@ -11,11 +11,12 @@
         $id = $_POST['id'];
         $nome = $_POST['nome'];
         $descrizione = $_POST['descrizione'];
+        $categoria = $_POST['categoria'];
     
         $statement = DB::getInstance()->prepare(
-            "UPDATE prodotto SET nome = ?, descrizione = ? WHERE id = ?"
+            "UPDATE prodotto SET nome = ?, descrizione = ?, categoria = ? WHERE id = ?"
         );
-        $statement->bind_param('ssi', $nome, $descrizione, $id);
+        $statement->bind_param('sssi', $nome, $descrizione, $categoria, $id);
     
         if ($statement->execute()) {
             echo json_encode(["success" => true]);
@@ -45,6 +46,23 @@
             $body->setContent("id", $row['id']);
         }
     }
+
+    $statement_categorie = DB::getInstance()->prepare(
+        "SELECT nome FROM categoria"
+    );
+$statement_categorie->execute();
+$result_categorie = $statement_categorie->get_result();
+$categorie_options = "";
+if($result_categorie->num_rows > 0) {
+    for($i = 0; $i < $result_categorie->num_rows; $i++) {
+        $row_categoria = $result_categorie->fetch_assoc();
+        $categoria_nome = $row_categoria['nome'];
+        $categorie_options .= "<option value='$categoria_nome'>$categoria_nome</option>";
+    }
+}
+
+$body->setContent("foreach_categorie", $categorie_options);
+
 
 
     $body->close();
