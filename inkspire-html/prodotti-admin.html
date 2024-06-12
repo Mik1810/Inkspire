@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Inkspire</title>
   <!-- base:css -->
+  <link rel="stylesheet" href="inkspire-html/css/costum.css">
   <link rel="stylesheet" href="inkspire-html/css/materialdesignicons.min.css">
   <link rel="stylesheet" href="inkspire-html/css/feather.css">
   <link rel="stylesheet" href=inkspire-html/css/vendor.bundle.base.css">
@@ -27,6 +28,76 @@
 			--primary-color: #f89cab;
 			--navbar-color: #f9ece6;
 		}
+
+    .row{
+      width: 100%
+    }
+
+
+    .update-btn {
+    height: 30px ;
+    width: 80px;
+    appearance: button;
+    background-color: #ffb5c1;
+    border: solid transparent;
+    border-radius: 16px;
+    border-width: 0 0 4px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    line-height: 20px;
+    margin: 0;
+    outline: none;
+    overflow: visible;
+    text-align: center;
+    text-transform: uppercase;
+    touch-action: manipulation;
+    transform: translateZ(0);
+    transition: filter .2s;
+    user-select: none;
+    -webkit-user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+   }
+   
+   .update-btn:after {
+    background-clip: padding-box;
+    background-color: #ff869a;
+    border: solid transparent;
+    border-radius: 16px;
+    border-width: 0 0 4px;
+    bottom: -4px;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1;
+   }
+   
+   .update-btn:main, .update-btn:focus {
+    user-select: auto;
+   }
+   
+   .update-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+   }
+   
+   .update-btn:disabled {
+    cursor: auto;
+   }
+   
+   .update-btn:active:after {
+    border-width: 0 0 0px;
+   }
+   
+   .update-btn:active {
+    padding-bottom: 10px;
+   }
     
   </style>
 </head>
@@ -40,16 +111,11 @@
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
-          <span class="icon-menu"></span>
+          
         </button>
         <ul class="navbar-nav mr-lg-2">
           <li class="nav-item nav-search d-none d-lg-block">
             <div class="input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="search">
-                  <i class="icon-search"></i>
-                </span>
-              </div>
               <input type="text" class="form-control" placeholder="Search Products.." aria-label="search" aria-describedby="search">
             </div>
           </li>
@@ -60,37 +126,30 @@
             </li>
           <li class="nav-item dropdown d-flex">
             <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
-              <i class="icon-air-play mx-0"></i>
+             
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
-              <p class="mb-0 font-weight-normal float-left dropdown-header">Messages</p>
-              <a class="dropdown-item preview-item">
+              
+              
                 <div class="preview-thumbnail">
-                    <img src="images/faces/face4.jpg" alt="image" class="profile-pic">
+                    
                 </div>
                 <div class="preview-item-content flex-grow">
-                  <h6 class="preview-subject ellipsis font-weight-normal">David Grey
-                  </h6>
-                  <p class="font-weight-light small-text text-muted mb-0">
-                    The meeting is cancelled
-                  </p>
+                  
+                  
+                </div>
+              
+              <a class="dropdown-item preview-item">
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  
                 </div>
               </a>
               <a class="dropdown-item preview-item">
                 <div class="preview-thumbnail">
-                    <img src="images/faces/face2.jpg" alt="image" class="profile-pic">
-                </div>
-                <div class="preview-item-content flex-grow">
-                  <h6 class="preview-subject ellipsis font-weight-normal">Tim Cook
-                  </h6>
-                  <p class="font-weight-light small-text text-muted mb-0">
-                    New product launch
-                  </p>
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                    <img src="images/faces/face3.jpg" alt="image" class="profile-pic">
+                    
                 </div>
                 <div class="preview-item-content flex-grow">
                   <h6 class="preview-subject ellipsis font-weight-normal"> Johnson
@@ -104,7 +163,7 @@
           </li>
           <li class="nav-item dropdown d-flex mr-4 ">
             <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
-              <i class="icon-cog"></i>
+              
             </a>
             <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
               <p class="mb-0 font-weight-normal float-left dropdown-header">Settings</p>
@@ -123,7 +182,7 @@
           </li>
         </ul>
         <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
-          <span class="icon-menu"></span>
+          
         </button>
       </div>
     </nav>
@@ -238,8 +297,9 @@
                                 Categoria
                             </th>
                             <th>
-                                Azioni
+                                Modifica
                             </th>
+                            <th>Elimina</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -252,11 +312,21 @@
                         <input type="text" value="<[descrizione]>" class="descrizione-input">
                       </td>
                       <td>
-                        <[categoria]>
-                      </td>
+                        <select class="categoria-input">
+                            <option value="<[categoria]>" selected><[categoria]></option>
+                            <[foreach_categorie]>
+                                <option value="<[nome_categoria]>"><[nome_categoria]></option>
+                            <[/foreach_categorie]>
+                        </select>
+                    </td>
+                    
                       <td>
-                        <button class="update-btn">Varianti</button> 
+                        <button class="update-btn">Aggiorna</button> 
+                        
                       </td>
+                      <td> <i class="fa fa-trash-o delete-icon" aria-hidden="true" data-id="<[id]>" style="cursor: pointer;"></i>
+                      </td>
+
                     </tr>
                     <[/foreach]> 
                         </tbody>
@@ -309,6 +379,7 @@
           const id = row.getAttribute('data-id');
           const nome = row.querySelector('.nome-input').value;
           const descrizione = row.querySelector('.descrizione-input').value;
+          const categoria = row.querySelector('.categoria-input').value;
 
           fetch('prodotti-admin.php', {
             method: 'POST',
@@ -318,7 +389,8 @@
             body: new URLSearchParams({
               id: id,
               nome: nome,
-              descrizione: descrizione
+              descrizione: descrizione,
+              categoria: categoria,
             })
           })
           .then(response => response.json())
@@ -333,6 +405,39 @@
         });
       });
     });
+
+    document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.delete-icon').forEach(icon => {
+        icon.addEventListener('click', function() {
+            const id = icon.getAttribute('data-id');
+            const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
+            if (isConfirmed) {
+                fetch('delete.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams({
+                        
+                        id: id
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Elemento eliminato con successo. Refreshare la pagina');
+                    } else {
+                        alert('Errore durante l\'eliminazione dell\'elemento');
+                    }
+                })
+                .catch(error => console.error('Errore:', error));
+            }
+        });
+    });
+});
+
+
+
   </script>
 </body>
 
