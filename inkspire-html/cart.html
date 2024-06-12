@@ -24,8 +24,6 @@
     <link href="inkspire-html/css/style.css" rel="stylesheet" />
 </head>
 <body>
-<header>
-  <body>
     <div class="hero_area">
       <!-- header section strats -->
       <header class="header_section">
@@ -85,6 +83,7 @@
       </header>
     <!-- end header section -->
   </div>
+
   
 
   
@@ -133,7 +132,10 @@
                         <h6 class="mb-0"><[prezzo]></h6>
                       </div>
                       <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                        <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
+                        <!--Questa è la croce per eliminare l'elemento-->
+                        <button id="remove-button" onclick="removeItem(event)" class="btn btn-link px-2">
+                          <i class="fas fa-times " style="color: grey;"></i>
+                        </button>
                       </div>
                     </div>
                     <[/foreach]>
@@ -153,34 +155,23 @@
   
                     <div class="d-flex justify-content-between mb-4">
                       <h5 class="text-uppercase">Articoli</h5>
-                      <h5 id="items-price"><[prezzo_articoli]></h5>
+                      <h5 id="items-price">€ <[prezzo_articoli]></h5>
                     </div>
   
-                    <h5 class="text-uppercase mb-3">Shipping</h5>
+                    <h5 class="text-uppercase mb-3">Spedizione</h5>
   
                     <div class="mb-4 pb-2">
-                      <select class="select form-select">
-                        <option value="1">Standard-Delivery- €5.00</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
-                        <option value="4">Four</option>
+                      <select id="delivery-select" style="width: 18vw; font-size: 16px;" class="select form-select">
+                        <option value="1">Standard - €2.00</option>
+                        <option value="2">Veloce - €5.00</option>
                       </select>
-                    </div>
-  
-                    <h5 class="text-uppercase mb-3">Give code</h5>
-  
-                    <div class="mb-5">
-                      <div class="form-outline">
-                        <input type="text" id="form3Examplea2" class="form-control form-control-lg" />
-                        <label class="form-label" for="form3Examplea2">Enter your code</label>
-                      </div>
                     </div>
   
                     <hr class="my-4">
   
                     <div class="d-flex justify-content-between mb-5">
                       <h5 class="text-uppercase">Total price</h5>
-                      <h5>€ 137.00</h5>
+                      <h5 id="total-price"> € <[totale]></h5>
                     </div>
   
                     <button type="button" class="btn btn-dark btn-block btn-lg"
@@ -290,19 +281,16 @@
   function stepUp(event) {
     let target = event.target
     if(target.tagName === 'I') {
-      console.log("ciao")
       target = target.parentNode
     }
-    console.log("Target: ",target)
     const id = target.parentNode.querySelector('#id_variante').innerText
     const quantitySpan = target.parentNode.querySelector('#quantity')
-    console.log(id)
       $.ajax({
-        url: 'add_to_cart.php',
+        url: 'manage_cart.php',
         type: 'POST',
         data: {
           id: id,
-          action: 'add'
+          action: 'increase'
         },
 
         success: function (response) {
@@ -311,10 +299,21 @@
           quantitySpan.innerText = json['items'][id]
           const number = parseFloat(json['price']);
           if (!isNaN(number)) {
+
             const roundedNumber = Math.round(number * 100) / 100
-            document.querySelector('#items-price').innerText = json['price'] = roundedNumber.toString();
+            let total = roundedNumber
+            delivery = document.querySelector("#delivery-select").value
+            if(delivery === "1") {
+              console.log("Spedizione standard")
+              total += 2
+            } else {
+              console.log("Spedizione veloce")
+              total += 5
+            }
+            document.querySelector('#items-price').innerText = json['price'] = "€ "+roundedNumber.toString();
+            document.querySelector('#total-price').innerText = ' € ' + total.toFixed(2).toString()
           } else {
-            document.querySelector('#items-price').innerText = json['price'] = str;
+            console.err("Il price non è un valore numerico!")
           }
         },
 
@@ -333,11 +332,11 @@
     const id = target.parentNode.querySelector('#id_variante').innerText
     const quantitySpan = target.parentNode.querySelector('#quantity')
     $.ajax({
-      url: 'add_to_cart.php',
+      url: 'manage_cart.php',
       type: 'POST',
       data: {
         id: id,
-        action: 'remove'
+        action: 'decrease'
       },
 
       success: function (response) {
@@ -347,10 +346,17 @@
         const number = parseFloat(json['price']);
         if (!isNaN(number)) {
           const roundedNumber = Math.round(number * 100) / 100
-          console.log(roundedNumber)
-          document.querySelector('#items-price').innerText = json['price'] = roundedNumber.toString();
+          let total = roundedNumber
+          let delivery = document.querySelector("#delivery-select").value
+          if(delivery === "1") {
+            total += 2
+          } else {
+            total += 5
+          }
+          document.querySelector('#items-price').innerText = json['price'] = "€ "+roundedNumber.toString();
+          document.querySelector('#total-price').innerText = ' € ' + total.toFixed(2).toString()
         } else {
-          document.querySelector('#items-price').innerText = json['price'] = str;
+          console.error("Il price non è un valore numerico!")
         }
         if(json['items'][id] === 0) {
             target.parentNode.parentNode.remove()
@@ -363,9 +369,75 @@
     })
 
   }
+
+  document.querySelector('#delivery-select').addEventListener('change', function() {
+    const number = parseFloat(document.querySelector('#items-price').innerText);
+    if (!isNaN(number)) {
+      const roundedNumber = Math.round(number * 100) / 100
+      let total = roundedNumber
+      let delivery = document.querySelector("#delivery-select").value
+      if(delivery === "1") {
+        total += 2
+      } else {
+        total += 5
+      }
+      document.querySelector('#total-price').innerText = ' € ' + total.toString()
+    } else {
+      console.error("Il price non è un valore numerico!")
+    }
+  })
+
+  function removeItem(event) {
+    let target = event.target
+    if(target.tagName === 'I') {
+      target = target.parentNode
+    }
+    const id = target.parentNode.parentNode.querySelector('#id_variante').innerText
+    console.log("ID: ",id)
+    $.ajax({
+      url: 'manage_cart.php',
+      type: 'POST',
+      data: {
+        id: id,
+        action: 'remove'
+      },
+
+      success: function (response) {
+        target.parentNode.parentNode.remove()
+        json = JSON.parse(response)
+        console.log(json)
+        const number = parseFloat(json['price']);
+        if (!isNaN(number)) {
+          const roundedNumber = Math.round(number * 100) / 100
+          let total = roundedNumber
+          let delivery = document.querySelector("#delivery-select").value
+          if(delivery === "1") {
+            total += 2
+          } else {
+            total += 5
+          }
+          document.querySelector('#items-price').innerText = json['price'] = "€ "+roundedNumber.toString();
+          document.querySelector('#total-price').innerText = ' € ' + total.toString()
+        } else {
+          document.querySelector('#items-price').innerText = json['price'] = 0;
+
+          let delivery = document.querySelector("#delivery-select").value
+          if(delivery === "1") {
+            document.querySelector('#total-price').innerText = ' € 0'
+          } else {
+            document.querySelector('#total-price').innerText = ' € 0'
+          }
+        }
+      },
+
+      error: function (xhr, status, error) {
+        console.error(xhr.responseText);
+      }
+    })
+
+  }
 </script>
 </body>
-<!-- end info section -->
 </html>
   
   

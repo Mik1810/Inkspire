@@ -382,19 +382,17 @@
 
     $('#carrello-button').on('click', function(e) {
       e.preventDefault();
-      console.log("Aggiunto al carrello")
 
       $.ajax({
-        url: 'add_to_cart.php',
+        url: 'manage_cart.php',
         type: 'POST',
         data: {
           id: variante_id,
-          action: "add"
+          action: "increase"
         },
 
         success: function (response) {
           console.log(response)
-          console.log(`Aggiunta Variante con ID ${variante_id} al carrello`)
         },
 
         error: function (xhr, status, error) {

@@ -13,9 +13,6 @@ require "include/template2.inc.php";
 
 //Cose da fare per il futuro: icona del numero sul simbolo del carrello
 
-// 1. Add to cart a detail deve aggiungere in sessione il prodotto
-// 2. Se il prodotto è già presente in sessione, incrementare la quantità
-// 3. Gestire il + e - per incrementare e decrementare la quantità
 // 4. Gestire il totale del carrello
 // 5. Gestire il checkout
 $body = new Template("cart");
@@ -69,9 +66,12 @@ if(isset($_SESSION['cart']['items'])) {
             }
         }
     }
-    echo $numero_articoli;
     $body->setContent("numero_articoli", $numero_articoli);
     $body->setContent("prezzo_articoli", $prezzo_articoli);
+
+    // Di base è selezionata la spedizione standard da 2 €, per ulteriori aggiornamenti
+    // ci pensa javascript
+    $body->setContent("totale", $prezzo_articoli+2);
 }
 
 $body->close();

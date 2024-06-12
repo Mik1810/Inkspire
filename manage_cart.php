@@ -4,7 +4,7 @@ session_start();
 require "include/config.inc.php";
 require "include/db.inc.php";
 
-function add_to_cart($id) {
+function increase_cart($id) {
     // Se non esiste la sessione cart la inizializzo
     if(!isset($_SESSION['cart']['items'])) {
         $_SESSION['cart'] = array();
@@ -19,14 +19,17 @@ function add_to_cart($id) {
     // Salvo nella sessione il prodotto
     if(!isset($_SESSION['cart']['items'][$id])) {
         $_SESSION['cart']['items'][$id] = 1;
-        $_SESSION['cart']['price'] = $row['prezzo'];
     } else {
         $_SESSION['cart']['items'][$id] = $_SESSION['cart']['items'][$id] + 1;
-        $_SESSION['cart']['price'] = $_SESSION['cart']['price'] + $row['prezzo'];
+    }
+    if (!isset($_SESSION['cart']['price'])) {
+        $_SESSION['cart']['price'] = round($row['prezzo'], 2);
+    } else {
+        $_SESSION['cart']['price'] = round($_SESSION['cart']['price'] + $row['prezzo'], 2);
     }
     echo json_encode($_SESSION['cart']);
 }
-function remove_from_cart($id) {
+function decrease_cart($id) {
     // Se non esiste la sessione cart la inizializzo
     if(!isset($_SESSION['cart']['items'])) {
         $_SESSION['cart']['items'] = array();
@@ -41,13 +44,41 @@ function remove_from_cart($id) {
     // Salvo nella sessione il prodotto
     if(isset($_SESSION['cart']['items'][$id])) {
         $_SESSION['cart']['items'][$id] = $_SESSION['cart']['items'][$id] - 1;
-        $_SESSION['cart']['price'] = $_SESSION['cart']['price'] - $row['prezzo'];
+        $_SESSION['cart']['price'] = round($_SESSION['cart']['price'] - $row['prezzo'], 2);
+
         echo json_encode($_SESSION['cart']);
         if ($_SESSION['cart']['items'][$id] == 0) {
+            unset($_SESSION['cart']['items'][$id]);
+        }
+        if(empty($_SESSION['cart']['items'])) {
             unset($_SESSION['cart']);
         }
     }
 
+}
+
+function remove_from_cart($id)
+{
+    if (isset($_SESSION['cart']['items'][$id])) {
+        $statement = DB::getInstance()->prepare("SELECT prezzo FROM variante WHERE id = ?");
+        $statement->bind_param('i', $id);
+        $statement->execute();
+        $result = $statement->get_result();
+        $row = $result->fetch_assoc();
+
+        // Tolgo dal prezzo totale il prezzo del prodotto per la sua quantità
+        $_SESSION['cart']['price'] = round($_SESSION['cart']['price'] - $row['prezzo']*$_SESSION['cart']['items'][$id], 2);
+
+        // Tolgo il prodotto dagli items del carrello
+        unset($_SESSION['cart']['items'][$id]);
+
+        if(empty($_SESSION['cart']['items'])) {
+            unset($_SESSION['cart']);
+            echo json_encode(array());
+            return;
+        }
+    }
+    echo json_encode($_SESSION['cart']);
 }
 
 //vedo se id e' stato passato e se e' valido
@@ -58,9 +89,11 @@ if (isset($_POST['id']) && is_numeric($_POST['id'])) {
 }
 
 if(isset($_POST['action'])) {
-    if ($_POST['action'] == 'add') {
-        add_to_cart($id);
-    } else if ($_POST['action'] == 'remove') {
+    if ($_POST['action'] == 'increase') {
+        increase_cart($id);
+    } else if ($_POST['action'] == 'decrease') {
+        decrease_cart($id);
+    } else if($_POST['action'] == 'remove') {
         remove_from_cart($id);
     } else {
         throw new Exception("Azione non valida");
