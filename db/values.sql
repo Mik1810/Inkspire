@@ -77,14 +77,6 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (1, 1),
 (2, 2);
 
--- Popolamento della tabella carrello
-INSERT INTO carrello (id_variante, id_utente, quantita, is_regalo) VALUES 
-(1, 1, 2, 0),
-(2, 2, 3, 0),
-(3, 2, 1, 1),
-(16, 3, 1, 1),
-(8, 3, 1, 0);
-
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 
 ('Michael', 'Piccirilli', 'Via R. Borgognoni', 12, 'Teramo', 'TE'),

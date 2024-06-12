@@ -1,9 +1,11 @@
 <?php
 
+    require "include/config.inc.php";
+    require "include/db.inc.php";
+    require "include/cart.inc.php";
+
     session_start();
-    if(isset($_SESSION['user'])) {
-        session_destroy();
-    }
+    save_cart();
     Header("Location: index.php");
 
 ?>

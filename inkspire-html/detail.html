@@ -133,12 +133,10 @@
             </p>
   
     
-            <hr />
-
-            <form action="/buy.php" method="POST">
-              <input type="checkbox" id="is_regalo" name="is_regalo">
-              <label for="is_regalo">Acquista come regalo</label><br>
-            </form>
+            <hr/>
+            <input type="checkbox" id="is_regalo" name="is_regalo">
+            <label for="is_regalo">Acquista come regalo</label>
+            <br>
             <p class="mb-2"></p>
 
             <div class="row mb-4">
@@ -209,30 +207,6 @@
                     </ul>
                   </div>
                 </div>
-                <!--
-                <table class="table border mt-3 mb-2">
-                  <tr>
-                    <th class="py-2">Display:</th>
-                    <td class="py-2">13.3-inch LED-backlit display with IPS</td>
-                  </tr>
-                  <tr>
-                    <th class="py-2">Processor capacity:</th>
-                    <td class="py-2">2.3GHz dual-core Intel Core i5</td>
-                  </tr>
-                  <tr>
-                    <th class="py-2">Camera quality:</th>
-                    <td class="py-2">720p FaceTime HD camera</td>
-                  </tr>
-                  <tr>
-                    <th class="py-2">Memory</th>
-                    <td class="py-2">8 GB RAM or 16 GB RAM</td>
-                  </tr>
-                  <tr>
-                    <th class="py-2">Graphics</th>
-                    <td class="py-2">Intel Iris Plus Graphics 640</td>
-                  </tr>
-                </table>
-                -->
               </div>
               <div class="tab-pane fade mb-2" id="ex1-pills-2" role="tabpanel" aria-labelledby="ex1-tab-2">
                 Tab content or sample information now <br />
@@ -378,21 +352,22 @@
 <script>
   $(document).ready(function() {
 
-    let variante_id = $('#variante-id').text();
+    const variante_id = $('#variante-id').text();
 
     $('#carrello-button').on('click', function(e) {
       e.preventDefault();
-
+      const is_regalo = $('#is_regalo').is(':checked') ? 1 : 0;
       $.ajax({
         url: 'manage_cart.php',
         type: 'POST',
         data: {
           id: variante_id,
+          is_regalo: is_regalo,
           action: "increase"
         },
 
         success: function (response) {
-          console.log(response)
+          console.log(JSON.parse(response))
         },
 
         error: function (xhr, status, error) {

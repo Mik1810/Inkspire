@@ -21,7 +21,7 @@ if(isset($_SESSION['cart']['items'])) {
     $numero_articoli = 0;
     $prezzo_articoli = 0;
 
-    foreach($_SESSION['cart']['items'] as $id => $quantity) {
+    foreach($_SESSION['cart']['items'] as $id => $item) {
         $numero_articoli++;
         $statement = DB::getInstance()->prepare(
             "SELECT 
@@ -49,7 +49,7 @@ if(isset($_SESSION['cart']['items'])) {
                 variante.disponibilita - ? > 0
             ");
 
-        $statement->bind_param('ii', $id, $quantity);
+        $statement->bind_param('ii', $id, $item['quantity']);
         $statement->execute();
         $result = $statement->get_result();
 
@@ -58,11 +58,11 @@ if(isset($_SESSION['cart']['items'])) {
                 $body->setContent("nome", $row['nome']);
                 $body->setContent("url_immagine", $row['url_immagine']);
                 $body->setContent("colore", $row['colore']);
-                $body->setContent('quantita', $quantity);
+                $body->setContent('quantita', $item['quantity']);
                 $body->setContent("prezzo", $row['prezzo']);
                 $body->setContent("id", $row['id']);
                 $body->setContent("categoria", $row['categoria']);
-                $prezzo_articoli += $row['prezzo'] * $quantity;
+                $prezzo_articoli += $row['prezzo'] * $item['quantity'];
             }
         }
     }

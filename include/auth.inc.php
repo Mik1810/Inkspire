@@ -1,8 +1,9 @@
 <?php
 
-    require_once "include/db.inc.php";
+require_once "include/db.inc.php";
+require "include/cart.inc.php";
 
-    if (!isset($_SESSION['user'])) {
+if (!isset($_SESSION['user'])) {
         $statement = DB::getInstance()->prepare("
                 SELECT * 
                 FROM utente
@@ -28,6 +29,7 @@
         $user = $result->fetch_assoc();
 
         $_SESSION['user'] = $user;
+        unset($_SESSION['user']['password']);
 
         $statement = DB::getInstance()->prepare("
             SELECT servizio.script
@@ -48,7 +50,6 @@
 
         // Salvo il timestamp di quando è stato fatto l'autenticazione
         $_SESSION['login_time'] = time();
-        echo "Login Time: " . $_SESSION['login_time'];
 
         if (!$result) {
             die("Error!");
@@ -78,7 +79,7 @@
 
     // Se l'utente è autenticato ma sono passati più di 10 minuti
     if(time() - $_SESSION['login_time'] > 600) {
-        session_destroy();
+        save_cart();
         Header("Location: login.php?error=2");
         exit;
     }

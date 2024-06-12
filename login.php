@@ -8,6 +8,7 @@
     require "include/db.inc.php";
     
     $body = new Template("login");
+
     if (isset($_GET['error'])) {
         $error_code = $_GET['error'];
         switch ($error_code) {
