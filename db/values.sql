@@ -1,7 +1,7 @@
 USE Inkspire;
 
 -- Popolamento della tabella categoria
-INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli'), ('Zaino');
+INSERT INTO categoria (nome) VALUES ('Quaderni'), ('Penne'), ('Matite'), ('Gomme'), ('Righelli'), ('Zaino'), ('Agenda');
 
 INSERT INTO venditore (nome, email, partita_iva, telefono) VALUES
 ('Legami S.p.A.', 'info@legami.com', '12345678901', '0862893282'),
@@ -16,32 +16,36 @@ INSERT INTO prodotto (nome, descrizione, categoria, id_venditore) VALUES
 ('Quaderno a righe', 'Quaderno formato A4 a righe, 100 pagine', 'Quaderni', 1),
 ('Penna a sfera', 'Penna a sfera blu con punta media', 'Penne', 2),
 ('Matita HB', 'Matita con durezza HB, ideale per scrittura e disegno', 'Matite', 3),
-('Gomma bianca', 'Gomma per cancellare tratti a matita', 'Gomme', 4),
-('Righello 30 cm', 'Righello trasparente lungo 30 cm', 'Righelli', 5),
+('Gomma', 'Gomma per cancellare tratti a matita', 'Gomme', 4),
+('Righello 15 cm', 'Righello trasparente lungo 15 cm', 'Righelli', 5),
 ('Quaderno a quadretti', 'Quaderno formato A4 a quadretti, 100 pagine', 'Quaderni', 6),
 ('Penna cancellabile', 'Penna cancellabile con gomma incorporata', 'Penne', 1),
-('Righello 60 cm', 'Righello blu lungo 60 cm', 'Righelli', 3),
+('Righello 30 cm', 'Righello blu lungo 30 cm', 'Righelli', 3),
 ('Zaino 10L', 'Zaino capacità 10 litri, con tasca frontale e spallacci imbottiti', 'Zaino', 4),
-('Zaino 20L', 'Zaino capacità 20 litri, con tasca frontale e spallacci imbottiti', 'Zaino', 6);
+('Zaino 20L', 'Zaino capacità 20 litri, con tasca frontale e spallacci imbottiti', 'Zaino', 6),
+('Agenda', 'Agenda 18 Mesi Settimanale - Medium - 2024/2025', 'Agenda', 2);
 
 -- Popolamento della tabella variante
 INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES 
 ('Bianco', 'quaderno_a_righe.webp', 2.99, 100, 1),
 ('Blu', 'penna_a_sfera.webp', 0.99, 200, 2),
-('Giallo', 'url_immagine_matita_gialla.jpg', 0.49, 150, 3),
-('Bianco', 'url_immagine_gomma_bianca.jpg', 1.49, 300, 4),
-('Trasparente', 'url_immagine_righello_trasparente.jpg', 0.79, 250, 5),
-('Rosso', 'url_immagine_quaderno_rosso.jpg', 2.99, 100, 6),
-('Nero', 'url_immagine_penna_nera_canc.jpg', 0.99, 200, 7),
-('Blu', 'url_immagine_penna_blu_canc.jpg', 0.99, 200, 7),
-('Rosso', 'url_immagine_penna_rossa_canc.jpg', 0.99, 200, 7),
-('Blu', 'url_immagine_righello_blu.jpg', 1.99, 250, 8),
-('Rosso', 'url_immagine_zaino_rosso_10l.jpg', 29.99, 50, 9),
-('Rosa', 'url_immagine_zaino_rosa_10l.jpg', 29.99, 50, 9),
-('Azzurro', 'url_immagine_zaino_azzurro_10l.jpg', 29.99, 50, 9),
-('Blu', 'url_immagine_zaino_blu_20l.jpg', 39.99, 30, 10),
-('Nero', 'url_immagine_zaino_nero_20l.jpg', 39.99, 30, 10),
-('Bordeaux', 'url_immagine_zaino_bordeaux_20l.jpg', 39.99, 30, 10);
+('Giallo', 'matita_hb_gialla.webp', 0.49, 150, 3),
+('Verde', 'gomma_verde.webp', 1.49, 300, 4),
+('Trasparente', 'righello_transparente.webp', 0.79, 250, 5),
+('Rosa', 'quaderno_rosa.webp', 2.99, 100, 6),
+('Nero', 'penna_nera.webp', 0.99, 200, 7),
+('Blu', 'penna_blu.webp', 0.99, 200, 7),
+('Rosso', 'penna_rossa.webp', 0.99, 200, 7),
+('Nero', 'righello_nero.webp', 1.99, 250, 8),
+('Rosa', 'zaino_rosa.webp', 29.99, 50, 9),
+('Blu', 'zaino_blu.webp', 29.99, 50, 9),
+('Azzurro', 'zaino_azzurro.webp', 29.99, 50, 9),
+('Rosa', 'zaino_20l_rosa.webp', 39.99, 30, 10),
+('Nero', 'zaino_20l_nero.webp', 39.99, 30, 10),
+('Grigio', 'zaino_20l_grigio.webp', 39.99, 30, 10),
+('Rosa', 'agenda_rosa.webp', 15.99, 20, 11),
+('Verde', 'agenda_verde.webp', 15.99, 20, 11);
+
 
 -- Popolamento della tabella promozione
 INSERT INTO promozione (prodotto, prezzo_nuovo) VALUES 
