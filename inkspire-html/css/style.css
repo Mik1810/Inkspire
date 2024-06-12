@@ -336,6 +336,7 @@ a:focus {
   position: relative;
   padding: 10px;
   margin-top: 25px;
+  height: 320px !important;
 }
 
 .shop_section .box a {

@@ -39,7 +39,7 @@ if ($result->num_rows > 0) {
         $output .= '</div>';
         $output .= '<div class="detail-box">';
         $output .= '<h6>' . $row['nome'] . '-' . $row['colore'] . '</h6>';
-        $output .= '<h6>Price <span>' . $row['prezzo'] . ' - ' . $row['colore'] .  '</span></h6>';
+        $output .= '<h6>Price <span>' . $row['prezzo'] .  '</span></h6>';
         $output .= '</div>';
         $output .= '<div class="new"><span>New</span></div>';
         $output .= '</a>';
