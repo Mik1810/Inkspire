@@ -16,6 +16,7 @@ require "include/template2.inc.php";
 // 4. Gestire il totale del carrello
 // 5. Gestire il checkout
 $body = new Template("cart");
+$header = new Template("header");
 
 if(isset($_SESSION['cart']['items'])) {
     $numero_articoli = 0;
@@ -73,7 +74,7 @@ if(isset($_SESSION['cart']['items'])) {
     // ci pensa javascript
     $body->setContent("totale", $prezzo_articoli+2);
 }
-
+$body->setContent("header", $header->get());
 $body->close();
 
 ?>

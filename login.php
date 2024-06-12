@@ -1,4 +1,7 @@
 <?php
+
+    session_start();
+
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
@@ -8,6 +11,8 @@
     require "include/db.inc.php";
     
     $body = new Template("login");
+    $header = new Template("header");
+    $footer = new Template("footer");
 
     if (isset($_GET['error'])) {
         $error_code = $_GET['error'];
@@ -31,6 +36,8 @@
         $body->setContent("visibility", "hidden");
     }
 
+    $body->setContent("header", $header->get());
+    $body->setContent("footer", $footer->get());
     $body->close();
 
 

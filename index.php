@@ -12,6 +12,8 @@
     require "include/template2.inc.php";
 
     $body = new Template("index");
+    $header = new Template("header-home");
+    $footer = new Template("footer");
 
     $body->setContent("home", "Ciao, sono Michael e qui non funziona niente :)!");
 
@@ -34,6 +36,8 @@
         }
     }
 
+    $body->setContent("header", $header->get());
+    $body->setContent("footer", $footer->get());
     $body->close();
 
 ?>

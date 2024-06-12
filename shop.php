@@ -1,5 +1,7 @@
 <?php
 
+    session_start();
+
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
@@ -10,7 +12,8 @@
     require "include/config.inc.php";
 
     $body = new Template("shop");
-
+    $header = new Template("header");
+    $footer = new Template("footer");
 
     $statement = DB::getInstance()->prepare(
                 "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome, prodotto.id
@@ -33,6 +36,8 @@
         }
     }
 
+    $body->setContent("header", $header->get());
+    $body->setContent("footer", $footer->get());
     $body->close();
 
 ?>
