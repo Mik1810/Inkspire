@@ -46,6 +46,7 @@
             $body->setContent("descrizione",  $row['descrizione']);
             $body->setContent("categoria", $row['categoria']);
             $body->setContent("id", $row['id']);
+            $body->setContent("id_venditore", $row['id_venditore']);
             $statement_venditore = DB::getInstance()->prepare(
                 "SELECT nome AS nome_venditore
                 FROM venditore 

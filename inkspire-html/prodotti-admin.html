@@ -323,7 +323,7 @@
                         </select>
                     </td>
                     <td> <select class="venditore-input">
-                      <option value="<[venditore]>" selected><[venditore]></option>
+                      <option value="<[id_venditore]>" selected><[venditore]></option>
                       <[foreach_venditori]>
                      <[/foreach_venditori]>
                   </select></td>
@@ -371,7 +371,7 @@
         const categoria = row.querySelector('.categoria-input').value;
         const venditoreId = row.querySelector('.venditore-input').value;
 
-        console.log(nome)
+        console.log(venditoreId)
 
         fetch('prodotti-admin.php', {
           method: 'POST',
