@@ -11,8 +11,3 @@
 9. **Assistenza Clienti:** Offrire supporto clienti tramite chat in tempo reale, e-mail o telefono per risolvere eventuali problemi o domande degli utenti. (co casi preimpostati)
 10. **Amministrazione del Sito:** Fornire agli amministratori strumenti per gestire i prodotti, monitorare le vendite, aggiornare i prezzi, gestire gli utenti e generare report sulle attività del sito.
 11. **Sezione Prodotti Preferiti:** Fornire una sezione che permette agli utenti di salvare i prodotti che reputano interessanti e vorrebbero comprare in un secondo momento.
-
-TODOs:
-- [ ] Mettere password hashata sha 256
-- [ ] Sostituire le query con `preparedstatement`
-- [ ] Sanitizzare gli input delle form
