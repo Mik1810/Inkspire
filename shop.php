@@ -10,7 +10,8 @@
     require "include/db.inc.php";
     require "include/template2.inc.php";
     require "include/config.inc.php";
-
+    require "include/utils.inc.php";
+    
     $body = new Template("shop");
     $header = new Template("header");
     $footer = new Template("footer");
@@ -36,6 +37,7 @@
         }
     }
 
+    replace_header_active($header, "shop");
     $body->setContent("header", $header->get());
     $body->setContent("footer", $footer->get());
     $body->close();

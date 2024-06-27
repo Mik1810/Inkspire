@@ -9,5 +9,12 @@
 - Display di info personali
 - Lasciamo testimonial?
 - Lasciamo pulsante cerca?
-- Controllare perché non mette l'euro quando carica altri prodotti in shop
 - Aggiustare header in shop, why, testimonial e support
+
+Michael:
+- [ ] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
+- [ ] Aggiungere la possibilità di visualizzare le recensioni sotto al prodotto
+- [ ] Rimuovere il bottone di acquista ora daòlla pagina di dettaglio
+- [ ] Dare la funzionalità di aggiungere un numero specifico di prodotti usando il + e il - nella pagina di dettaglio
+- [ ] Rivedere la struttura delle singole card nello shop aggiungendo del border radius, un po' di colore e il 
+cartellino new randomicamente
