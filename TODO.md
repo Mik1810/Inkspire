@@ -6,10 +6,6 @@
 - Sezione sign up
 - Sezione dati personali —> fare una cosa che quando cliccata si apre a destra e collassa (gioca con dislpay hidden)
 - Tutta parte admin e crud
-- Display di info personali
-- Lasciamo testimonial?
-- Lasciamo pulsante cerca?
-- Aggiustare header in shop, why, testimonial e support
 
 Michael:
 - [ ] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
@@ -18,3 +14,9 @@ Michael:
 - [ ] Dare la funzionalità di aggiungere un numero specifico di prodotti usando il + e il - nella pagina di dettaglio
 - [ ] Rivedere la struttura delle singole card nello shop aggiungendo del border radius, un po' di colore e il 
 cartellino new randomicamente
+
+Giulia:
+- [ ] Info personali
+- [ ] Popolare testimonial
+- [ ] Aggiustare la homepage togliendo/cambiando le cose
+# HO COMMENTATO IL PULSANTE CERCA DATO CHE NON LO IMPLEMENTIAMO, SE NON VI PIACE COSI' RIMETTETELO MA C'E' DA AGGIUSTARE L'HEADER IN SUPPORT
