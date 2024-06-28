@@ -12,7 +12,7 @@
         die('id del prodotto non trovato');
     }
 
-    $productId = $_GET['id'];
+    $varianteId = $_GET['id'];
 
     $statement = DB::getInstance()->prepare(
                 "SELECT 
@@ -34,10 +34,10 @@
                 JOIN 
                     venditore ON prodotto.id_venditore = venditore.id
                 WHERE 
-                    prodotto.id = ?
+                    variante.id = ?
                 ");
 
-    $statement->bind_param('i', $productId);
+    $statement->bind_param('i', $varianteId);
     $statement->execute();
     $result = $statement->get_result();
 
@@ -87,9 +87,21 @@
             $template->setContent("altro.id", $row['id']);
         }
 
+        $statement = DB::getInstance()->prepare("SELECT * FROM variante WHERE prodotto = ?");
+        $statement->bind_param('i', $varianteId);
+        $statement->execute();
+        $result = $statement->get_result();
+
+        foreach ($result as $row) {
+            $template->setContent("variante_id", $row['id']);
+            $template->setContent("altro.prezzo", $row['prezzo']);
+            $template->setContent("altro.nome", $row['nome']);
+            $template->setContent("altro.id", $row['id']);
+        }
+
         $template->close();
     } else {
         echo "Product not found.";
     }
 
-?>
+

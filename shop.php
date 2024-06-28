@@ -17,7 +17,7 @@
     $footer = new Template("footer");
 
     $statement = DB::getInstance()->prepare(
-                "SELECT variante.id, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome, prodotto.id
+                "SELECT variante.id as id_variante, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome, prodotto.id
                 FROM variante 
                 JOIN prodotto ON variante.prodotto = prodotto.id 
                 ORDER BY prodotto.nome, variante.colore
@@ -33,7 +33,7 @@
             $body->setContent("url_immagine", "inkspire-html/images/" . $row['url_immagine']);
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("nome", $row['nome'] . ' - ' . $row['colore']);
-            $body->setContent("id", $row['id']);
+            $body->setContent("id", $row['id_variante']);
         }
     }
 

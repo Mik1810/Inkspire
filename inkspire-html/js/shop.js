@@ -10,7 +10,29 @@ $(document).ready(function() {
             data: {page: page},
 
             success: function (response) {
-                $('#list-cardbox').append(response);
+                console.log(JSON.parse(response))
+                let data = JSON.parse(response);
+                let html_string = '';
+
+                for(let variante of data) {
+                    html_string += `<div class="col-sm-6 col-md-4 col-lg-3"> 
+                                        <div class="box">
+                                            <a href="detail.php?id=${variante['id_variante']}">
+                                                <div class="img-box">
+                                                    <img src="inkspire-html/images/${variante['url_immagine']}" alt="">
+                                                </div>
+                                                <div class="detail-box">
+                                                <h6>${variante['nome']} - ${variante['colore']}</h6>
+                                                <h6>€ <span>${variante['prezzo']}</span></h6>
+                                                </div>
+                                                <div class="new">
+                                                    <span>New</span>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>`;
+                }
+                $('#list-cardbox').append(html_string);
                 page++;
                 $('#page').text(page);
             },
