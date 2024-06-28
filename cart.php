@@ -13,7 +13,6 @@ require "include/template2.inc.php";
 
 //Cose da fare per il futuro: icona del numero sul simbolo del carrello
 
-// 4. Gestire il totale del carrello
 // 5. Gestire il checkout
 $body = new Template("cart");
 $header = new Template("header");

@@ -10,7 +10,8 @@ function stepUp(event) {
         type: 'POST',
         data: {
             id: id,
-            action: 'increase'
+            action: 'increase',
+            quantity: 1
         },
 
         success: function (response) {

@@ -4,7 +4,7 @@ session_start();
 require "include/config.inc.php";
 require "include/db.inc.php";
 
-function increase_cart($id, $is_regalo) {
+function increase_cart($id, $is_regalo, $quantity) {
     // Se non esiste la sessione cart la inizializzo
     if(!isset($_SESSION['cart']['items'])) {
         $_SESSION['cart'] = array();
@@ -18,20 +18,20 @@ function increase_cart($id, $is_regalo) {
 
     // Salvo nella sessione il prodotto
     if(!isset($_SESSION['cart']['items'][$id]['quantity'])) {
-        $_SESSION['cart']['items'][$id]['quantity'] = 1;
+        $_SESSION['cart']['items'][$id]['quantity'] = $quantity;
         $_SESSION['cart']['items'][$id]['is_regalo'] = $is_regalo;
 
     } else {
-        $_SESSION['cart']['items'][$id]['quantity'] = $_SESSION['cart']['items'][$id]['quantity'] + 1;
+        $_SESSION['cart']['items'][$id]['quantity'] = $_SESSION['cart']['items'][$id]['quantity'] + $quantity;
         if($_SESSION['cart']['items'][$id]['is_regalo'] === 0 && $is_regalo) {
             $_SESSION['cart']['items'][$id]['is_regalo'] = 1;
         }
     }
 
     if (!isset($_SESSION['cart']['price'])) {
-        $_SESSION['cart']['price'] = round($row['prezzo'], 2);
+        $_SESSION['cart']['price'] = round($row['prezzo']*$quantity, 2);
     } else {
-        $_SESSION['cart']['price'] = round($_SESSION['cart']['price'] + $row['prezzo'], 2);
+        $_SESSION['cart']['price'] = round($_SESSION['cart']['price'] + $row['prezzo']*$quantity, 2);
     }
     echo json_encode($_SESSION['cart']);
 }
@@ -102,9 +102,9 @@ if(isset($_POST['action']) ) {
     if ($_POST['action'] == 'increase') {
         if(isset($_POST['is_regalo'])){
             $is_regalo = intval($_POST['is_regalo']);
-            increase_cart($id, $is_regalo);
+            increase_cart($id, $is_regalo, intval($_POST['quantity']));
         } else if(isset($_SESSION['cart']['items'][$id]['is_regalo'])) {
-            increase_cart($id, $_SESSION['cart']['items'][$id]['is_regalo']);
+            increase_cart($id, $_SESSION['cart']['items'][$id]['is_regalo'], intval($_POST['quantity']));
         } else {
             throw new Exception("Azione non valida");
         }
