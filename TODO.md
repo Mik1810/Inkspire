@@ -12,8 +12,10 @@ Michael:
 - [x] Aggiungere la possibilità di visualizzare le recensioni sotto al prodotto
 - [x] Rimuovere il bottone di acquista ora daòlla pagina di dettaglio
 - [x] Dare la funzionalità di aggiungere un numero specifico di prodotti usando il + e il - nella pagina di dettaglio
-- [ ] Rivedere la struttura delle singole card nello shop aggiungendo del border radius, un po' di colore e il 
+- [x] Rivedere la struttura delle singole card nello shop aggiungendo del border radius, un po' di colore e il 
 cartellino new randomicamente
+- [ ] Gestire l'acquisto finto dei prodotti, con inserimento della carta di credito, finto caricamento
+e riepilogo (guardare link inviato su whatsapp)
 
 Giulia:
 - [ ] Info personali
