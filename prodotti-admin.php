@@ -7,25 +7,6 @@
     require "include/db.inc.php";
     require "include/template2.inc.php";
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
-        $id = $_POST['id'];
-        $nome = $_POST['nome'];
-        $descrizione = $_POST['descrizione'];
-        $categoria = $_POST['categoria'];
-        $venditore_id = $_POST['venditore_id'];
-    
-        $statement = DB::getInstance()->prepare(
-            "UPDATE prodotto SET nome = ?, descrizione = ?, categoria = ?, id_venditore = ? WHERE id = ?"
-        );
-        $statement->bind_param('sssii', $nome, $descrizione, $categoria, $venditore_id, $id);
-    
-        if ($statement->execute()) {
-            echo json_encode(["success" => true]);
-        } else {
-            echo json_encode(["success" => false]);
-        }
-        exit;
-    }
                                            
     $body = new Template("prodotti-admin");
 

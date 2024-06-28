@@ -106,7 +106,7 @@
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
-        <a class="brand-logo" href="admin_dashboard.html"><img src="images/favicon.png" alt="logo" width="15%"/></a>
+        <a class="brand-logo" href="admin_dashboard.html"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
         <a class="navbar-brand brand-logo-mini" href="admin_dashboard.html"><img src="images/logo-mini.svg" alt="logo"/></a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
@@ -118,7 +118,7 @@
             
             <div class="input-group">
               <i class="fa fa-search" aria-hidden="true"></i>
-              <input type="text" class="form-control" placeholder="Search Products.." aria-label="search" aria-describedby="search">
+              <input type="text" class="form-control" id="search-input" placeholder="Search Products.." aria-label="search" aria-describedby="search">
             </div>
           </li>
         </ul>
@@ -180,7 +180,7 @@
           </li>
           <li class="nav-item dropdown mr-4 d-lg-flex d-none">
             <a class="nav-link count-indicatord-flex align-item s-center justify-content-center" href="#">
-              <i class="icon-grid"></i>
+              
             </a>
           </li>
         </ul>
@@ -195,7 +195,7 @@
       <nav class="sidebar sticky-top" id="sidebar" style="background-color: var(--primary-color);">
         <div class="user-profile">
           <div class="user-image">
-            <img src="images/dog1.jpg">
+            <img src="inkspire-html/images/dog1.jpg">
           </div>
           <div class="user-name">
               Michael se ne sta uscendo di testa
@@ -361,45 +361,48 @@
     <!-- page-body-wrapper ends -->
   </div>
   <!-- container-scroller -->
-  <script>document.addEventListener('DOMContentLoaded', function() {
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.update-btn').forEach(button => {
-      button.addEventListener('click', function() {
-        const row = button.closest('tr');
-        const id = row.getAttribute('data-id');
-        const nome = row.querySelector('.nome-input').value;
-        const descrizione = row.querySelector('.descrizione-input').value;
-        const categoria = row.querySelector('.categoria-input').value;
-        const venditoreId = row.querySelector('.venditore-input').value;
+        button.addEventListener('click', function() {
+            const row = button.closest('tr');
+            const id = row.getAttribute('data-id');
+            const nome = row.querySelector('.nome-input').value;
+            const descrizione = row.querySelector('.descrizione-input').value;
+            const categoria = row.querySelector('.categoria-input').value;
+            const venditoreId = row.querySelector('.venditore-input').value;
 
-        console.log(venditoreId)
-
-        fetch('prodotti-admin.php', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-          },
-          body: new URLSearchParams({
-            id: id,
-            nome: nome,
-            descrizione: descrizione,
-            categoria: categoria,
-            venditore_id: venditoreId
-          })
-        })
-        .then(response => response.text()) 
+            fetch('prodotti-admin-crud.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    state: 1,
+                    id: id,
+                    nome: nome,
+                    descrizione: descrizione,
+                    categoria: categoria,
+                    venditore_id: venditoreId
+                })
+            })
+            .then(response => response.text())
             .then(text => {
-                console.log(text);
+                console.log('Server response:', text);
                 const data = JSON.parse(text);
-          if (data.success) {
-            alert('Prodotto aggiornato');
-          } else {
-            alert('Errore nell\'aggiornamento del prodotto');
-          }
-        })
-        .catch(error => console.error('Error:', error));
-      });
+                if (data.success) {
+                    alert('Elemento aggiornato');
+                } else {
+                    alert('Errore durante l\'aggiornamento');
+                }
+            })
+            .catch(error => {
+                console.error('Errore di rete:', error);
+                alert('Errore di rete: ' + error.message);
+            });
+        });
     });
-  });
+});
 
   document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.delete-icon').forEach(icon => {
@@ -407,13 +410,13 @@
           const id = icon.getAttribute('data-id');
           const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
           if (isConfirmed) {
-              fetch('delete-prodotto.php', {
+              fetch('prodotti-admin-crud.php', {
                   method: 'POST',
                   headers: {
                       'Content-Type': 'application/x-www-form-urlencoded'
                   },
                   body: new URLSearchParams({
-                      
+                      state: 3,
                       id: id
                   })
               })
@@ -436,15 +439,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const table = document.querySelector('table tbody');
         const newRow = document.createElement('tr');
 
-  /*       // Ottieni tutte le opzioni delle categorie esistenti
-        const existingCategoriaOptions = Array.from(document.querySelector('select.categoria-input').options)
-            .map(option => `<option value="${option.value}">${option.textContent}</option>`)
-            .join('');
-
-        // Ottieni tutte le opzioni dei venditori esistenti
-        const existingVenditoreOptions = Array.from(document.querySelector('select.venditore-input').options)
-            .map(option => `<option value="${option.value}">${option.textContent}</option>`)
-            .join(''); */
 
         newRow.innerHTML = `
             <td>
@@ -487,12 +481,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
-            fetch('add-prodotto.php', {
+            fetch('prodotti-admin-crud.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'
                 },
                 body: new URLSearchParams({
+                    state: 2,
                     nome: nome,
                     descrizione: descrizione,
                     categoria: categoria,
@@ -518,7 +513,30 @@ document.addEventListener('DOMContentLoaded', function() {
             row.remove();
         });
     }
-});</script>
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-input');
+
+    searchInput.addEventListener('input', function() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        
+        const tableRows = document.querySelectorAll('table tbody tr');
+        
+        tableRows.forEach(row => {
+            const productName = row.querySelector('.nome-input').value.toLowerCase();
+            const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
+            const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
+            const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
+
+            if (productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
   <!-- base:js -->
   <script src="js/vendor.bundle.base.js"></script>
   <!-- endinject -->

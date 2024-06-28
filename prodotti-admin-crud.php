@@ -1,0 +1,64 @@
+<?php
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+require "include/config.inc.php";
+require "include/db.inc.php";
+require "include/template2.inc.php";
+
+$mysqli = DB::getInstance();
+
+$response = [];
+
+if (!isset($_REQUEST['state'])) {
+    $_REQUEST['state'] = 0;
+}
+
+switch ($_REQUEST['state']) {
+    case 0:
+        break;
+
+    case 1:
+        $venditore_id = $_POST['venditore_id'];
+        $stmt = $mysqli->prepare("UPDATE prodotto SET nome = ?, descrizione = ?, categoria = ?, id_venditore = ? WHERE id = ?");
+        $stmt->bind_param("sssii", $_POST['nome'], $_POST['descrizione'], $_POST['categoria'], $venditore_id, $_POST['id']);
+
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
+    
+        case 2:
+            $stmt = $mysqli->prepare("INSERT INTO prodotto (nome, descrizione, categoria, id_venditore) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param('sssi',  $_POST['nome'], $_POST['descrizione'], $_POST['categoria'], $_POST['venditore_id']);
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+            break;
+            
+            case 3:
+                $stmt = $mysqli->prepare("DELETE FROM prodotto WHERE id = ?");
+                $stmt->bind_param('sssi',  $_POST['id']);
+                if ($stmt->execute()) {
+                    $response['success'] = true;
+                } else {
+                    $response['success'] = false;
+                    $response['message'] = $stmt->error;
+                }
+                break;
+    
+
+}
+
+header('Content-Type: application/json');
+echo json_encode($response);
+
+?>
