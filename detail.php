@@ -24,6 +24,7 @@
                     variante.colore AS colore,
                     prodotto.descrizione AS descrizione,
                     prodotto.categoria as categoria,
+                    prodotto.id as id_prodotto,
                     venditore.nome AS nome_venditore,
                     venditore.email AS email_venditore,
                     venditore.telefono AS telefono_venditore
@@ -41,6 +42,7 @@
     $statement->execute();
     $result = $statement->get_result();
 
+
     if($result->num_rows > 0)  {
         $row = $result->fetch_assoc();
         $template = new Template("detail");
@@ -53,6 +55,8 @@
         $template->setContent("venditore.nome", $row['nome_venditore']);
         $template->setContent("venditore.email", $row['email_venditore']);
         $template->setContent("venditore.telefono", $row['telefono_venditore']);
+
+        $prodottoId = $row['id_prodotto'];
 
         $categoria = $row['categoria'];
         if ($row['disponibilita'] > 0){
@@ -73,10 +77,12 @@
                     variante ON prodotto.id = variante.prodotto
                 WHERE 
                     prodotto.categoria = ?
+                AND 
+                    variante.id != ?
                 LIMIT 3
                 ");
 
-        $statement->bind_param('s', $categoria);
+        $statement->bind_param('si', $categoria, $varianteId);
         $statement->execute();
         $result = $statement->get_result();
 
@@ -87,17 +93,6 @@
             $template->setContent("altro.id", $row['id']);
         }
 
-        $statement = DB::getInstance()->prepare("SELECT * FROM variante WHERE prodotto = ?");
-        $statement->bind_param('i', $varianteId);
-        $statement->execute();
-        $result = $statement->get_result();
-
-        foreach ($result as $row) {
-            $template->setContent("variante_id", $row['id']);
-            $template->setContent("altro.prezzo", $row['prezzo']);
-            $template->setContent("altro.nome", $row['nome']);
-            $template->setContent("altro.id", $row['id']);
-        }
 
         $template->close();
     } else {

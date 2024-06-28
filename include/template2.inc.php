@@ -744,7 +744,20 @@ Class Template {
 			$this->setContent("user.email", $_SESSION['user']['email']);
 		} else {
 			$this->setContent("user.nome", "Login");
+		}
 
+		if(isset($_SESSION['cart'])){
+			$quantity = 0;
+			foreach ($_SESSION['cart']['items'] as $key => $value) {
+				$quantity += $value['quantity'];
+			}
+			if($quantity == 0) {
+				$this->setContent("badge", "");
+				$this->setContent("cart_number", 0);
+			} else {
+				$this->setContent("badge", "badge");
+				$this->setContent("cart_number", $quantity);
+			}
 		}
 
 		if ($this->cache->caching == TRUE){
@@ -1756,4 +1769,3 @@ Class Skinlet extends Template {
 	
 }
 
-?>
