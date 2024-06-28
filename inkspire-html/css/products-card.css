@@ -1,0 +1,23 @@
+:root {
+    --light-pink: #f9ece6;
+}
+
+.prodotti-custom{
+    border-radius: 2rem;
+}
+
+.image-products {
+    border-radius: 1.4rem;
+    border: 0.2rem var(--light-pink) solid;
+}
+
+.title-card {
+    margin-left: 0.8rem;
+    margin-right: 0.8rem;
+}
+
+.price-card {
+    margin-right: 0.8rem;
+    min-width: fit-content;
+    display: inline-flex;
+}

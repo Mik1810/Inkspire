@@ -8,10 +8,10 @@
 - Tutta parte admin e crud
 
 Michael:
-- [ ] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
-- [ ] Aggiungere la possibilità di visualizzare le recensioni sotto al prodotto
-- [ ] Rimuovere il bottone di acquista ora daòlla pagina di dettaglio
-- [ ] Dare la funzionalità di aggiungere un numero specifico di prodotti usando il + e il - nella pagina di dettaglio
+- [x] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
+- [x] Aggiungere la possibilità di visualizzare le recensioni sotto al prodotto
+- [x] Rimuovere il bottone di acquista ora daòlla pagina di dettaglio
+- [x] Dare la funzionalità di aggiungere un numero specifico di prodotti usando il + e il - nella pagina di dettaglio
 - [ ] Rivedere la struttura delle singole card nello shop aggiungendo del border radius, un po' di colore e il 
 cartellino new randomicamente
 
@@ -20,3 +20,4 @@ Giulia:
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
 # HO COMMENTATO IL PULSANTE CERCA DATO CHE NON LO IMPLEMENTIAMO, SE NON VI PIACE COSI' RIMETTETELO MA C'E' DA AGGIUSTARE L'HEADER IN SUPPORT
+# non è vero, sta messo bene

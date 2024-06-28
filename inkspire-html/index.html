@@ -33,6 +33,7 @@
 
   <!--Custom made css-->
   <link href="inkspire-html/css/cart-badge.css" rel="stylesheet" />
+  <link href="inkspire-html/css/products-card.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -151,20 +152,20 @@
       <div class="row">
         <!-- Qua mettiamo le cardbox dei prodotti -->
         <[foreach]>
-          <div class="col-sm-6 col-md-4 col-lg-3">
-          <div class="box">
-            <a href="">
+          <div class="col-sm-6 col-md-4 col-lg-3 prodotti-custom">
+          <div class="box prodotti-custom">
+            <a href="detail.php?id=<[id]>">
               <div class="img-box">
-                <img src="<[url_immagine]>" alt="">
+                <img class="image-products" src="<[url_immagine]>" alt="">
               </div>
               <div class="detail-box">
-                <h6>
+                <h6 class="title-card">
                   <[nome]>
                 </h6>
-                <h6>
+                <h6 class="price-card">
                   €
                   <span>
-                    <[prezzo]>
+                    &nbsp;<[prezzo]>
                   </span>
                 </h6>
               </div>

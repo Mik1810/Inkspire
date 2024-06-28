@@ -18,7 +18,8 @@
     $body->setContent("home", "Ciao, sono Michael e qui non funziona niente :)!");
 
     $statement = DB::getInstance()->prepare("
-                SELECT variante.url_immagine, variante.prezzo, prodotto.nome 
+                SELECT variante.url_immagine, variante.prezzo, prodotto.nome,
+                variante.id as id_variante
                 FROM variante 
                 JOIN prodotto ON variante.prodotto = prodotto.id
                 ORDER BY RAND()
@@ -33,6 +34,7 @@
             $body->setContent("url_immagine", "inkspire-html/images/" . $row['url_immagine']);
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("nome", $row['nome']);
+            $body->setContent("id", $row['id_variante']);
         }
     }
 

@@ -93,6 +93,35 @@
             $template->setContent("altro.id", $row['id']);
         }
 
+        $statement = DB::getInstance()->prepare(
+            "SELECT recensione.commento, recensione.stelle 
+                    FROM recensione 
+                    WHERE recensione.prodotto = ?");
+
+        $statement->bind_param('i',     $prodottoId);
+        $statement->execute();
+        $result = $statement->get_result();
+
+
+        if($result->num_rows > 0)  {
+            foreach ($result as $row) {
+                $template->setContent("recensione_testo", $row['commento']);
+                $i = 1;
+                while($i <= $row['stelle']){
+                    $template->setContent("stella_$i", "fa fa-star");
+                    $i++;
+                }
+                while($i <= 5){
+                    $template->setContent("stella_$i", "fa fa-star-o");
+                    $i++;
+                }
+
+            }
+        } else {
+            $template->setContent("nessuna_recensione", "Nessuno ha ancora lasciato una recesione🙄... ");
+        }
+
+
 
         $template->close();
     } else {

@@ -197,6 +197,34 @@
                   <span>Telefono: <b><[venditore.telefono]></b></span>
                 </div>
                 <hr>
+                <ul class="nav nav-pills nav-justified mb-3" id="ex3" role="tablist">
+                  <li class="nav-item d-flex" role="presentation">
+                    <span class="nav-link d-flex align-items-center justify-content-center w-100 active" style="background: #f89cab">Recensioni</span>
+                  </li>
+                </ul>
+                <div>
+                  <span><[nessuna_recensione]></span>
+                  <[foreach]>
+                    <div class="recensione">
+                      <div class="stelle">
+                        <div class="text-warning mb-1 me-2">
+                          <i class="<[stella_1]>"></i>
+                          <i class="<[stella_2]>"></i>
+                          <i class="<[stella_3]>"></i>
+                          <i class="<[stella_4]>"></i>
+                          <i class="<[stella_5]>"></i>
+                        </div>
+                      <div class="recensione-testo">
+                        <span><[recensione_testo]></span>
+                      </div>
+
+                  <[/foreach]>
+                    </div>
+                </div>
+
+              </div>
+
+                <hr>
                 <div class="row mb-2">
                   <div class="col-12 col-md-6">
                     <ul class="list-unstyled mb-0">
@@ -211,25 +239,6 @@
                     </ul>
                   </div>
                 </div>
-              </div>
-              <div class="tab-pane fade mb-2" id="ex1-pills-2" role="tabpanel" aria-labelledby="ex1-tab-2">
-                Tab content or sample information now <br />
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-              </div>
-              <div class="tab-pane fade mb-2" id="ex1-pills-3" role="tabpanel" aria-labelledby="ex1-tab-3">
-                Another tab content or sample information now <br />
-                Dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-                commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum.
-              </div>
-              <div class="tab-pane fade mb-2" id="ex1-pills-4" role="tabpanel" aria-labelledby="ex1-tab-4">
-                Some other tab content or sample information now <br />
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                officia deserunt mollit anim id est laborum.
               </div>
             </div>
           </div>
