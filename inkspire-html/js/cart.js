@@ -159,3 +159,42 @@ function removeItem(event) {
     })
 
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const button = document.querySelector("#buy-button");
+
+    button.addEventListener('click', function() {
+        showLoading();
+    });
+    function showLoading() {
+        document.getElementById("overlay").style.display = "block";
+        setTimeout(hideLoading, 3000); // Dura 3 secondi
+    }
+
+    async function hideLoading() {
+        $.ajax({
+            url: 'user-requests.php',
+            type: 'POST',
+            data: {
+                action: 'logged_in'
+            },
+
+            success: function (response) {
+                const data = JSON.parse(response)
+                console.log(data)
+                if(data['error']) {
+                    document.getElementById("overlay").style.display = "none";
+                    window.location.href = 'login.php'; // Reindirizzamento alla pagina login.php
+                } else {
+                    document.getElementById("overlay").style.display = "none";
+                    window.location.href = 'payment.php'; // Reindirizzamento alla pagina payment.php
+                }
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        })
+    }
+});

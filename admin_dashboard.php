@@ -15,4 +15,3 @@
     //$session = json_encode($_SESSION);
     //echo "<script>console.log('Session: ', $session);</script>";
     echo print_r($_SESSION);
-?>
