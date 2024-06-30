@@ -6,6 +6,7 @@
 
     session_start();
     save_cart();
+    session_destroy();
     Header("Location: index.php");
 
 ?>

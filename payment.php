@@ -15,7 +15,8 @@ require "include/utils.inc.php";
 // Una persona per entrare qui deve essere per forza loggata, quindi prima di
 // farlo entrare qui devo reindirizzarla al login nel caso in cui non sia loggata
 
-if(isset($_POST['buy'])) {
+if(isset($_POST['buy']) ) {
+    $id_indirizzo = $_POST['address_id'];
 
     /*
      * Array ( [nome_cognome] => Michael Piccirilli
@@ -29,55 +30,46 @@ if(isset($_POST['buy'])) {
     $nome = explode(" ", $_POST['nome_cognome'])[0];
     $cognome = explode(" ", $_POST['nome_cognome'])[1];
 
-    /* Possibili problemi: L'indirizzo potrebbe non esistere, e in tal caso cosa dovrei fare?
-     * Possibili problemi: IL codice ordine potrebbe esistere e potrebbe non riuscire la query di inserimento
+     /* Possibili problemi: IL codice ordine potrebbe esistere e potrebbe non riuscire la query di inserimento
      * ma con una probabilità piccolissima
      * Possibili problemi: Dovrei salvare il metodo di pagamento nella relativa tabella se l'utente
      * sceglie di salvare con una select la carta
      */
-    //1. Mi prendo l'indirizzo a cui spedire dato il nome e il cognome della persona salvata in sessione
-    $statement = DB::getInstance()->prepare("SELECT id FROM indirizzo WHERE nome = ? AND cognome = ?");
-    $statement->bind_param('ss', $nome, $cognome);
-    $statement->execute();
-    $id_indirizzo = $statement->get_result()->fetch_assoc()['id'];
 
-    //2. Mi prendo l'id dell'utente dato il nome e il cognome della persona salvata in sessione
+    // 1. Mi prendo l'id dell'utente dato il nome e il cognome della persona salvata in sessione
     $statement = DB::getInstance()->prepare("SELECT id FROM utente WHERE nome = ? AND cognome = ?");
     $statement->bind_param('ss', $nome, $cognome);
     $statement->execute();
     $id_utente = $statement->get_result()->fetch_assoc()['id'];
 
-    // 3. Genero un codice ordine randomico di 6 cifre numeriche
+    // 2. Genero un codice ordine randomico di 6 cifre numeriche
     $codice_ordine = rand(100000, 999999);
 
-    // 4. Lo stato iniziale è "In elaborazione"
+    // 3. Lo stato iniziale è "In elaborazione"
     $stato = "In elaborazione";
 
-    // 5. La data di emissione è la data attuale
+    // 4. La data di emissione è la data attuale
     $data_emissione = date('Y-m-d H:i:s');
 
-    // 6. Mi prendo l'id del metodo di pagamento dato il nome e il cognome della persona salvata in sessione
+    // 5. Mi prendo l'id del metodo di pagamento dato il nome e il cognome della persona salvata in sessione
     $statement = DB::getInstance()->prepare("SELECT id FROM metodo_di_pagamento WHERE nome_titolare = ? AND cognome_titolare = ?");
     $statement->bind_param('ss', $nome, $cognome);
     $statement->execute();
     $id_metodo_di_pagamento = $statement->get_result()->fetch_assoc()['id'];
 
-    // 7. Devo calcolare il prezzo totale dell'ordine
+    // 6. Devo calcolare il prezzo totale dell'ordine
     $prezzo = floatval($_SESSION['cart']['price']) + floatval($_SESSION['cart']['shipping']);
 
-    // 8. Ora devo salvare l'ordine
+    // 7. Ora devo salvare l'ordine
     $statement = DB::getInstance()->prepare(
         "INSERT INTO ordine (codice_ordine, stato, data_emissione, prezzo, id_indirizzo, id_metodo_di_pagamento, id_utente) 
                 VALUES (?, ?, ?, ?, ?, ?, ?)");
     $statement->bind_param('issdiii', $codice_ordine, $stato, $data_emissione, $prezzo, $id_indirizzo, $id_metodo_di_pagamento, $id_utente);
     $statement->execute();
 
-    // 9. Mi prendo l'id dell'ordine appena inserito
+    // 8. Mi prendo l'id dell'ordine appena inserito
     $id_ordine = $statement->insert_id;
 
-    // 10. Ora devo salvare i prodotti dell'ordine dentro compone
-
-    // 11. Mi prendo il carrello dell'utente dalla sessione
     /*
      * Array (
      *      [user] => Array (
@@ -107,6 +99,7 @@ if(isset($_POST['buy'])) {
      *     )
      * */
 
+    // 9. Ora devo salvare i prodotti dell'ordine dentro compone
     $cart = $_SESSION['cart']['items'];
     // compone(id, ordine, variante, quantita, is_regalo)
     foreach($cart as $id => $item) {
@@ -116,10 +109,19 @@ if(isset($_POST['buy'])) {
         $statement->execute();
     }
 
-    return;
+    // 10. Ora devo ripulire il carrello e reindirizzare l'utente alla pagina di successo
+    unset($_SESSION['cart']);
+    $statement = DB::getInstance()->prepare("DELETE FROM carrello WHERE id_utente = ?");
+    $statement->bind_param('i', $id_utente);
+    $statement->execute();
+
+    Header("Location: order-summary.php?order_id=".$id_ordine);
 }
 
 $body = new Template("payment");
+
+$body->setContent("address_id", $_GET['address_id']);
+
 
 if(isset($_SESSION['user']['nome']) && isset($_SESSION['user']['cognome'])){
     $statement = DB::getInstance()->prepare("SELECT * FROM metodo_di_pagamento WHERE nome_titolare = ? AND cognome_titolare = ?");

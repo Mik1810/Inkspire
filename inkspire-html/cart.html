@@ -114,6 +114,16 @@
                         <option value="2">Veloce - €5.00</option>
                       </select>
                     </div>
+
+                    <h5 class="text-uppercase mb-3">Indirizzo</h5>
+
+                    <div class="mb-4 pb-2">
+                      <select id="address-select" style="width: 18vw; font-size: 16px;" class="select form-select">
+                        <[foreach]>
+                        <option value="<[id_indirizzo]>"><[indirizzo]></option>
+                        <[/foreach]>
+                      </select>
+                    </div>
   
                     <hr class="my-4">
   
@@ -225,6 +235,8 @@
         <i class="fa fa-spinner fa-spin"></i>
       </div>
     </div>
+
+    <span id="id_utente" style="display:none;"><[id_utente]></span>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="inkspire-html/js/cart.js"></script>

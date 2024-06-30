@@ -1,5 +1,7 @@
 <?php
 
+    session_start();
+
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
@@ -96,9 +98,9 @@
         $statement = DB::getInstance()->prepare(
             "SELECT recensione.commento, recensione.stelle 
                     FROM recensione 
-                    WHERE recensione.prodotto = ?");
+                    WHERE   recensione.prodotto = ?");
 
-        $statement->bind_param('i',     $prodottoId);
+        $statement->bind_param('i', $prodottoId);
         $statement->execute();
         $result = $statement->get_result();
 
@@ -128,4 +130,3 @@
         echo "Product not found.";
     }
 
-    ?>

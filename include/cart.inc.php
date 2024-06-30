@@ -17,5 +17,4 @@ function save_cart(): void
             }
         }
     }
-    session_destroy();
 }

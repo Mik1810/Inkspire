@@ -16,6 +16,8 @@ Michael:
 cartellino new randomicamente
 - [ ] Gestire l'acquisto finto dei prodotti, con inserimento della carta di credito, finto caricamento
 e riepilogo (guardare link inviato su whatsapp)
+- [ ] Aggiungere un id_utente nella tabella indirizzo nell'ER
+- [ ] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 
 Giulia:
 - [ ] Info personali

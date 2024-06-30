@@ -120,9 +120,8 @@ INSERT INTO reso (codice, stato, motivazione, ordine, utente) VALUES
 
 -- Popolamento della tabella domicilio
 INSERT INTO domicilio (utente, indirizzo) VALUES 
-(1, 1),
-(2, 2),
-(3, 3),
+(2, 1),
+(3, 2),
 (4, 3);
 
 -- Popolamento della tabella preferiti

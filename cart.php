@@ -66,6 +66,7 @@ if(isset($_SESSION['cart']['items'])) {
             }
         }
     }
+
     $body->setContent("numero_articoli", $numero_articoli);
     $body->setContent("prezzo_articoli", $prezzo_articoli);
 
@@ -73,7 +74,32 @@ if(isset($_SESSION['cart']['items'])) {
     // ci pensa javascript
     $body->setContent("totale", $prezzo_articoli+2);
 }
+if(isset($_SESSION['user'])) {
+
+    $body->setContent("id_utente", $_SESSION['user']['id']);
+
+    $id_utente = intval($_SESSION['user']['id']);
+    $statement = DB::getInstance()->prepare(
+        "SELECT i.* FROM utente u
+               JOIN domicilio d ON u.id = d.utente
+               JOIN indirizzo i ON d.indirizzo = i.id
+               WHERE d.utente = ?");
+    $statement->bind_param('i', $id_utente);
+    $statement->execute();
+    $result = $statement->get_result();
+
+    if($result->num_rows > 0)  {
+        foreach ($result as $row) {
+            $body->setContent("id_indirizzo", $row['id']);
+            $body->setContent("indirizzo", $row['via'].", ".$row['civico'].", ".$row['provincia']);
+        }
+    } else {
+        $body->setContent("id_indirizzo", 0);
+        $body->setContent("indirizzo", "Non hai un indirizzo di consegna");
+    }
+} else {
+    $body->setContent("id_indirizzo", 0);
+    $body->setContent("indirizzo", "Non hai un indirizzo di consegna");
+}
 $body->setContent("header", $header->get());
 $body->close();
-
-?>

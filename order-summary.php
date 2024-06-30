@@ -13,5 +13,5 @@ require "include/config.inc.php";
 require "include/utils.inc.php";
 
 
-$body = new Template("payment-successful");
+$body = new Template("order-summary");
 $body->close();

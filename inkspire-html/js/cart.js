@@ -163,9 +163,12 @@ function removeItem(event) {
 document.addEventListener('DOMContentLoaded', function() {
 
     const button = document.querySelector("#buy-button");
+    const id_utente = document.querySelector('#id_utente').innerText
 
     button.addEventListener('click', function() {
-        showLoading();
+        if(!isNaN(parseInt(id_utente))) {
+            showLoading();
+        } else alert("Devi essere loggato per effettuare un ordine!")
     });
     function showLoading() {
         document.getElementById("overlay").style.display = "block";
@@ -197,6 +200,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     async function hideLoading() {
+        const address = document.querySelector("#address-select").value
+        if(address === "0") {
+            alert("Seleziona un indirizzo valido!")
+            return;
+        }
         $.ajax({
             url: 'user-requests.php',
             type: 'POST',
@@ -212,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     window.location.href = 'login.php'; // Reindirizzamento alla pagina login.php
                 } else {
                     document.getElementById("overlay").style.display = "none";
-                    window.location.href = 'payment.php'; // Reindirizzamento alla pagina payment.php
+                    window.location.href = `payment.php?address_id=${address}`; // Reindirizzamento alla pagina payment.php
                 }
             },
 
