@@ -30,7 +30,7 @@
 		}
 
     .row{
-      width: 1300px;
+      width: 1500px;
     }
 
 
@@ -106,8 +106,8 @@
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
-        <a class="brand-logo" href="admin_dashboard.html"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
-        <a class="navbar-brand brand-logo-mini" href="admin_dashboard.html"><img src="images/logo-mini.svg" alt="logo"/></a>
+        <a class="brand-logo" href="admin_dashboard.php"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
+        <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"><img src="images/logo-mini.svg" alt="logo"/></a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -206,67 +206,42 @@
         </div>
         <ul class="nav">
           <li class="nav-item">
-            <a class="nav-link" href="admin_dashboard.html">
-              <i class="fa fa-globe menu-icon"></i>
+            <a class="nav-link" href="admin_dashboard.php">
+    
               <span class="menu-title">Dashboard</span>
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#prodotti.html" aria-expanded="false" aria-controls="ui-basic">
-              <i class="icon-disc menu-icon"></i>
+            <a class="nav-link" data-toggle="collapse" href="prodotti-admin.php" aria-expanded="false" aria-controls="ui-basic">
+              
               <span class="menu-title">Prodotti</span>
-              <i class="menu-arrow"></i>
+             
             </a>
-            <div class="collapse" id="ui-basic">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/ui-features/buttons.html">Buttons</a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/ui-features/typography.html">Typography</a></li>
-              </ul>
-            </div>
+
           </li>
           <li class="nav-item">
             <a class="nav-link" href="pages/forms/basic_elements.html">
-              <i class="icon-file menu-icon"></i>
               <span class="menu-title">Form elements</span>
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="pages/charts/chartjs.html">
-              <i class="icon-pie-graph menu-icon"></i>
               <span class="menu-title">Charts</span>
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="pages/tables/basic-table.html">
-              <i class="icon-command menu-icon"></i>
               <span class="menu-title">Tables</span>
             </a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="pages/icons/feather-icons.html">
-              <i class="icon-help menu-icon"></i>
               <span class="menu-title">Icons</span>
             </a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
-              <i class="icon-head menu-icon"></i>
-              <span class="menu-title">User Pages</span>
-              <i class="menu-arrow"></i>
-            </a>
-            <div class="collapse" id="auth">
-              <ul class="nav flex-column sub-menu">
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/login.html"> Login </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/login-2.html"> Login 2 </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/register.html"> Register </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/register-2.html"> Register 2 </a></li>
-                <li class="nav-item"> <a class="nav-link" href="pages/samples/lock-screen.html"> Lockscreen </a></li>
-              </ul>
-            </div>
-          </li>
+          
           <li class="nav-item">
             <a class="nav-link" href="../docs/documentation.html">
-              <i class="icon-book menu-icon"></i>
               <span class="menu-title">Documentation</span>
             </a>
           </li>
@@ -304,10 +279,40 @@
                                 Modifica
                             </th>
                             <th>Elimina</th>
+                            <th>Altro</th>
                           </tr>
                         </thead>
                         <tbody>
+                          <tr id ='new-product-row' style="display: none;">
+                            <td>
+                              <input type="text" value="" class="nome-input">
+                          </td>
+                          <td>
+                              <input type="text" value="" class="descrizione-input">
+                          </td>
+                          <td>
+                              <select class="categoria-input">
+                                  <option value="" selected>Select Category</option>
+                                  <[foreach_categorie]>
+                                  <[/foreach_categorie]>
+                              </select>
+                          </td>
+                          <td>
+                              <select class="venditore-input">
+                                  <option value="" selected>Select Vendor</option>
+                                  <[foreach_venditori]>
+                                  <[/foreach_venditori]>
+                              </select>
+                          </td>
+                          <td>
+                              <button class="save-btn pink-btn">Salva</button>
+                          </td>
+                          <td>
+                              <i class="fa fa-times" aria-hidden="true" style="cursor: pointer;"></i>
+                          </td>
+                          </tr>
                           <[foreach]> 
+                          
                     <tr data-id="<[id]>">
                       <td>
                         <input type="text" value="<[nome]>" class="nome-input">
@@ -334,6 +339,7 @@
                       </td>
                       <td> <i class="fa fa-trash-o delete-icon" aria-hidden="true" data-id="<[id]>" style="cursor: pointer;"></i>
                       </td>
+                      <td><button class="view-button pink-btn" data-id='<[id]>'>View</button> </td>
 
                     </tr>
                     <[/foreach]> 
@@ -361,182 +367,7 @@
     <!-- page-body-wrapper ends -->
   </div>
   <!-- container-scroller -->
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.update-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            const row = button.closest('tr');
-            const id = row.getAttribute('data-id');
-            const nome = row.querySelector('.nome-input').value;
-            const descrizione = row.querySelector('.descrizione-input').value;
-            const categoria = row.querySelector('.categoria-input').value;
-            const venditoreId = row.querySelector('.venditore-input').value;
-
-            fetch('prodotti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
-                    state: 1,
-                    id: id,
-                    nome: nome,
-                    descrizione: descrizione,
-                    categoria: categoria,
-                    venditore_id: venditoreId
-                })
-            })
-            .then(response => response.text())
-            .then(text => {
-                console.log('Server response:', text);
-                const data = JSON.parse(text);
-                if (data.success) {
-                    alert('Elemento aggiornato');
-                } else {
-                    alert('Errore durante l\'aggiornamento');
-                }
-            })
-            .catch(error => {
-                console.error('Errore di rete:', error);
-                alert('Errore di rete: ' + error.message);
-            });
-        });
-    });
-});
-
-  document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.delete-icon').forEach(icon => {
-      icon.addEventListener('click', function() {
-          const id = icon.getAttribute('data-id');
-          const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
-          if (isConfirmed) {
-              fetch('prodotti-admin-crud.php', {
-                  method: 'POST',
-                  headers: {
-                      'Content-Type': 'application/x-www-form-urlencoded'
-                  },
-                  body: new URLSearchParams({
-                      state: 3,
-                      id: id
-                  })
-              })
-              .then(response => response.json())
-              .then(data => {
-                  if (data.success) {
-                      alert('Elemento eliminato');
-                      location.reload();
-                  } else {
-                      alert('Errore durante l\'eliminazione dell\'elemento');
-                  }
-              })
-              .catch(error => console.error('Errore:', error));
-          }
-      });
-  });
-});
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('create-new-product').addEventListener('click', function() {
-        const table = document.querySelector('table tbody');
-        const newRow = document.createElement('tr');
-
-
-        newRow.innerHTML = `
-            <td>
-                <input type="text" value="" class="nome-input">
-            </td>
-            <td>
-                <input type="text" value="" class="descrizione-input">
-            </td>
-            <td>
-                <select class="categoria-input">
-                    <option value="" selected>Select Category</option>
-                    <[foreach_categorie]>
-                            <[/foreach_categorie]>
-                </select>
-            </td>
-            <td>
-                <select class="venditore-input">
-                    <option value="" selected>Select Vendor</option>
-                    <[foreach_venditori]>
-                     <[/foreach_venditori]>
-                </select>
-            </td>
-            <td>
-                <button class="save-btn pink-btn">Salva</button>
-            </td>
-            <td>
-                <i class="fa fa-times" aria-hidden="true" style="cursor: pointer;"></i>
-            </td>
-        `;
-        table.insertBefore(newRow, table.firstChild);
-        addSaveEvent(newRow.querySelector('.save-btn'));
-        addDeleteEvent(newRow.querySelector('.fa-times'));
-    });
-
-    function addSaveEvent(button) {
-        button.addEventListener('click', function() {
-            const row = button.closest('tr');
-            const nome = row.querySelector('.nome-input').value;
-            const descrizione = row.querySelector('.descrizione-input').value;
-            const categoria = row.querySelector('.categoria-input').value;
-            const venditoreId = row.querySelector('.venditore-input').value;
-
-            fetch('prodotti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
-                    state: 2,
-                    nome: nome,
-                    descrizione: descrizione,
-                    categoria: categoria,
-                    venditore_id: venditoreId
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Prodotto aggiunto');
-                    location.reload();
-                } else {
-                    alert('Errore nell\'aggiunta del prodotto');
-                }
-            })
-            .catch(error => console.error('Errore:', error));
-        });
-    }
-
-    function addDeleteEvent(icon) {
-        icon.addEventListener('click', function() {
-            const row = icon.closest('tr');
-            row.remove();
-        });
-    }
-});
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('search-input');
-
-    searchInput.addEventListener('input', function() {
-        const searchText = searchInput.value.trim().toLowerCase();
-        
-        const tableRows = document.querySelectorAll('table tbody tr');
-        
-        tableRows.forEach(row => {
-            const productName = row.querySelector('.nome-input').value.toLowerCase();
-            const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
-            const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
-            const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
-
-            if (productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    });
-});
-</script>
+  <script  src="inkspire-html/js/prodotti-admin.js"></script>
   <!-- base:js -->
   <script src="js/vendor.bundle.base.js"></script>
   <!-- endinject -->

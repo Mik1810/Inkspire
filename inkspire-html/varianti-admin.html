@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags --> 
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Inkspire</title>
+  <!-- base:css -->
+  <link rel="stylesheet" href="inkspire-html/css/costum.css">
+  <link rel="stylesheet" href="inkspire-html/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="inkspire-html/css/feather.css">
+  <link rel="stylesheet" href=inkspire-html/css/vendor.bundle.base.css">
+  <!-- endinject -->
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" href="inkspire-html/css/flag-icon.min.css"/>
+  <link rel="stylesheet" href="inkspire-html/css/font-awesome.min.css">
+  <link rel="stylesheet" href="inkspire-html/css/fontawesome-stars-o.css">
+  <link rel="stylesheet" href="inkspire-html/css/fontawesome-stars.css">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="inkspire-html/css/style-admin.css">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="inkspire-html/images/favicon.png" />
+
+  <style>
+    :root {
+			--primary-color: #f89cab;
+			--navbar-color: #f9ece6;
+		}
+
+    .row{
+      width: 1500px;
+    }
+
+
+    .pink-btn {
+    height: 30px ;
+    width: 80px;
+    appearance: button;
+    background-color: #ffb5c1;
+    border: solid transparent;
+    border-radius: 16px;
+    border-width: 0 0 4px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    line-height: 20px;
+    margin: 0;
+    outline: none;
+    overflow: visible;
+    text-align: center;
+    text-transform: uppercase;
+    touch-action: manipulation;
+    transform: translateZ(0);
+    transition: filter .2s;
+    user-select: none;
+    -webkit-user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+   }
+   
+   .pink-btn:after {
+    background-clip: padding-box;
+    background-color: #ff869a;
+    border: solid transparent;
+    border-radius: 16px;
+    border-width: 0 0 4px;
+    bottom: -4px;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1;
+   }
+   
+   .pink-btn:main, .update-btn:focus {
+    user-select: auto;
+   }
+   
+   .pink-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+   }
+   
+   .pink-btn:disabled {
+    cursor: auto;
+   }
+   
+   .pink-btn:active:after {
+    border-width: 0 0 0px;
+   }
+   
+   .pink-btn:active {
+    padding-bottom: 10px;
+   }
+    
+  </style>
+</head>
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
+        <a class="brand-logo" href="admin_dashboard.php"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
+        <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"><img src="images/logo-mini.svg" alt="logo"/></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+          
+        </button>
+        <ul class="navbar-nav mr-lg-2">
+          <li class="nav-item nav-search d-none d-lg-block">
+            
+            <div class="input-group">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <input type="text" class="form-control" id="search-input" placeholder="Search..." aria-label="search" aria-describedby="search">
+            </div>
+          </li>
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item dropdown d-lg-flex d-none">
+                <button type="button" class="btn btn-info font-weight-bold" id="create-new">+ Create</button>
+                
+            </li>
+          <li class="nav-item dropdown d-flex">
+            <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
+             
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
+              
+              
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  
+                  
+                </div>
+              
+              <a class="dropdown-item preview-item">
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  
+                </div>
+              </a>
+              <a class="dropdown-item preview-item">
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  <h6 class="preview-subject ellipsis font-weight-normal"> Johnson
+                  </h6>
+                  <p class="font-weight-light small-text text-muted mb-0">
+                    Upcoming board meeting
+                  </p>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item dropdown d-flex mr-4 ">
+            <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
+              
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
+              <p class="mb-0 font-weight-normal float-left dropdown-header">Settings</p>
+              <a class="dropdown-item preview-item">               
+                  <i class="icon-head"></i> Profile
+              </a>
+              <a class="dropdown-item preview-item">
+                  <i class="icon-inbox"></i> Logout
+              </a>
+            </div>
+          </li>
+          <li class="nav-item dropdown mr-4 d-lg-flex d-none">
+            <a class="nav-link count-indicatord-flex align-item s-center justify-content-center" href="#">
+              
+            </a>
+          </li>
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+          
+        </button>
+      </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+      <!-- partial:partials/_sidebar.html -->
+      <nav class="sidebar sticky-top" id="sidebar" style="background-color: var(--primary-color);">
+        <div class="user-profile">
+          <div class="user-image">
+            <img src="inkspire-html/images/dog1.jpg">
+          </div>
+          <div class="user-name">
+              Michael se ne sta uscendo di testa
+          </div>
+          <div class="user-designation">
+              Developer
+          </div>
+        </div>
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" href="admin_dashboard.php">
+    
+              <span class="menu-title">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="prodotti-admin.php" aria-expanded="false" aria-controls="ui-basic">
+              
+              <span class="menu-title">Prodotti</span>
+             
+            </a>
+
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/forms/basic_elements.html">
+              <span class="menu-title">Form elements</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/charts/chartjs.html">
+              <span class="menu-title">Charts</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/tables/basic-table.html">
+              <span class="menu-title">Tables</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pages/icons/feather-icons.html">
+              <span class="menu-title">Icons</span>
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link" href="../docs/documentation.html">
+              <span class="menu-title">Documentation</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-sm-12 mb-4 mb-xl-0">
+              <h4 class="font-weight-bold text-dark"><[prodotto]></h4>
+              <p class="font-weight-normal mb-2 text-muted">APRIL 1, 2019</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Varianti</h4>
+                    <div class="table-responsive mt-3">
+                      <table class="table table-header-bg">
+                        <thead>
+                          <tr>
+                            <th>
+                                Colore
+                            </th>
+                            <th>
+                                Prezzo
+                            </th>
+                            <th>
+                                Disponibilita
+                            </th>
+                            <th>
+                                Modifica
+                            </th>
+                            <th>Elimina</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr id ='new-variante-row' style="display: none;">
+                            <td>
+                                <input type="text" value="" class="colore-input">
+                              </td>
+                              <td>
+                                <input type="text" value="" class="prezzo-input">
+                              </td>
+                              <td>
+                                <input type="number" value="" class="disponibilita-input">
+                              </td>
+        
+                              <td>
+                                <button class="save-btn pink-btn">Salva</button> 
+                                
+                              </td>
+                              <td> <i class="fa fa-times" aria-hidden="true" style="cursor: pointer;"></i>
+                              </td>
+                        
+                          </tr>
+                          <[foreach]> 
+                          
+                    <tr data-id="<[id]>">
+                      <td>
+                        <input type="text" value="<[colore]>" class="colore-input">
+                      </td>
+                      <td>
+                        <input type="text" value="<[prezzo]>" class="prezzo-input">
+                      </td>
+                      <td>
+                        <input type="text" value="<[disponibilita]>" class="disponibilita-input">
+                      </td>
+
+                      <td>
+                        <button class="update-btn pink-btn">Aggiorna</button> 
+                        
+                      </td>
+                      <td> <i class="fa fa-trash-o delete-icon" aria-hidden="true" data-id="<[id]>" style="cursor: pointer;"></i>
+                      </td>
+                
+                    </tr>
+                    <[/foreach]> 
+                        </tbody>
+                      </table>
+                    </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+        <!-- partial:partials/_footer.html -->
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
+            <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap dashboard templates</a> from Bootstrapdash.com</span>
+          </div>
+        </footer>
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+  <!-- container-scroller -->
+  <script  src="inkspire-html/js/varianti-admin.js"></script>
+  <!-- base:js -->
+  <script src="js/vendor.bundle.base.js"></script>
+  <!-- endinject -->
+  <!-- Plugin js for this page-->
+  <!-- End plugin js for this page-->
+  <!-- inject:js -->
+  <script src="js/off-canvas.js"></script>
+  <script src="js/hoverable-collapse.js"></script>
+  <script src="js/template.js"></script>
+  <!-- endinject -->
+  <!-- plugin js for this page -->
+  <script src="js/Chart.min.js"></script>
+  <script src="js/jquery.barrating.min.js"></script>
+  <!-- End plugin js for this page -->
+  <!-- Custom js for this page-->
+  <script src="js/dashboard.js"></script>
+  <!-- End custom js for this page
+  <script src="inkspire-html/js/prodotti-admin.js"></script>-->
+</body>
+
+</html>
+

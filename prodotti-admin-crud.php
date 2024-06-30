@@ -46,7 +46,7 @@ switch ($_REQUEST['state']) {
             
             case 3:
                 $stmt = $mysqli->prepare("DELETE FROM prodotto WHERE id = ?");
-                $stmt->bind_param('sssi',  $_POST['id']);
+                $stmt->bind_param('i',  $_POST['id']);
                 if ($stmt->execute()) {
                     $response['success'] = true;
                 } else {

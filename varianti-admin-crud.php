@@ -1,0 +1,43 @@
+<?php
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+require "include/config.inc.php";
+require "include/db.inc.php";
+require "include/template2.inc.php";
+
+$mysqli = DB::getInstance();
+
+$response = [];
+
+if (!isset($_REQUEST['state'])) {
+    $_REQUEST['state'] = 0;
+}
+
+switch ($_REQUEST['state']) {
+    case 0:
+        break;
+
+    case 1:
+        $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita) VALUES (?, ?, ?, ?)");
+        $stmt->bind_param('ssdi', $_POST['colore'], $_POST['url_immagine'], $_POST['prezzo'], $_POST['disponibilita']);
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
+
+}
+
+header('Content-Type: application/json');
+echo json_encode($response);
+
+
+?>
+
+
+
