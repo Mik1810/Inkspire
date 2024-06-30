@@ -21,6 +21,7 @@ e riepilogo (guardare link inviato su whatsapp)
 
 Giulia:
 - [ ] Info personali: gestire gli indirizzi e le carte associati all'utente
+- [ ] Creare change-password.php e address.php
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
 # HO COMMENTATO IL PULSANTE CERCA DATO CHE NON LO IMPLEMENTIAMO, SE NON VI PIACE COSI' RIMETTETELO MA C'E' DA AGGIUSTARE L'HEADER IN SUPPORT
