@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
               })
               .then(response => response.text()) 
               .then(text => {
-                  console.log('Risposta del server:', text);
+                  
                   try {
                       const data = JSON.parse(text);
                       if (data.success) {
@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('search-input');
+    const newProductRow = document.getElementById('new-product-row');
 
     searchInput.addEventListener('input', function() {
         const searchText = searchInput.value.trim().toLowerCase();
@@ -141,6 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
             const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
             const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
+          
 
             if (productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
                 row.style.display = '';
@@ -148,6 +150,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 row.style.display = 'none';
             }
         });
+        if (searchText === '') {
+            newProductRow.style.display = 'none';
+        }
     });
 });
 document.addEventListener('DOMContentLoaded', function() {
