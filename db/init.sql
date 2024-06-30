@@ -161,6 +161,7 @@ CREATE TABLE ordine (
     codice_ordine INTEGER UNSIGNED UNIQUE NOT NULL,
     stato ENUM('In elaborazione', 'In consegna', 'Consegnato') NOT NULL,
     data_emissione TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    prezzo DECIMAL(10 , 2 ) UNSIGNED NOT NULL,
     id_indirizzo INTEGER UNSIGNED NULL,
     CONSTRAINT ordine_indirizzo FOREIGN KEY (id_indirizzo)
         REFERENCES indirizzo (id)

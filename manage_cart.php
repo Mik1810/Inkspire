@@ -91,11 +91,18 @@ function remove_from_cart($id)
     echo json_encode($_SESSION['cart']);
 }
 
+function save_shipping() {
+    if(intval($_POST['shipping']) == 1) {
+        $_SESSION['cart']['shipping'] = 2;
+    } elseif (intval($_POST['shipping']) == 2) {
+        $_SESSION['cart']['shipping'] = 5;
+    }
+    echo json_encode($_SESSION['cart']);
+}
+
 //vedo se id e' stato passato e se e' valido
 if (isset($_POST['id']) && is_numeric($_POST['id'])) {
     $id = intval($_POST['id']);
-} else {
-    throw new Exception("Azione non valida");
 }
 
 if(isset($_POST['action']) ) {
@@ -119,7 +126,9 @@ if(isset($_POST['action']) ) {
         }
     } else if($_POST['action'] == 'remove') {
         remove_from_cart($id);
-    } else {
+    } else if($_POST['action'] == 'shipping') {
+        save_shipping();
+    }else {
         throw new Exception("Azione non valida");
     }
 }

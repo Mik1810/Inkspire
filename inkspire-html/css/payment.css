@@ -171,25 +171,40 @@ html {
   left: 2.4rem;
   color: var(--greyDark-1);
 }
-.form__btn {
+/* Per centrare orizzontalmente i pulsanti nella loro cella */
+.form__btn-container {
   grid-column: 1/3;
   grid-row: 5/6;
-  height: 3.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* Spazio tra i pulsanti */
+}
+
+.form__btn {
+  width: auto; /* Rimuovi l'impostazione di altezza o larghezza fissa, se necessario */
+  padding: 1rem 2rem; /* Aggiusta la dimensione del padding se necessario */
   border-radius: 0.6rem;
   border: none;
   background: var(--dark-pink);
   color: #ffffff;
-  justify-self: stretch;
   font-family: inherit;
   font-size: 1.6rem;
   cursor: pointer;
 }
+
 .form__btn:focus {
   outline: none;
 }
+
 .form__btn:hover {
   background: var(--dark-pink);
 }
+
+a.form__btn {
+  text-align: center;
+  text-decoration: none;
+}
+
 .form ion-icon {
   position: absolute;
   font-size: 2rem;

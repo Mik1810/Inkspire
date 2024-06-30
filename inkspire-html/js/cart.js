@@ -169,7 +169,31 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     function showLoading() {
         document.getElementById("overlay").style.display = "block";
-        setTimeout(hideLoading, 3000); // Dura 3 secondi
+        setTimeout(async () => {
+            await save_shipping_method()
+            await hideLoading()
+        }, 3000); // Dura 3 secondi
+    }
+
+    async function save_shipping_method() {
+        const deliveryCost = document.querySelector("#delivery-select").value
+        console.log(deliveryCost)
+        $.ajax({
+            url: 'manage_cart.php',
+            type: 'POST',
+            data: {
+                action: "shipping",
+                shipping: deliveryCost,
+            },
+
+            success: function (response) {
+                console.log(response)
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        })
     }
 
     async function hideLoading() {
