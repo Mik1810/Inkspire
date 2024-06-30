@@ -15,6 +15,7 @@
     $prodottoId = $_GET['id'];
 
     $body = new Template("varianti-admin");
+    $sideBar = new Template("side-bar");
 
     $statement = DB::getInstance()->prepare(
                 "SELECT 
@@ -50,6 +51,7 @@
         }
     }
 
+    $body->setContent("sideBar", $sideBar->get());
     $body->close()
 
     ?>
