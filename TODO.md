@@ -20,7 +20,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [ ] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 
 Giulia:
-- [ ] Info personali
+- [ ] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
 # HO COMMENTATO IL PULSANTE CERCA DATO CHE NON LO IMPLEMENTIAMO, SE NON VI PIACE COSI' RIMETTETELO MA C'E' DA AGGIUSTARE L'HEADER IN SUPPORT

@@ -35,12 +35,21 @@
                 </li>
             </ul>
             <div class="user_option">
-                <a href="login.php">
-                    <i class="fa fa-user" aria-hidden="true"></i>
-                    <span>
-                <[user.nome]>
-              </span>
+
+                <script>
+                    var userNome = "<[user.nome]>";
+                    if (userNome != "Login") {
+                        document.write('<a href="account.php">');
+                    } else {
+                        document.write('<a href="login.php">');
+                    }
+                </script>
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <span>
+                    <[user.nome]>
+                </span>
                 </a>
+
                 <a href="cart.php">
                     <div class="icon-container">
                         <i class="fa fa-shopping-bag" aria-hidden="true"></i>
