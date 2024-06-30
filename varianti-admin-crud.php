@@ -21,8 +21,8 @@ switch ($_REQUEST['state']) {
         break;
 
     case 1:
-        $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param('ssdi', $_POST['colore'], $_POST['url_immagine'], $_POST['prezzo'], $_POST['disponibilita']);
+        $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES (?, 'url', ?, ?, ?)");
+        $stmt->bind_param('sdii', $_POST['colore'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['prodottoId']);
         if ($stmt->execute()) {
             $response['success'] = true;
         } else {
@@ -30,6 +30,30 @@ switch ($_REQUEST['state']) {
             $response['message'] = $stmt->error;
         }
         break;
+    
+    case 2:
+        $stmt = $mysqli->prepare("UPDATE variante SET colore = ?, prezzo = ?, disponibilita = ? WHERE id = ?");
+        $stmt->bind_param("sdii", $_POST['colore'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['id']);
+
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
+
+        case 3:
+            $stmt = $mysqli->prepare("DELETE FROM variante WHERE id = ?");
+            $stmt->bind_param('i',  $_POST['id']);
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+            break;
+    
 
 }
 

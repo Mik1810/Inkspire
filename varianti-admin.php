@@ -15,11 +15,13 @@
     $prodottoId = $_GET['id'];
 
     $body = new Template("varianti-admin");
+    $sideBar = new Template("side-bar");
 
     $statement = DB::getInstance()->prepare(
                 "SELECT 
                     variante.id AS id,
-                    prodotto.nome AS nome, 
+                    prodotto.nome AS nome,
+                    prodotto.id AS prodottoId, 
                     variante.url_immagine AS url_immagine,
                     variante.disponibilita AS disponibilita, 
                     variante.prezzo AS prezzo,
@@ -41,6 +43,7 @@
             $row = $result->fetch_assoc();
 
             $body->setContent("prodotto", $row['nome']);
+            $body->setContent("prodottoId", $row['prodottoId']);
             $body->setContent("id", $row['id']);
             $body->setContent("colore", $row['colore']);
             $body->setContent("prezzo", $row['prezzo']);
@@ -48,6 +51,7 @@
         }
     }
 
+    $body->setContent("sideBar", $sideBar->get());
     $body->close()
 
     ?>

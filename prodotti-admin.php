@@ -9,6 +9,7 @@
 
                                            
     $body = new Template("prodotti-admin");
+    $sideBar = new Template("side-bar");
 
     $statement = DB::getInstance()->prepare(
         "SELECT id, nome, descrizione, categoria, id_venditore
@@ -74,9 +75,7 @@ if($result_venditori->num_rows > 0) {
 }
 $body->setContent("foreach_venditori", $venditori_options);
 
-
-
-
+$body->setContent("sideBar", $sideBar->get());
 
 
     $body->close();

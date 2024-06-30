@@ -11,4 +11,5 @@ function replace_header_active($header, string $active_item) {
         }
     }
     return $header;
+
 }

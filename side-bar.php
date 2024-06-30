@@ -5,7 +5,7 @@
     require "include/db.inc.php";
     require "include/template2.inc.php";
                                            
-    $body = new Template("admin_dashboard");
+    $body = new Template("side-bar");
     $body->setContent("hello", "Aiutatemi, sto impazzendo");
     $body->setContent("date", date("d M Y"));
 
@@ -20,8 +20,8 @@
     CATEGORIA - CREATE, UPDATE, DELETE
     COMPONE (realzione tra ordine e prodotti) - CREATE, DELETE 
     ORDINE - UPDATE (sullo stato)
-    PRODOTTO - CREATE UPDATE DELETE
-    VARIANTE  - CREATE UPDATE DELETE
+    X PRODOTTO - CREATE UPDATE DELETE
+    X(manca img) VARIANTE  - CREATE UPDATE DELETE
     PROMOZIONE - CREATE UPDATE DELETE
     RESO - UPDATE SULLO STATO
     RICHIESTA DI PRODUZIONE - CREATE

@@ -192,61 +192,7 @@
     <!-- partial -->
     <div class="container-fluid page-body-wrapper">
       <!-- partial:partials/_sidebar.html -->
-      <nav class="sidebar sticky-top" id="sidebar" style="background-color: var(--primary-color);">
-        <div class="user-profile">
-          <div class="user-image">
-            <img src="inkspire-html/images/dog1.jpg">
-          </div>
-          <div class="user-name">
-              Michael se ne sta uscendo di testa
-          </div>
-          <div class="user-designation">
-              Developer
-          </div>
-        </div>
-        <ul class="nav">
-          <li class="nav-item">
-            <a class="nav-link" href="admin_dashboard.php">
-    
-              <span class="menu-title">Dashboard</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" data-toggle="collapse" href="prodotti-admin.php" aria-expanded="false" aria-controls="ui-basic">
-              
-              <span class="menu-title">Prodotti</span>
-             
-            </a>
-
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pages/forms/basic_elements.html">
-              <span class="menu-title">Form elements</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pages/charts/chartjs.html">
-              <span class="menu-title">Charts</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pages/tables/basic-table.html">
-              <span class="menu-title">Tables</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="pages/icons/feather-icons.html">
-              <span class="menu-title">Icons</span>
-            </a>
-          </li>
-          
-          <li class="nav-item">
-            <a class="nav-link" href="../docs/documentation.html">
-              <span class="menu-title">Documentation</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <[sideBar]>
       <!-- partial -->
       <div class="main-panel">
         <div class="content-wrapper">
@@ -283,7 +229,7 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr id ='new-product-row' style="display: none;">
+                          <tr id ='new-product-row' class="new-product-row" style="display: none;">
                             <td>
                               <input type="text" value="" class="nome-input">
                           </td>
