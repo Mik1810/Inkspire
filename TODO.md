@@ -21,8 +21,9 @@ e riepilogo (guardare link inviato su whatsapp)
 
 Giulia:
 - [ ] Info personali: gestire gli indirizzi e le carte associati all'utente
-- [ ] Creare change-password.php e address.php
+- [ ] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
+- [ ] Aggiunta carta al db dalla vista
+- [ ] Implementare gestione indirizzi
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
-# HO COMMENTATO IL PULSANTE CERCA DATO CHE NON LO IMPLEMENTIAMO, SE NON VI PIACE COSI' RIMETTETELO MA C'E' DA AGGIUSTARE L'HEADER IN SUPPORT
-# non è vero, sta messo bene
+- [ ] Controllare perché vengono mostrate solamente le prime 2 cifre della data di scadenza sulla carta
