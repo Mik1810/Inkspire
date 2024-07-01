@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Update
     document.querySelectorAll('.update-btn').forEach(button => {
         button.addEventListener('click', function() {
             const row = button.closest('tr');
@@ -38,46 +39,44 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
-});
 
-  document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.delete-icon').forEach(icon => {
-      icon.addEventListener('click', function() {
-          const id = icon.getAttribute('data-id');
-          const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
-          if (isConfirmed) {
-              fetch('prodotti-admin-crud.php', {
-                  method: 'POST',
-                  headers: {
-                      'Content-Type': 'application/x-www-form-urlencoded'
-                  },
-                  body: new URLSearchParams({
-                      state: 3,
-                      id: id
-                  })
-              })
-              .then(response => response.text()) 
-              .then(text => {
-                  
-                  try {
-                      const data = JSON.parse(text);
-                      if (data.success) {
-                          alert('Elemento eliminato');
-                          location.reload();
-                      } else {
-                          alert('Errore durante l\'eliminazione dell\'elemento');
-                      }
-                  } catch (error) {
-                      console.error('Errore di parsing JSON:', error);
-                      alert('Errore di parsing della risposta del server.');
-                  }
-              })
-              .catch(error => console.error('Errore:', error));
-          }
-      });
-  });
-});
-document.addEventListener('DOMContentLoaded', function() {
+    // Delete 
+    document.querySelectorAll('.delete-icon').forEach(icon => {
+        icon.addEventListener('click', function() {
+            const id = icon.getAttribute('data-id');
+            const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
+            if (isConfirmed) {
+                fetch('prodotti-admin-crud.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams({
+                        state: 3,
+                        id: id
+                    })
+                })
+                .then(response => response.text()) 
+                .then(text => {
+                    try {
+                        const data = JSON.parse(text);
+                        if (data.success) {
+                            alert('Elemento eliminato');
+                            location.reload();
+                        } else {
+                            alert('Errore durante l\'eliminazione dell\'elemento');
+                        }
+                    } catch (error) {
+                        console.error('Errore di parsing JSON:', error);
+                        alert('Errore di parsing della risposta del server.');
+                    }
+                })
+                .catch(error => console.error('Errore:', error));
+            }
+        });
+    });
+
+    // Create
     document.getElementById('create-new-product').addEventListener('click', function() {
         const newRow = document.getElementById('new-product-row');
         newRow.style.display = '';
@@ -85,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
         addSaveEvent(newRow.querySelector('.save-btn'));
         addDeleteEvent(newRow.querySelector('.fa-times'));
     });
-
 
     function addSaveEvent(button) {
         button.addEventListener('click', function() {
@@ -127,8 +125,8 @@ document.addEventListener('DOMContentLoaded', function() {
             row.remove();
         });
     }
-});
-document.addEventListener('DOMContentLoaded', function() {
+
+    // Search
     const searchInput = document.getElementById('search-input');
     const newProductRow = document.getElementById('new-product-row');
 
@@ -143,7 +141,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
             const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
           
-
             if (productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
                 row.style.display = '';
             } else {
@@ -154,8 +151,8 @@ document.addEventListener('DOMContentLoaded', function() {
             newProductRow.style.display = 'none';
         }
     });
-});
-document.addEventListener('DOMContentLoaded', function() {
+
+    // Getting to variants
     document.querySelectorAll('.view-button').forEach(button => {
         button.addEventListener('click', function() {
             const id = button.getAttribute('data-id');

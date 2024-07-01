@@ -98,6 +98,29 @@
    .pink-btn:active {
     padding-bottom: 10px;
    }
+
+   .overlay-card {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 80%;
+      max-width: 500px;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .overlay-card .close-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      font-size: 20px;
+    }
     
   </style>
 </head>
@@ -123,10 +146,7 @@
           </li>
         </ul>
         <ul class="navbar-nav navbar-nav-right">
-            <li class="nav-item dropdown d-lg-flex d-none">
-                <button type="button" class="btn btn-info font-weight-bold" id="create-new-product">+ Create new product</button>
-                
-            </li>
+            
           <li class="nav-item dropdown d-flex">
             <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
              
@@ -217,9 +237,6 @@
                             <th>
                                 Data
                             </th>
-                            <th>
-                                Utente
-                            </th>
                             <th>Stato</th>
                             <th>Altro</th>
                           </tr>
@@ -235,9 +252,7 @@
                       <td>
                         <span><[data]></span>
                       </td>
-                      <td>
-                        <span>Ci penso dopo</span>
-                    </td>
+                
                     <td> <[stato]> </td>
                     
                       <td><button class="view-button pink-btn" data-id='<[id]>'>View</button> </td>
@@ -267,8 +282,17 @@
     </div>
     <!-- page-body-wrapper ends -->
   </div>
+
+  <div class="overlay-card" id="overlay-card">
+    <div class="close-icon" onclick="toggleCard()">&times;</div>
+    <h4 class="font-weight-bold text-dark" id="card-title">Title</h4>
+    <p class="font-weight-normal mb-2 text-muted">Utente: </p>
+    <p class="font-weight-normal mb-2 text-muted">Indirizzo: </p>
+
+
+  </div>
   <!-- container-scroller -->
-  <script  src="inkspire-html/js/prodotti-admin.js"></script>
+  <script  src="inkspire-html/js/ordini-admin.js"></script>
   <!-- base:js -->
   <script src="js/vendor.bundle.base.js"></script>
   <!-- endinject -->

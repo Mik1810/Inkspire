@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
+
+    // create
     document.getElementById('create-new').addEventListener('click', function() {
         const newRow = document.getElementById('new-variante-row');
         newRow.style.display = '';
@@ -51,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-document.addEventListener('DOMContentLoaded', function() {
+// update
     document.querySelectorAll('.update-btn').forEach(button => {
         button.addEventListener('click', function() {
             const row = button.closest('tr');
@@ -89,9 +91,9 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
-});
 
-document.addEventListener('DOMContentLoaded', function() {
+
+// delete
     document.querySelectorAll('.delete-icon').forEach(icon => {
         icon.addEventListener('click', function() {
             const id = icon.getAttribute('data-id');
@@ -127,9 +129,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-  });
 
-  document.addEventListener('DOMContentLoaded', function() {
+    // Search
     const searchInput = document.getElementById('search-input');
     const newProductRow = document.getElementById('new-variante-row');
 
@@ -153,4 +154,3 @@ document.addEventListener('DOMContentLoaded', function() {
             newProductRow.style.display = 'none';
         }
     });
-});
