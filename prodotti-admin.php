@@ -12,7 +12,7 @@
     $sideBar = new Template("side-bar");
 
     $statement = DB::getInstance()->prepare(
-        "SELECT id, nome, descrizione, categoria, id_venditore
+        "SELECT id, codice, nome, descrizione, categoria, id_venditore
         FROM prodotto 
         ORDER BY prodotto.nome
         ");
@@ -25,6 +25,7 @@
             $row = $result->fetch_assoc();
             
             $body->setContent("nome", $row['nome']);
+            $body->setContent("codice", $row['codice']);
             $body->setContent("descrizione",  $row['descrizione']);
             $body->setContent("categoria", $row['categoria']);
             $body->setContent("id", $row['id']);

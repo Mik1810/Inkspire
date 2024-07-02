@@ -43,8 +43,9 @@ CREATE TABLE venditore (
 
 CREATE TABLE prodotto (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    codice CHAR(10) NOT NULL,
     nome VARCHAR(100) NOT NULL,
-    descrizione VARCHAR(256) NOT NULL,
+    descrizione VARCHAR(256),
     categoria VARCHAR(100),
     id_venditore INTEGER UNSIGNED NOT NULL,
     CONSTRAINT prodotto_categoria FOREIGN KEY (categoria)
@@ -311,8 +312,31 @@ CREATE TABLE include (
 );
 
 
--- PROCEDURES --
+-- FUNCTIONS --
 
+/* per generare un codice alfanumerico automaticamente */
+DROP FUNCTION IF EXISTS generate_codice;
+DELIMITER $$
+
+CREATE FUNCTION generate_codice()
+RETURNS CHAR(10)
+DETERMINISTIC
+BEGIN
+    DECLARE chars CHAR(62) DEFAULT 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    DECLARE result CHAR(10) DEFAULT '';
+    DECLARE i INT DEFAULT 0;
+
+    WHILE i < 10 DO
+        SET result = CONCAT(result, SUBSTRING(chars, FLOOR(1 + RAND() * 62), 1));
+        SET i = i + 1;
+    END WHILE;
+
+    RETURN result;
+END$$
+
+DELIMITER ;
+
+-- PROCEDURES --
 /* 
 gestione delete di un metodo di pagamento
 */
@@ -370,6 +394,21 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Indirizzo non può essere NULL';
     END IF;
 END$$
+DELIMITER ;
+
+/* per generare codice automaticamente*/
+DROP TRIGGER IF EXISTS before_insert_prodotto;
+DELIMITER $$
+
+CREATE TRIGGER before_insert_prodotto
+BEFORE INSERT ON prodotto
+FOR EACH ROW
+BEGIN
+    IF NEW.codice IS NULL OR NEW.codice = '' THEN
+        SET NEW.codice = generate_codice();
+    END IF;
+END$$
+
 DELIMITER ;
 
         

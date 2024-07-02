@@ -33,6 +33,11 @@
       width: 1300px;
     }
 
+    .nome-input, .descrizione-input {
+    border-color: var(--primary-color); /* Cambia il colore del bordo in focus */
+    box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); /* Aggiungi un'ombra quando l'input è in focus */
+}
+
 
     .pink-btn {
     height: 30px ;
@@ -212,6 +217,9 @@
                         <thead>
                           <tr>
                             <th>
+                              Codice
+                          </th>
+                            <th>
                                 Nome
                             </th>
                             <th>
@@ -230,6 +238,7 @@
                         </thead>
                         <tbody>
                           <tr id ='new-product-row' class="new-product-row" style="display: none;">
+                            <td></td>
                             <td>
                               <input type="text" value="" class="nome-input">
                           </td>
@@ -260,6 +269,7 @@
                           <[foreach]> 
                           
                     <tr data-id="<[id]>">
+                      <td><span class="codice-span"><[codice]></span></td>
                       <td>
                         <input type="text" value="<[nome]>" class="nome-input">
                       </td>
@@ -335,4 +345,3 @@
 </body>
 
 </html>
-

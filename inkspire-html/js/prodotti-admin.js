@@ -136,12 +136,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const tableRows = document.querySelectorAll('table tbody tr');
         
         tableRows.forEach(row => {
+            const code = row.querySelector('.codice-span').innerText.toLowerCase();
             const productName = row.querySelector('.nome-input').value.toLowerCase();
             const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
             const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
             const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
           
-            if (productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
+            if (code.includes(searchText) || productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
                 row.style.display = '';
             } else {
                 row.style.display = 'none';
@@ -152,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Getting to variants
+    // Getting to variants 
     document.querySelectorAll('.view-button').forEach(button => {
         button.addEventListener('click', function() {
             const id = button.getAttribute('data-id');
