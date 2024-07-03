@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="">
 
 <head>
     <!-- Basic -->
@@ -11,11 +11,12 @@
     <meta name="keywords" content="" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="inkspire-html/images/favicon.png" type="image/x-icon">
 
     <title>
         Inkspire
     </title>
+
 
     <!-- slider stylesheet -->
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
@@ -29,6 +30,10 @@
 
     <!-- responsive style -->
     <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
+
+    <link href="inkspire-html/css/order-summary.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.css" integrity="sha256-NAxhqDvtY0l4xn+YVa6WjAcmd94NNfttjNsDmNatFVc=" crossorigin="anonymous" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
 <body>
@@ -38,7 +43,130 @@
     <!-- end header section -->
 </div>
 
+<p class="p-2"></p>
 
+<!-- Center content - Order summary-->
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-xl-8">
+
+            <[foreach]>
+
+            <div class="card border shadow-none">
+                <!-- here begins the card -->
+
+                    <div class="card-body">
+
+                    <div class="d-flex align-items-start border-bottom pb-3">
+                        <div class="me-4">
+                            <img src="inkspire-html/images/<[variante.image_url]>" alt="" class="avatar-lg rounded" style="margin-right: 1rem;">
+                        </div>
+                        <div class="flex-grow-1 align-self-center overflow-hidden">
+                            <div>
+                                <h5 class="text-truncate font-size-18"><a href="detail.php?id=<[variante.id]>" class="text-dark"><[prodotto.nome]></a></h5>
+                                <p class="mb-0 mt-1">Colore : <span class="fw-medium"><[variante.colore]></span></p>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 ms-2">
+                            <i class="<[variante.is_gift]>" style="color: #f89cab;"></i>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mt-3">
+                                    <p class="text-muted mb-2">Prezzo</p>
+                                    <h5 class="mb-0 mt-2"><span class="text-muted me-2"></span>€<[variante.prezzo]></h5>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="mt-3">
+                                    <p class="text-muted mb-2">Quantity</p>
+                                    <div class="d-inline-flex justify-content-center">
+                                        <h5 class="d-flex align-items-center justify-content-center"><[variante.quantita]></h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mt-3">
+                                    <p class="text-muted mb-2">Totale</p>
+                                    <h5>€<[variante.totale]></h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- here ends the card -->
+            </div>
+
+            <[/foreach]>
+
+            <!-- end card -->
+
+
+
+            <div class="row my-4">
+                <div class="col-sm-6">
+                    <a href="index.php" class="btn btn-link text-muted">
+                        <i class="mdi mdi-arrow-left me-1"></i> Continue ad acquistare </a>
+                </div> <!-- end col -->
+            </div> <!-- end row-->
+        </div>
+
+        <div class="col-xl-4">
+            <div class="mt-5 mt-lg-0">
+                <div class="card border shadow-none">
+                    <div class="card-header bg-transparent border-bottom py-3 px-4">
+                        <h5 class="font-size-16 mb-0">Riepilogo Ordine <span class="float-end">#<[ordine.codice_ordine]></span></h5>
+                    </div>
+                    <div class="card-body p-4 pt-2">
+
+                        <!-- qua metto le informazioni del cliente come nome, cognome, indirizzo -->
+                        <div>
+                            <h5><[utente.nome_completo]></h5>
+                            <p><[utente.email]></p>
+                            <p><[utente.indirizzo_completo]></p>
+
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <tbody>
+                                <tr>
+                                    <td>Prodotti :</td>
+                                    <td class="text-end">€ <[ordine.prezzo]></td>
+                                </tr>
+                                <tr>
+                                    <td>Spedizione :</td>
+                                    <td class="text-end">€ <[ordine.spedizione]></td>
+                                </tr>
+                                <tr class="bg-light">
+                                    <th>Totale :</th>
+                                    <td class="text-end">
+                                        <span class="fw-bold">€ <[ordine.totale]></span>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- end table-responsive -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end row -->
+
+</div>
+
+<!-- End order summary -->
 
 <!-- footer section -->
 <[footer]>

@@ -163,6 +163,7 @@ CREATE TABLE ordine (
     stato ENUM('In elaborazione', 'In consegna', 'Consegnato') NOT NULL,
     data_emissione TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     prezzo DECIMAL(10 , 2 ) UNSIGNED NOT NULL,
+    spedizione DECIMAL(10 , 2 ) UNSIGNED NOT NULL,
     id_indirizzo INTEGER UNSIGNED NULL,
     CONSTRAINT ordine_indirizzo FOREIGN KEY (id_indirizzo)
         REFERENCES indirizzo (id)
@@ -381,23 +382,9 @@ DELIMITER ;
 
 -- TRIGGERS --
 
-/* 
-trigger per impedire di creare ordini con indirizzi null
-*/
-DROP TRIGGER IF EXISTS before_insert_ordine_trigger;
-DELIMITER $$
-CREATE TRIGGER before_insert_ordine_trigger
-BEFORE INSERT ON ordine
-FOR EACH ROW
-BEGIN
-    IF NEW.id_indirizzo IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Indirizzo non può essere NULL';
-    END IF;
-END$$
-DELIMITER ;
-
 /* per generare codice automaticamente*/
 DROP TRIGGER IF EXISTS before_insert_prodotto;
+
 DELIMITER $$
 
 CREATE TRIGGER before_insert_prodotto
@@ -406,6 +393,25 @@ FOR EACH ROW
 BEGIN
     IF NEW.codice IS NULL OR NEW.codice = '' THEN
         SET NEW.codice = generate_codice();
+    END IF;
+END$$
+
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS before_insert_ordine_trigger;
+
+DELIMITER $$
+
+/*
+trigger per impedire di creare ordini con indirizzi null
+*/
+
+CREATE TRIGGER before_insert_ordine_trigger
+    BEFORE INSERT ON ordine
+    FOR EACH ROW
+BEGIN
+    IF NEW.id_indirizzo IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Indirizzo non può essere NULL';
     END IF;
 END$$
 

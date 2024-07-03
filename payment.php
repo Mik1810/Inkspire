@@ -59,12 +59,13 @@ if(isset($_POST['buy']) ) {
 
     // 6. Devo calcolare il prezzo totale dell'ordine
     $prezzo = floatval($_SESSION['cart']['price']) + floatval($_SESSION['cart']['shipping']);
+    $spedizione = floatval($_SESSION['cart']['shipping']);
 
     // 7. Ora devo salvare l'ordine
     $statement = DB::getInstance()->prepare(
-        "INSERT INTO ordine (codice_ordine, stato, data_emissione, prezzo, id_indirizzo, id_metodo_di_pagamento, id_utente) 
-                VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $statement->bind_param('issdiii', $codice_ordine, $stato, $data_emissione, $prezzo, $id_indirizzo, $id_metodo_di_pagamento, $id_utente);
+        "INSERT INTO ordine (codice_ordine, stato, data_emissione, prezzo, spedizione, id_indirizzo, id_metodo_di_pagamento, id_utente) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    $statement->bind_param('issddiii', $codice_ordine, $stato, $data_emissione, $prezzo, $spedizione, $id_indirizzo, $id_metodo_di_pagamento, $id_utente);
     $statement->execute();
 
     // 8. Mi prendo l'id dell'ordine appena inserito

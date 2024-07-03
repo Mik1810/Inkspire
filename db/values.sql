@@ -94,10 +94,10 @@ INSERT INTO metodo_di_pagamento (numero_carta, CVV, scadenza, nome_titolare, cog
 ('1111222233334444', '789', '2023-06-01', 'Gea', 'Viozzi');
 
 -- Popolamento della tabella ordine
-INSERT INTO ordine (codice_ordine, stato, prezzo, id_indirizzo, id_metodo_di_pagamento, id_utente) VALUES
-(123456, 'Consegnato', 10.45, 1,  1, 1),
-(789012, 'In consegna',23.99, 2, 2, 2),
-(345678, 'In elaborazione',  15.80, 3, 3, 3);
+INSERT INTO ordine (codice_ordine, stato, prezzo, spedizione, id_indirizzo, id_metodo_di_pagamento, id_utente) VALUES
+(123456, 'Consegnato', 10.45, 2.00, 1,  1, 1),
+(789012, 'In consegna',23.99,  2.00,  2, 2, 2),
+(345678, 'In elaborazione',  15.80, 5.00, 3, 3, 3);
 
 -- Popolamento della tabella associato
 INSERT INTO associato (id_utente, id_metodo_di_pagamento) VALUES 
