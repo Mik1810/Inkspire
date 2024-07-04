@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const row = button.closest('tr');
             const id = row.getAttribute('data-id');
             const nome = row.querySelector('.nome-input').value;
-            const descrizione = row.querySelector('.descrizione-input').value;
+           // const descrizione = row.querySelector('.descrizione-input').value;
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     state: 1,
                     id: id,
                     nome: nome,
-                    descrizione: descrizione,
+                    //descrizione: descrizione,
                     categoria: categoria,
                     venditore_id: venditoreId
                 })
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const row = button.closest('tr');
             const nome = row.querySelector('.nome-input').value;
-            const descrizione = row.querySelector('.descrizione-input').value;
+            //const descrizione = row.querySelector('.descrizione-input').value;
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
@@ -101,7 +101,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: new URLSearchParams({
                     state: 2,
                     nome: nome,
-                    descrizione: descrizione,
                     categoria: categoria,
                     venditore_id: venditoreId
                 })
@@ -136,13 +135,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const tableRows = document.querySelectorAll('table tbody tr');
         
         tableRows.forEach(row => {
-            const code = row.querySelector('.codice-span').innerText.toLowerCase();
+            //const code = row.querySelector('.codice-span');
             const productName = row.querySelector('.nome-input').value.toLowerCase();
-            const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
+            //const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
             const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
             const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
           
-            if (code.includes(searchText) || productName.includes(searchText) || productDescription.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
+            if (productName.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
                 row.style.display = '';
             } else {
                 row.style.display = 'none';

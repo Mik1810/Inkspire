@@ -21,6 +21,7 @@
                 "SELECT 
                     variante.id AS id,
                     prodotto.nome AS nome,
+                    prodotto.descrizione AS descrizione,
                     prodotto.id AS prodottoId, 
                     variante.url_immagine AS url_immagine,
                     variante.disponibilita AS disponibilita, 
@@ -48,6 +49,7 @@
             $body->setContent("colore", $row['colore']);
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("disponibilita", $row['disponibilita']);
+            $body->setContent("descrizione", $row['descrizione']);
         }
     }
 

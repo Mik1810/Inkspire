@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-
     // create
     document.getElementById('create-new').addEventListener('click', function() {
         const newRow = document.getElementById('new-variante-row');
@@ -8,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
         addSaveEvent(newRow.querySelector('.save-btn'));
         addDeleteEvent(newRow.querySelector('.fa-times'));
     });
-
 
     function addSaveEvent(button) {
         button.addEventListener('click', function() {
@@ -51,9 +49,8 @@ document.addEventListener('DOMContentLoaded', function() {
             row.remove();
         });
     }
-});
 
-// update
+    // update
     document.querySelectorAll('.update-btn').forEach(button => {
         button.addEventListener('click', function() {
             const row = button.closest('tr');
@@ -92,8 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-
-// delete
+    // delete
     document.querySelectorAll('.delete-icon').forEach(icon => {
         icon.addEventListener('click', function() {
             const id = icon.getAttribute('data-id');
@@ -134,7 +130,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('search-input');
     const newProductRow = document.getElementById('new-variante-row');
 
-
     searchInput.addEventListener('input', function() {
         const searchText = searchInput.value.trim().toLowerCase();
         
@@ -142,8 +137,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         tableRows.forEach(row => {
             const color = row.querySelector('.colore-input').value.toLowerCase();
-            
-
             if (color.includes(searchText)) {
                 row.style.display = '';
             } else {
@@ -154,3 +147,39 @@ document.addEventListener('DOMContentLoaded', function() {
             newProductRow.style.display = 'none';
         }
     });
+
+    // update descrizione
+    const descrizioneButton = document.getElementById('descrizione-btn');
+    const text = document.getElementById('descrizione-input');
+
+    descrizioneButton.addEventListener('click', function(){
+        console.log('clicked')
+        const id = text.getAttribute('data-id');
+        const descrizione = text.value;
+        fetch('prodotti-admin-crud.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams({
+                state: 4,
+                id: id,
+                descrizione: descrizione
+            })
+        })
+        .then(response => response.text())
+        .then(text => {
+            console.log('Server response:', text);
+            const data = JSON.parse(text);
+            if (data.success) {
+                alert('Elemento aggiornato');
+            } else {
+                alert('Errore durante l\'aggiornamento');
+            }
+        })
+        .catch(error => {
+            console.error('Errore di rete:', error);
+            alert('Errore di rete: ' + error.message);
+        });
+    })
+});

@@ -33,7 +33,12 @@
       width: 1300px;
     }
 
-
+    .descrizione-input{
+      border-color: var(--primary-color);
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
+      width: 500px;
+  }
     .pink-btn {
     height: 30px ;
     width: 80px;
@@ -199,8 +204,14 @@
           <div class="row">
             <div class="col-sm-12 mb-4 mb-xl-0">
               <h4 class="font-weight-bold text-dark"><[prodotto]></h4>
-              <p class="font-weight-normal mb-2 text-muted">APRIL 1, 2019</p>
+              
+              <textarea id="descrizione-input" class="descrizione-input font-weight-normal mb-2 text-muted width100px" data-id="<[prodottoId]>">
+                <[descrizione]>
+              </textarea>
+              <button class="pink-btn" id="descrizione-btn">Aggiorna</button>
+
             </div>
+            
           </div>
           <div class="row">
             <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">

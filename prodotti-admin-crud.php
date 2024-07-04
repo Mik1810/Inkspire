@@ -22,8 +22,8 @@ switch ($_REQUEST['state']) {
 
     case 1:
         $venditore_id = $_POST['venditore_id'];
-        $stmt = $mysqli->prepare("UPDATE prodotto SET nome = ?, descrizione = ?, categoria = ?, id_venditore = ? WHERE id = ?");
-        $stmt->bind_param("sssii", $_POST['nome'], $_POST['descrizione'], $_POST['categoria'], $venditore_id, $_POST['id']);
+        $stmt = $mysqli->prepare("UPDATE prodotto SET nome = ?, categoria = ?, id_venditore = ? WHERE id = ?");
+        $stmt->bind_param("ssii", $_POST['nome'], $_POST['categoria'], $venditore_id, $_POST['id']);
 
         if ($stmt->execute()) {
             $response['success'] = true;
@@ -34,8 +34,8 @@ switch ($_REQUEST['state']) {
         break;
     
         case 2:
-            $stmt = $mysqli->prepare("INSERT INTO prodotto (nome, descrizione, categoria, id_venditore) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param('sssi',  $_POST['nome'], $_POST['descrizione'], $_POST['categoria'], $_POST['venditore_id']);
+            $stmt = $mysqli->prepare("INSERT INTO prodotto (nome, categoria, id_venditore) VALUES (?, ?, ?)");
+            $stmt->bind_param('ssi',  $_POST['nome'], $_POST['categoria'], $_POST['venditore_id']);
             if ($stmt->execute()) {
                 $response['success'] = true;
             } else {
@@ -54,6 +54,19 @@ switch ($_REQUEST['state']) {
                     $response['message'] = $stmt->error;
                 }
                 break;
+
+                case 4:
+                    
+                    $stmt = $mysqli->prepare("UPDATE prodotto SET descrizione = ? WHERE id = ?");
+                    $stmt->bind_param("si", $_POST['descrizione'], $_POST['id']);
+            
+                    if ($stmt->execute()) {
+                        $response['success'] = true;
+                    } else {
+                        $response['success'] = false;
+                        $response['message'] = $stmt->error;
+                    }
+                    break;
     
 
 }

@@ -33,9 +33,9 @@
       width: 1300px;
     }
 
-    .nome-input, .descrizione-input {
-    border-color: var(--primary-color); /* Cambia il colore del bordo in focus */
-    box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); /* Aggiungi un'ombra quando l'input è in focus */
+    .nome-input {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
 }
 
 
@@ -222,9 +222,7 @@
                             <th>
                                 Nome
                             </th>
-                            <th>
-                                Descrizione
-                            </th>
+                            
                             <th>
                                 Categoria
                             </th>
@@ -242,9 +240,7 @@
                             <td>
                               <input type="text" value="" class="nome-input">
                           </td>
-                          <td>
-                              <input type="text" value="" class="descrizione-input">
-                          </td>
+                          
                           <td>
                               <select class="categoria-input">
                                   <option value="" selected>Select Category</option>
@@ -273,9 +269,7 @@
                       <td>
                         <input type="text" value="<[nome]>" class="nome-input">
                       </td>
-                      <td>
-                        <input type="text" value="<[descrizione]>" class="descrizione-input">
-                      </td>
+                      
                       <td>
                         <select class="categoria-input">
                             <option value="<[categoria]>" selected><[categoria]></option>
