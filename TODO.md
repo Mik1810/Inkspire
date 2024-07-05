@@ -19,11 +19,11 @@ e riepilogo (guardare link inviato su whatsapp)
 - [ ] Aggiungere un id_utente nella tabella indirizzo nell'ER (Non ho controllato se l'ho messo, se non l'ho messo va bene lo stesso perchè funziona)
 - [ ] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 - [ ] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
+
 Giulia:
-- [ ] Info personali: gestire gli indirizzi e le carte associati all'utente
+- [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [ ] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
 - [ ] Aggiunta carta al db dalla vista
 - [ ] Implementare gestione indirizzi
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
-- [x] Controllare perché vengono mostrate solamente le prime 2 cifre della data di scadenza sulla carta (Mik: perchè è giusto così) 
