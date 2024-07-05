@@ -32,7 +32,7 @@
                 JOIN 
                     variante ON prodotto.id = variante.prodotto
                 WHERE 
-                    prodotto.id = ?
+                prodotto.id = ?
                 ");
 
     $statement->bind_param('i', $prodottoId);

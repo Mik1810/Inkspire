@@ -9,34 +9,33 @@ document.addEventListener('DOMContentLoaded', function() {
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
-            fetch('prodotti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
+            $.ajax({
+                url: 'prodotti-admin-crud.php',
+                type: 'POST',
+                data: {
                     state: 1,
                     id: id,
                     nome: nome,
                     //descrizione: descrizione,
                     categoria: categoria,
                     venditore_id: venditoreId
-                })
-            })
-            .then(response => response.text())
-            .then(text => {
-                console.log('Server response:', text);
-                const data = JSON.parse(text);
-                if (data.success) {
-                    alert('Elemento aggiornato');
-                } else {
-                    alert('Errore durante l\'aggiornamento');
-                }
-            })
-            .catch(error => {
-                console.error('Errore di rete:', error);
-                alert('Errore di rete: ' + error.message);
-            });
+                },
+                success: function (response){
+                    console.log('Server response:', response); 
+                    
+                        if (response.success) {
+                            alert('Elemento aggiornato');
+                            
+                        } else {
+                            alert('Errore durante l\'aggiornamento: ' + json.message);
+                        }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                }               
+             })
+
         });
     });
 
@@ -46,32 +45,29 @@ document.addEventListener('DOMContentLoaded', function() {
             const id = icon.getAttribute('data-id');
             const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
             if (isConfirmed) {
-                fetch('prodotti-admin-crud.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: new URLSearchParams({
+                $.ajax({
+                    url: 'prodotti-admin-crud.php',
+                    type: 'POST',
+                    data: {
                         state: 3,
                         id: id
-                    })
-                })
-                .then(response => response.text()) 
-                .then(text => {
-                    try {
-                        const data = JSON.parse(text);
-                        if (data.success) {
-                            alert('Elemento eliminato');
-                            location.reload();
-                        } else {
-                            alert('Errore durante l\'eliminazione dell\'elemento');
-                        }
-                    } catch (error) {
-                        console.error('Errore di parsing JSON:', error);
-                        alert('Errore di parsing della risposta del server.');
-                    }
-                })
-                .catch(error => console.error('Errore:', error));
+                    },
+                    success: function (response){
+                        console.log('Server response:', response); 
+                        
+                            if (response.success) {
+                                alert('Elemento eliminato');
+                                location.reload();
+                            } else {
+                                alert('Errore durante l\'operazione: ' + json.message);
+                            }
+    
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }               
+                 })
+                
             }
         });
     });
@@ -93,28 +89,31 @@ document.addEventListener('DOMContentLoaded', function() {
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
-            fetch('prodotti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
+            $.ajax({
+                url: 'prodotti-admin-crud.php',
+                type: 'POST',
+                data: {
                     state: 2,
                     nome: nome,
                     categoria: categoria,
                     venditore_id: venditoreId
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Prodotto aggiunto');
-                    location.reload();
-                } else {
-                    alert('Errore nell\'aggiunta del prodotto');
-                }
-            })
-            .catch(error => console.error('Errore:', error));
+                },
+                success: function (response){
+                    console.log('Server response:', response); 
+                    
+                        if (response.success) {
+                            alert('Elemento aggiunto con successo');
+                            location.reload();
+                        } else {
+                            alert('Errore durante l\'inserimento: ' + json.message);
+                        }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                }               
+             })
+
         });
     }
 

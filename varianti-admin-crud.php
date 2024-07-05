@@ -10,6 +10,8 @@ require "include/template2.inc.php";
 
 $mysqli = DB::getInstance();
 
+header('Content-Type: application/json');
+
 $response = [];
 
 if (!isset($_REQUEST['state'])) {

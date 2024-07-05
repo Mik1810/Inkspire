@@ -1,3 +1,35 @@
+    // update descrizione
+    function updateDescrizione(event) {
+        let target = event.target;
+        const id = target.getAttribute('data-id')
+        const descrizione = target.parentNode.querySelector('#descrizione-input').value;  
+        
+        $.ajax({
+            url: 'prodotti-admin-crud.php',
+            type: 'POST',
+            data: {
+                state: 4,
+                id: id,
+                descrizione: descrizione
+            },
+            success: function (response){
+                console.log('Server response:', response); 
+                
+                    if (response.success) {
+                        alert('Descrizione aggiornata');
+                    } else {
+                        alert('Errore durante l\'aggiornamento: ' + json.message);
+                    }
+
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }  
+
+
+        })
+    }
+
 document.addEventListener('DOMContentLoaded', function() {
     // create
     document.getElementById('create-new').addEventListener('click', function() {
@@ -16,30 +48,34 @@ document.addEventListener('DOMContentLoaded', function() {
             const disponibilita = row.querySelector('.disponibilita-input').value;
             const prodottoId = row.getAttribute('data-id');
             //const url_immagine = 'url';
-            fetch('varianti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
+            $.ajax({
+                url: 'varianti-admin-crud.php',
+                type: 'POST',
+                data: {
                     state: 1,
                     colore: colore,
                    // url_immagine: url_immagine,
                    prezzo: prezzo,
                    disponibilita: disponibilita,
                    prodottoId: prodottoId
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert('Nuova variante aggiunta');
-                    location.reload();
-                } else {
-                    alert('Errore nell\'aggiunta');
-                }
-            })
-            .catch(error => console.error('Errore:', error));
+                },
+                success: function (response){
+                    console.log('Server response:', response); 
+                    
+                        if (response.success) {
+                            alert('Elemento aggiunto');
+                            location.reload();
+                        } else {
+                            alert('Errore durante l\'inserimento: ' + json.message);
+                        }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                }               
+             })
+
+            
         });
     }
 
@@ -59,33 +95,32 @@ document.addEventListener('DOMContentLoaded', function() {
             const prezzo = parseFloat(row.querySelector('.prezzo-input').value);
             const disponibilita = parseInt(row.querySelector('.disponibilita-input').value);
 
-            fetch('varianti-admin-crud.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                },
-                body: new URLSearchParams({
+            $.ajax({
+                url: 'varianti-admin-crud.php',
+                type: 'POST',
+                data: {
                     state: 2,
                     id: id,
                     colore: colore,
                     prezzo: prezzo,
                     disponibilita: disponibilita
-                })
-            })
-            .then(response => response.text())
-            .then(text => {
-                console.log('Server response:', text);
-                const data = JSON.parse(text);
-                if (data.success) {
-                    alert('Elemento aggiornato');
-                } else {
-                    alert('Errore durante l\'aggiornamento');
-                }
-            })
-            .catch(error => {
-                console.error('Errore di rete:', error);
-                alert('Errore di rete: ' + error.message);
-            });
+                },
+                success: function (response){
+                    console.log('Server response:', response); 
+                    
+                        if (response.success) {
+                            alert('Elemento aggiornato');
+                            //location.reload();
+                        } else {
+                            alert('Errore durante l\'aggiornamento: ' + json.message);
+                        }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                }               
+             })
+           
         });
     });
 
@@ -95,33 +130,29 @@ document.addEventListener('DOMContentLoaded', function() {
             const id = icon.getAttribute('data-id');
             const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
             if (isConfirmed) {
-                fetch('varianti-admin-crud.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: new URLSearchParams({
+                $.ajax({
+                    url: 'varianti-admin-crud.php',
+                    type: 'POST',
+                    data: {
                         state: 3,
                         id: id
-                    })
-                })
-                .then(response => response.text()) 
-                .then(text => {
-                    
-                    try {
-                        const data = JSON.parse(text);
-                        if (data.success) {
-                            alert('Elemento eliminato');
-                            location.reload();
-                        } else {
-                            alert('Errore durante l\'eliminazione dell\'elemento');
-                        }
-                    } catch (error) {
-                        console.error('Errore di parsing JSON:', error);
-                        alert('Errore di parsing della risposta del server.');
-                    }
-                })
-                .catch(error => console.error('Errore:', error));
+                    },
+                    success: function (response){
+                        console.log('Server response:', response); 
+                        
+                            if (response.success) {
+                                alert('Elemento eliminato');
+                                location.reload();
+                            } else {
+                                alert('Errore durante l\'eliminazione: ' + json.message);
+                            }
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }               
+                 })
+                
             }
         });
     });
@@ -148,38 +179,5 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // update descrizione
-    const descrizioneButton = document.getElementById('descrizione-btn');
-    const text = document.getElementById('descrizione-input');
 
-    descrizioneButton.addEventListener('click', function(){
-        console.log('clicked')
-        const id = text.getAttribute('data-id');
-        const descrizione = text.value;
-        fetch('prodotti-admin-crud.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams({
-                state: 4,
-                id: id,
-                descrizione: descrizione
-            })
-        })
-        .then(response => response.text())
-        .then(text => {
-            console.log('Server response:', text);
-            const data = JSON.parse(text);
-            if (data.success) {
-                alert('Elemento aggiornato');
-            } else {
-                alert('Errore durante l\'aggiornamento');
-            }
-        })
-        .catch(error => {
-            console.error('Errore di rete:', error);
-            alert('Errore di rete: ' + error.message);
-        });
-    })
 });
