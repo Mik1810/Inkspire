@@ -44,87 +44,34 @@
 	<section class="ftco-section">
 		<div class="container">
 			<div class="row justify-content-center">
-				<div class="col-md-20">
+				<div class="col-md-15">
 					<div class="wrapper">
 						<div class="row no-gutters mb-5" style="height: max-content; width: max-content;">
-							<div class="col-md-20" style="height: 100%; width: 100%;">
+							<div class="col-md-12" style="height: 100%; width: 100%;">
 								<div class="contact-wrap w-100 p-md-5 h-100">
-									<h3 class="mb-20">Le mie carte:</h3>
+									<h3 class="mb-12">Le mie carte:</h3>
 									<div id="form-message-warning" class="mb-4"></div>
 									<form method="POST" id="cardsForm" name="cardsForm" class="cardsForm">
 										<div class="row">
-											<!-- <div class="col-md-6">
-												<div class="form-group">
-													<label class="label" for="name">Nome</label>
-                                                    <br>
-                                                    <label class="label" for="name"><h4><[user.nome]></h4></label>
-												</div>
-											</div>
-											<div class="col-md-6"> 
-												<div class="form-group">
-													<label class="label" for="surname">Cognome</label>
-                                                    <br>
-                                                    <label class="label" for="surname"><h4><[user.cognome]></h4></label>
-												</div>
-											</div>
-
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-													<label class="label" for="email">Email</label>
-                                                    <br>
-                                                    <label class="label" for="email"><h4><[user.email]></h4></label>
-												</div>
-											</div>
-
-                                            <div class="col-md-6" style="display: flex; align-items: center; justify-content: center;">
-                                                <a href="change-password.php" class="btn btn-lg" style="margin: 0; background-color: var(--primary-color);">Modifica password</a>
-                                                <div class="submitting"></div>                                                 
-                                            </div> -->
-
-                                            <div class="col-md-20"></div>
+                                            <div class="col-md-12"></div>
                                                 <div class="form-group">
                                                     <br>
                                                     <ul class="list-group">
-                                                        <li class="list-group-item">
-                                                            <input type="radio" name="payment" value="carta1"> Carta 1
-                                                        </li>
-                                                        <li class="list-group-item">
-                                                            <input type="radio" name="payment" value="carta2"> Carta 2
-                                                        </li>
-                                                        <li class="list-group-item">
-                                                            <input type="radio" name="payment" value="carta3"> Carta 3
-                                                        </li>
-                                                        <li class="list-group-item">
-                                                            <input type="radio" name="payment" value="carta4"> Carta 4
-                                                        </li>
+                                                        <[cards]>
                                                     </ul>
                                                 </div>
                                             </div>
 
-                                            <!-- <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label class="label" for="payments">Indirizzi di spedizione</label>
-                                                    <br>
-                                                    <ul class="list-group">
-                                                        <li class="list-group-item">Indirizzo 1</li>
-                                                        <li class="list-group-item">Indirizzo 2</li>
-                                                    </ul>
-                                                </div>
-											</div> -->
+											<br>
 
-                                            <div class="col-md-10"></div>
-                                                <form action="manage-cards.php" method="POST"></form>
-                                                    <div class="col p-3" style="display: flex; align-items: center; justify-content: center;"></div>
-                                                        <button type="submit" class="btn btn-lg" style="margin: 0; background-color: var(--primary-color);">Rimuovi carta selezionata</button>
-                                                        <div class="submitting"></div>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                                <div class="col p-3" style="display: flex; align-items: center; justify-content: center;">
-                                                    <a href="add-card.php" class="btn btn-lg" style="margin: 0; background-color: var(--primary-color);">Aggiungi nuova carta</a>
-                                                    <div class="submitting"></div>
-                                                </div>
-                                            </div>
+											<div class="d-flex justify-content-around">
+												<form action="manage-cards.php" method="POST">
+													<button type="submit" name="removeCard" class="btn btn-lg" style="background-color: var(--primary-color);">Rimuovi carta selezionata</button>
+												</form>
+												<div style="width: 40px;"></div>
+												<a href="add-card.php" class="btn btn-lg" style="background-color: var(--primary-color);">Aggiungi nuova carta</a>
+											</div>
+											<label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>
                                             </div>
                                             <br>
 										</div>

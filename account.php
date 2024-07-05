@@ -62,7 +62,7 @@
     // Passa i dati al template
     $ordersMarkup = '';
     foreach ($orders as $order) {
-        $ordersMarkup .= '<li class="list-group-item"><a href="order-summary.php?order_id=' . $order['codice_ordine'] . '" style="color: black;">Ordine: ' . htmlspecialchars($order['codice_ordine']) . ' / Stato: ' . htmlspecialchars($order['stato']) . ' / Prezzo: €' . htmlspecialchars($order['prezzo']) . '</a></li>';
+        $ordersMarkup .= '<li class="list-group-item"><a href="order-summary.php?order_id=' . $order['codice_ordine'] . '" style="color: black;">Ordine: ' . htmlspecialchars($order['codice_ordine']) . ' / Stato: ' . htmlspecialchars($order['stato']) . ' / Totale: €' . htmlspecialchars($order['prezzo']) . '</a></li>';
     }
 
 

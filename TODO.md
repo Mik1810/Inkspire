@@ -22,7 +22,7 @@ e riepilogo (guardare link inviato su whatsapp)
 
 Giulia:
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
-- [ ] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
+- [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
 - [ ] Aggiunta carta al db dalla vista
 - [ ] Implementare gestione indirizzi
 - [ ] Popolare testimonial
