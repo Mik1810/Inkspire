@@ -14,7 +14,7 @@
     $mysqli = DB::getInstance();
 
     $statement = $mysqli->prepare(
-        "SELECT codice_ordine, data_emissione, stato
+        "SELECT id, codice_ordine, data_emissione, stato
         FROM ordine 
         ");
 
@@ -25,6 +25,7 @@ if($result->num_rows > 0 ){
     for($i = 0; $i < $result->num_rows; $i++){
         $row = $result->fetch_assoc();
 
+        $body->setContent("id", $row['id']);
         $body->setContent("codice", $row['codice_ordine']);
         $body->setContent("data", $row['data_emissione']);
         $body->setContent("stato", $row['stato']);

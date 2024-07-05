@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const ordineCard = document.getElementById('overlay-card');
             const id = button.getAttribute('data-id');
+            console.log('id: '+id)
 
             $.ajax({
                 url: 'ordini-admin-crud.php',
@@ -20,9 +21,15 @@ document.addEventListener('DOMContentLoaded', function() {
                         ordineCard.style.display = 'block';
 
                        
-                        document.getElementById('card-title').textContent = data.codice;
+                        document.getElementById('card-title').textContent = 'Ordine #'+data.codice;
+                        document.querySelector('#overlay-card .utente').textContent = `${data.email}`;
                         document.querySelector('#overlay-card .indirizzo').textContent = `${data.via}, ${data.civico}, ${data.citta}, ${data.provincia}`;
-
+                        document.querySelector('#overlay-card .destinatario').textContent = `${data.nome} ${data.cognome}`;
+                        const importo = Number(data.prezzo)+Number(data.spedizione)
+                        document.querySelector('#overlay-card .importo').textContent = `€`+importo;
+                        const statoSelect = document.getElementById('stato');
+                        statoSelect.value = data.stato; 
+                        statoSelect.setAttribute('data-id', data.id); 
                     } else {
                         console.error('Ordine non trovato');
                     }
@@ -35,7 +42,35 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+function updateStatus(selectElement) {
+    const stato = selectElement.value;
+    const id = selectElement.getAttribute('data-id');
+
+    $.ajax({
+        url: 'ordini-admin-crud.php',
+        type: 'POST',
+        data: {
+            state: 2,
+            id: id,
+            stato: stato
+        },
+        success: function(response) {
+            console.log('Status update response:', response);
+            if (response.success) {
+                alert('Stato aggiornato con successo!');
+            } else {
+                console.error('Errore durante l\'aggiornamento dello stato');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error:', xhr.responseText);
+        }
+    });
+}
+
 function toggleCard() {
     const ordineCard = document.getElementById('overlay-card');
     ordineCard.style.display = (ordineCard.style.display === 'block') ? 'none' : 'block';
+    //questo lo fasccio per quando cambio lo stato ma vorrei trovare un'alternativa migliore
+    location.reload()
 }

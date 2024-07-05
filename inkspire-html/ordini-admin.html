@@ -286,8 +286,18 @@
   <div class="overlay-card" id="overlay-card">
     <div class="close-icon" onclick="toggleCard()">&times;</div>
     <h4 class="font-weight-bold text-dark" id="card-title"></h4>
-    <p class="font-weight-normal mb-2 text-muted">Utente: <span id="utente"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Utente: <span class="utente"></span></p>
     <p class="font-weight-normal mb-2 text-muted">Indirizzo: <span class="indirizzo"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Destinatario: <span class="destinatario"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Importo: <span class="importo"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Stato:
+        <select id="stato" onchange="updateStatus(this)">
+            <option value="In elaborazione">In elaborazione</option>
+            <option value="In consegna">In consegna</option>
+            <option value="Consegnato">Consegnato</option>
+        </select>
+    </p>
+
 </div>
 
   <!-- container-scroller -->

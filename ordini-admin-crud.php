@@ -34,11 +34,14 @@ switch ($_REQUEST['state']) {
                     indirizzo.via AS via,
                     indirizzo.civico AS civico,
                     indirizzo.citta AS citta,
-                    indirizzo.provincia AS provincia
+                    indirizzo.provincia AS provincia,
+                    utente.email AS email
                 FROM 
                     ordine
                 JOIN 
                     indirizzo ON indirizzo.id = ordine.id_indirizzo
+                JOIN
+                    utente ON utente.id = ordine.id_utente
                 WHERE 
                     ordine.id = ?"
             );
@@ -56,6 +59,24 @@ switch ($_REQUEST['state']) {
                 $response['message'] = 'Ordine non trovato';
             }
             break;
+
+            case 2:
+                $ordineId = $_POST['id'];
+                $newStatus = $_POST['stato'];
+        
+                $statement = DB::getInstance()->prepare(
+                    "UPDATE ordine SET stato = ? WHERE id = ?"
+                );
+        
+                $statement->bind_param('si', $newStatus, $ordineId);
+                if ($statement->execute()) {
+                    $response['success'] = true;
+                    $response['message'] = 'Stato aggiornato con successo';
+                } else {
+                    $response['success'] = false;
+                    $response['message'] = 'Errore durante l\'aggiornamento dello stato';
+                }
+                break;
     
     
     
