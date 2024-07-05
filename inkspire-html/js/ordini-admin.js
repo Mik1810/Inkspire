@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                        
                         document.getElementById('card-title').textContent = 'Ordine #'+data.codice;
-                        document.querySelector('#overlay-card .utente').textContent = `${data.email}`;
+                        ocument.querySelector('#overlay-card .utente').textContent = `${data.email}`;
                         document.querySelector('#overlay-card .indirizzo').textContent = `${data.via}, ${data.civico}, ${data.citta}, ${data.provincia}`;
                         document.querySelector('#overlay-card .destinatario').textContent = `${data.nome} ${data.cognome}`;
                         const importo = Number(data.prezzo)+Number(data.spedizione)
@@ -39,6 +39,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         });
+    });
+
+    // Search
+    const searchInput = document.getElementById('search-input');
+
+    searchInput.addEventListener('input', function() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const tableRows = document.querySelectorAll('table tbody tr');
+        
+        tableRows.forEach(row => {
+            const codice = row.querySelector('.codice-input').innerText.toLowerCase();
+            if (codice.includes(searchText)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
     });
 });
 
