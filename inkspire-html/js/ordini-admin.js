@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const ordineCard = document.getElementById('overlay-card');
             const id = button.getAttribute('data-id');
-            console.log('id: '+id)
 
             $.ajax({
                 url: 'ordini-admin-crud.php',
@@ -19,10 +18,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         const data = response.data;
 
                         ordineCard.style.display = 'block';
-
-                       
                         document.getElementById('card-title').textContent = 'Ordine #'+data.codice;
-                        ocument.querySelector('#overlay-card .utente').textContent = `${data.email}`;
+                        document.querySelector('#overlay-card .utente').textContent = `${data.email}`;
                         document.querySelector('#overlay-card .indirizzo').textContent = `${data.via}, ${data.civico}, ${data.citta}, ${data.provincia}`;
                         document.querySelector('#overlay-card .destinatario').textContent = `${data.nome} ${data.cognome}`;
                         const importo = Number(data.prezzo)+Number(data.spedizione)
@@ -30,6 +27,29 @@ document.addEventListener('DOMContentLoaded', function() {
                         const statoSelect = document.getElementById('stato');
                         statoSelect.value = data.stato; 
                         statoSelect.setAttribute('data-id', data.id); 
+
+                        $.ajax({
+                            url: 'ordini-admin-crud.php',
+                            type: 'GET',
+                            data: {
+                                state: 3,
+                                id: id
+                            },
+                            success: function(response) {
+                                if (response){
+                                    const prodotti = response.data;
+                                    console.log('Prodotti:', prodotti);
+                                    let prodottiHtml = 'PRODOTTI:';
+                                    prodotti.forEach(prodotto => {
+                                        prodottiHtml += `<p>${prodotto.codice} - ${prodotto.colore} - Quantità: ${prodotto.quantita}</p>`;
+                                    });
+                                    document.querySelector('#overlay-card .prodotti').innerHTML = prodottiHtml;
+
+                                } else {
+                                    console.error('Prodotti non trovati');
+                                }
+                            }
+                        })
                     } else {
                         console.error('Ordine non trovato');
                     }
@@ -57,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         
-    });
+    }); 
 });
 
 function updateStatus(selectElement) {

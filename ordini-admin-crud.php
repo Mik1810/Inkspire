@@ -77,6 +77,42 @@ switch ($_REQUEST['state']) {
                     $response['message'] = 'Errore durante l\'aggiornamento dello stato';
                 }
                 break;
+
+                case 3:
+                    $ordineId = $_GET['id']; 
+                    $statement = DB::getInstance()->prepare(
+                        "SELECT 
+                            variante.colore AS colore,
+                            prodotto.codice AS codice,
+                            compone.quantita AS quantita
+                        FROM 
+                            compone
+                        JOIN 
+                            variante ON variante.id = compone.variante
+                        JOIN
+                            prodotto ON prodotto.id = variante.prodotto
+                        WHERE 
+                            compone.ordine = ?"
+                    );
+            
+                    $statement->bind_param('i', $ordineId);
+                    $statement->execute();
+                    $result = $statement->get_result();
+            
+                    $prodotti = [];
+                    while ($row = $result->fetch_assoc()) {
+                        $prodotti[] = $row;
+                    }
+                
+                    if (count($prodotti) > 0) {
+                        $response['success'] = true;
+                        $response['data'] = $prodotti;
+                    } else {
+                        $response['success'] = false;
+                        $response['message'] = 'Prodotti non trovati';
+                    }
+                    break;
+        
     
     
     
