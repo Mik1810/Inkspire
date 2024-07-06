@@ -10,6 +10,9 @@
     $body->setContent("hello", "Aiutatemi, sto impazzendo");
     $body->setContent("date", date("d M Y"));
 
+    $sideBar = new Template("side-bar");
+    $body->setContent("sideBar", $sideBar->get());
+
     $body->close();
 
     //$session = json_encode($_SESSION);
