@@ -2,5 +2,6 @@
 
 session_start();
 print_r($_SESSION);
+unset($_SESSION['cart']);
 //session_destroy();
 ?>

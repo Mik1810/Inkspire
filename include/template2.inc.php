@@ -748,7 +748,7 @@ Class Template {
 			$this->setContent("user.nome", "Login");
 		}
 
-		if(isset($_SESSION['cart'])){
+		if(isset($_SESSION['cart']['items'])){
 			$quantity = 0;
 			foreach ($_SESSION['cart']['items'] as $key => $value) {
 				$quantity += $value['quantity'];

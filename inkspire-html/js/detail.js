@@ -28,7 +28,19 @@ $(document).ready(function() {
             },
 
             success: function (response) {
-                console.log(JSON.parse(response))
+                const quantityElement = document.querySelector('#cart-quantity')
+                const cart = JSON.parse(response)
+                console.log(cart)
+
+                const itemArray = Object.values(cart['items']);
+
+                const totalQuantity = itemArray.reduce((accumulator, currentItem) => {
+                    return accumulator + currentItem.quantity;
+                }, 0);
+
+                console.log(totalQuantity);
+                quantityElement.classList.add('badge')
+                quantityElement.innerText = totalQuantity;
             },
 
             error: function (xhr, status, error) {

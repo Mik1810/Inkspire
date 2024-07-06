@@ -9,12 +9,21 @@
     require "include/config.inc.php";
     require "include/db.inc.php";
     require "include/template2.inc.php";
+    require "include/utils.inc.php";
 
     if (!isset($_GET['id'])) {
         die('id del prodotto non trovato');
     }
 
     $varianteId = $_GET['id'];
+
+    $header = new Template("header");
+    replace_header_active($header, "shop");
+
+    $footer = new Template("footer");
+    $template = new Template("detail");
+    $template->setContent("header", $header->get());
+    $template->setContent("footer", $footer->get());
 
     $statement = DB::getInstance()->prepare(
                 "SELECT 
@@ -47,7 +56,6 @@
 
     if($result->num_rows > 0)  {
         $row = $result->fetch_assoc();
-        $template = new Template("detail");
         $template->setContent("prezzo", $row['prezzo']);
         $template->setContent("id", $row['id']);
         $template->setContent("nome", $row['nome']);
