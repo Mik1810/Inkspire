@@ -24,6 +24,7 @@ Giulia:
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
 - [ ] Aggiunta carta al db dalla vista
-- [ ] Implementare gestione indirizzi
+- [x] Implementare gestione indirizzi
+- [ ] Implementare vista per l'aggiunta di un nuovo indirizzo al db
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose

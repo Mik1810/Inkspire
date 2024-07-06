@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Gestione indirizzi</title>
+	<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="inkspire-html/css/support_style.css">
+
+	<!-- slider stylesheet -->
+	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+	<!-- bootstrap core css -->
+	<link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
+  
+	<!-- Custom styles for this template -->
+	<link href="inkspire-html/css/style.css" rel="stylesheet" />
+	<!-- responsive style -->
+	<link href="inkspire-html/css/responsive.css" rel="stylesheet" />
+  
+	<!--Custom made css-->
+	<link href="inkspire-html/css/custom.css" rel="stylesheet" />
+
+	<style>
+		:root {
+			--primary-color: #f89cab;
+			--navbar-color: #f9ece6;
+		}
+	</style>
+	</head>
+	<body>
+
+	<div class="hero_area">
+		<!-- header section strats -->
+		<[header]>
+		<!-- end header section -->
+	</div>
+
+	<section class="ftco-section">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-15">
+					<div class="wrapper">
+						<div class="row no-gutters mb-5" style="height: max-content; width: max-content;">
+							<div class="col-md-12" style="height: 100%; width: 100%;">
+								<div class="contact-wrap w-100 p-md-5 h-100">
+									<h3 class="mb-12">I miei indirizzi:</h3>
+									<div id="form-message-warning" class="mb-4"></div>
+									<form method="POST" id="addressesForm" name="addressesForm" class="addressesForm">
+										<div class="row">
+                                            <div class="col-md-12"></div>
+                                                <div class="form-group">
+                                                    <br>
+                                                    <ul class="list-group">
+                                                        <[addresses]>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+											<br>
+
+											<div class="d-flex justify-content-around">
+												<form action="manage-address.php" method="POST">
+													<button type="submit" name="removeAddress" class="btn btn-lg" style="background-color: var(--primary-color);">Rimuovi indirizzo selezionato</button>
+												</form>
+												<div style="width: 40px;"></div>
+												<a href="add-address.php" class="btn btn-lg" style="background-color: var(--primary-color);">Aggiungi nuovo indirizzo</a>
+											</div>
+											<label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>
+                                            </div>
+                                            <br>
+										</div>
+									</form>
+								</div>
+							</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+    <[footer]>
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/popper.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+	<script src="js/google-map.js"></script>
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+
