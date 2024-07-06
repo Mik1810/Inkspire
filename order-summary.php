@@ -72,8 +72,8 @@ if(isset($_GET['order_id'])) {
         $body->setContent('prodotto.nome', $row['prodotto_nome']);
         $body->setContent('variante.colore', $row['variante_colore']);
         $body->setContent('variante.quantita', $row['variante_quantita']);
-        $body->setContent('ordine.prezzo', $row['ordine_prezzo']);
         $body->setContent('ordine.spedizione', $row['ordine_spedizione']);
+        $body->setContent('ordine.prezzo', $row['ordine_prezzo']);
         $body->setContent('ordine.subtotale', floatval($row['ordine_prezzo']-floatval($row['ordine_spedizione'])));
         $body->setContent('ordine.codice_ordine', $row['ordine_codice_ordine']);
         if(intval($row['variante_is_gift'])) {

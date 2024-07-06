@@ -49,7 +49,7 @@
     }
 
     // Seleziona tutti gli ordini attivi dell'utente loggato
-    $statement = DB::getInstance()->prepare("SELECT codice_ordine, stato, prezzo FROM ordine WHERE id_utente = ?");
+    $statement = DB::getInstance()->prepare("SELECT id, codice_ordine, stato, prezzo FROM ordine WHERE id_utente = ?");
     $statement->bind_param('i', $_SESSION['user']['id']);
     $statement->execute();
     $result = $statement->get_result();
@@ -62,7 +62,7 @@
     // Passa i dati al template
     $ordersMarkup = '';
     foreach ($orders as $order) {
-        $ordersMarkup .= '<li class="list-group-item"><a href="order-summary.php?order_id=' . $order['codice_ordine'] . '" style="color: black;">Ordine: ' . htmlspecialchars($order['codice_ordine']) . ' / Stato: ' . htmlspecialchars($order['stato']) . ' / Totale: €' . htmlspecialchars($order['prezzo']) . '</a></li>';
+        $ordersMarkup .= '<li class="list-group-item"><a href="order-summary.php?order_id=' . $order['id'] . '" style="color: black;">Ordine: ' . htmlspecialchars($order['codice_ordine']) . ' / Stato: ' . htmlspecialchars($order['stato']) . ' / Totale: €' . htmlspecialchars($order['prezzo']) . '</a></li>';
     }
 
 
