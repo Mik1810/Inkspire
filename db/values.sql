@@ -75,11 +75,19 @@ INSERT INTO utente_con_gruppo (id_utente, id_gruppo) VALUES
 
 INSERT INTO servizio (script) VALUES
 ('admin_dashboard.php'),
-('logged-in.php');
+('logged-in.php'),
+('account.php'),
+('manage-cards.php'),
+('order-summary.php'),
+('payment.php');
 
 INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (1, 1),
-(2, 2);
+(2, 2),
+(2, 3),
+(2, 4),
+(2, 5),
+(2, 6);
 
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 
