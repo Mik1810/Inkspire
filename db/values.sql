@@ -79,7 +79,11 @@ INSERT INTO servizio (script) VALUES
 ('account.php'),
 ('manage-cards.php'),
 ('order-summary.php'),
-('payment.php');
+('payment.php'),
+('manage-address.php'),
+('add-card.php'),
+('add-address.php'),
+('change-password.php');
 
 INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (1, 1),
@@ -87,7 +91,11 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (2, 3),
 (2, 4),
 (2, 5),
-(2, 6);
+(2, 6),
+(2, 7),
+(2, 8),
+(2, 9),
+(2, 10);
 
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 

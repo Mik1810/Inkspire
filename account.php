@@ -9,6 +9,7 @@
     require "include/config.inc.php";
     require "include/db.inc.php";
     require "include/template2.inc.php";
+    require "include/auth.inc.php";
     
     $body = new Template("account");
     $header = new Template("header");
