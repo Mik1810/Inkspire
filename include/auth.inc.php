@@ -3,7 +3,22 @@
 require_once "include/db.inc.php";
 require "include/cart.inc.php";
 
+$allowed_referers = [
+    'cart.php',
+];
+
 if (!isset($_SESSION['user'])) {
+
+        $http_referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+        $referer_script = basename(parse_url($http_referer)['path']);
+
+        if(in_array($referer_script, $allowed_referers)) {
+            Header("Location: login.php?referer=$referer_script");
+            exit;
+        }
+
+
+
         $statement = DB::getInstance()->prepare("
                 SELECT * 
                 FROM utente

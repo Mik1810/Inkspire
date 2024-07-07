@@ -165,17 +165,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const button = document.querySelector("#buy-button");
     const id_utente = document.querySelector('#id_utente').innerText
 
+
     button.addEventListener('click', function() {
-        if(!isNaN(parseInt(id_utente))) {
-            showLoading();
-        } else alert("Devi essere loggato per effettuare un ordine!")
+        showLoading();
     });
+
     function showLoading() {
         document.getElementById("overlay").style.display = "block";
         setTimeout(async () => {
             await save_shipping_method()
-            await hideLoading()
-        }, 3000); // Dura 3 secondi
+            window.location.href = "payment.php"
+        }, 3000);
     }
 
     async function save_shipping_method() {
@@ -191,37 +191,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
             success: function (response) {
                 console.log(response)
-            },
-
-            error: function (xhr, status, error) {
-                console.error(xhr.responseText);
-            }
-        })
-    }
-
-    async function hideLoading() {
-        const address = document.querySelector("#address-select").value
-        if(address === "0") {
-            alert("Seleziona un indirizzo valido!")
-            return;
-        }
-        $.ajax({
-            url: 'user-requests.php',
-            type: 'POST',
-            data: {
-                action: 'logged_in'
-            },
-
-            success: function (response) {
-                const data = JSON.parse(response)
-                console.log(data)
-                if(data['error']) {
-                    document.getElementById("overlay").style.display = "none";
-                    window.location.href = 'login.php'; // Reindirizzamento alla pagina login.php
-                } else {
-                    document.getElementById("overlay").style.display = "none";
-                    window.location.href = `payment.php?address_id=${address}`; // Reindirizzamento alla pagina payment.php
-                }
             },
 
             error: function (xhr, status, error) {

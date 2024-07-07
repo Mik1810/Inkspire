@@ -9,7 +9,7 @@ error_reporting(E_ALL);
 require "include/config.inc.php";
 require "include/db.inc.php";
 require "include/template2.inc.php";
-require "include/config.inc.php";
+require "include/auth.inc.php";
 require "include/utils.inc.php";
 
 // Una persona per entrare qui deve essere per forza loggata, quindi prima di
