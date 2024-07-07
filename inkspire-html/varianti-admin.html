@@ -103,7 +103,50 @@
    .pink-btn:active {
     padding-bottom: 10px;
    }
-    
+
+.file-input {
+  display: none;
+}
+
+.custom-file-button {
+  height: 25px ;
+  width: 70px;
+  font-size: 10px;
+  font-weight: 700;
+  appearance: button;
+  background-color: #ffb5c1;
+  border: solid transparent;
+  border-radius: 16px;
+  border-width: 0 0 4px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0;
+  outline: none;
+  padding: 8px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: filter .2s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.custom-file-button:hover {
+  filter: brightness(1.1);
+}
+
+.custom-file-button:active {
+  filter: brightness(0.9);
+}
+
+.image-preview {
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
   </style>
 </head>
 <body>
@@ -223,6 +266,9 @@
                         <thead>
                           <tr>
                             <th>
+                              Immagine
+                            </th>
+                            <th>
                                 Colore
                             </th>
                             <th>
@@ -239,6 +285,9 @@
                         </thead>
                         <tbody>
                           <tr id ='new-variante-row' style="display: none;" data-id="<[prodottoId]>">
+                            <td>
+                             
+                            </td>
                             <td>
                                 <input type="text" value="" class="colore-input">
                               </td>
@@ -260,6 +309,12 @@
                           <[foreach]> 
                           
                     <tr data-id="<[id]>">
+                      <td>
+                        <input type="file" id="file-input" class="file-input" accept="image/*">
+                        <button class="custom-file-button" onclick="document.getElementById('file-input').click()">Scegli</button>
+                        <img src="inkspire-html/images/<[immagine]>" alt="Anteprima Immagine" id="image-preview" class="image-preview">
+                      </td>
+                      
                       <td>
                         <input type="text" value="<[colore]>" class="colore-input">
                       </td>

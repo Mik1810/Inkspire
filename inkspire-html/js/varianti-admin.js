@@ -157,6 +157,47 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // update immagine
+    document.querySelectorAll('.file-input').forEach(fileInput => {
+        fileInput.addEventListener('change', function(event) {
+          const input = event.target;
+          const file = input.files[0];
+          const id = input.closest('tr').getAttribute('data-id');
+      
+          if (file) {
+            $.ajax({
+                url: 'varianti-admin-crud.php',
+                type: 'POST',
+                data: {
+                    state: 4,
+                    url_immagine: file.name,
+                    id: id
+                },
+                success: function (response){
+                    console.log('Server response:', response); 
+                    
+                    if (response.success) {
+                        alert('Caricamento andato a buon fine!');
+                        location.reload();
+                    } else {
+                        alert('Errore durante il caricamento: ' + response.message); // Utilizza response.message invece di json.message
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                }               
+             })
+
+          }
+        });
+      });
+      
+      
+      
+      
+      
+
     // Search
     const searchInput = document.getElementById('search-input');
     const newProductRow = document.getElementById('new-variante-row');

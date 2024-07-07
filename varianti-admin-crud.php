@@ -22,6 +22,7 @@ switch ($_REQUEST['state']) {
     case 0:
         break;
 
+    // CREATE (manca immagine)
     case 1:
         $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES (?, 'url', ?, ?, ?)");
         $stmt->bind_param('sdii', $_POST['colore'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['prodottoId']);
@@ -33,6 +34,7 @@ switch ($_REQUEST['state']) {
         }
         break;
     
+    //UPDATE SENZA IMMAGINE
     case 2:
         $stmt = $mysqli->prepare("UPDATE variante SET colore = ?, prezzo = ?, disponibilita = ? WHERE id = ?");
         $stmt->bind_param("sdii", $_POST['colore'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['id']);
@@ -45,6 +47,7 @@ switch ($_REQUEST['state']) {
         }
         break;
 
+        // DELETE
         case 3:
             $stmt = $mysqli->prepare("DELETE FROM variante WHERE id = ?");
             $stmt->bind_param('i',  $_POST['id']);
@@ -55,8 +58,24 @@ switch ($_REQUEST['state']) {
                 $response['message'] = $stmt->error;
             }
             break;
-    
 
+        //UPDATE IMMAGINE
+        case 4:
+            $immagine = $_POST['url_immagine'];
+            $stmt = $mysqli->prepare("UPDATE variante SET url_immagine = ? WHERE id = ?");
+            $stmt->bind_param("si", $immagine, $_POST['id']);
+            
+            if ($stmt->execute()) {
+                $response['success'] = true;
+                $response['fileName'] = $immagine;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+                }
+            
+
+            break;
+            
 }
 
 header('Content-Type: application/json');

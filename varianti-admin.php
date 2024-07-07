@@ -50,6 +50,7 @@
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("disponibilita", $row['disponibilita']);
             $body->setContent("descrizione", $row['descrizione']);
+            $body->setContent("immagine", $row['url_immagine']);
         }
     }
 
