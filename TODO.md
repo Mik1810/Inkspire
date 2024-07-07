@@ -23,8 +23,9 @@ e riepilogo (guardare link inviato su whatsapp)
 Giulia:
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
-- [ ] Aggiunta carta al db dalla vista
+- [x] Aggiunta carta al db dalla vista
 - [x] Implementare gestione indirizzi
-- [ ] Implementare vista per l'aggiunta di un nuovo indirizzo al db
+- [x] Implementare vista per l'aggiunta di un nuovo indirizzo al db
+- [ ] Implementare cambio password
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose

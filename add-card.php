@@ -66,8 +66,6 @@
 
         // Reindirizzamento
         header('Location: account.php');
-    } else {
-        // Gestire il caso in cui non tutti i campi sono compilati
     }
 
     $body->setContent("header", $header->get());

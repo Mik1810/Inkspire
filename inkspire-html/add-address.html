@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Aggiunta indirizzo</title>
+	<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	
+	<link rel="stylesheet" href="inkspire-html/css/support_style.css">
+
+	<!-- slider stylesheet -->
+	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+	<!-- bootstrap core css -->
+	<link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
+  
+	<!-- Custom styles for this template -->
+	<link href="inkspire-html/css/style.css" rel="stylesheet" />
+	<!-- responsive style -->
+	<link href="inkspire-html/css/responsive.css" rel="stylesheet" />
+  
+	<!--Custom made css-->
+	<link href="inkspire-html/css/custom.css" rel="stylesheet" />
+
+	<style>
+		:root {
+			--primary-color: #f89cab;
+			--navbar-color: #f9ece6;
+		}
+	</style>
+	</head>
+	<body>
+
+	<div class="hero_area">
+		<!-- header section strats -->
+		<[header]>
+		<!-- end header section -->
+	</div>
+
+	<section class="ftco-section">
+		<div class="container" style="margin: 0 auto; display: flex; justify-content: center;"></div>
+			<div class="row justify-content-center">
+				<div class="col-md-5">
+					<div class="wrapper">
+						<div class="row no-gutters mb-5" style="height: max-content; width: max-content;">
+							<div class="col-md-5" style="height: 100%;">
+								<div class="contact-wrap w-100 p-md-5 h-100">
+									<h3 class="mb-4">Aggiunta di un nuovo indirizzo:</h3>
+									<div id="form-message-warning" class="mb-4"></div>
+									<form method="POST" id="addressForm" name="addressForm" class="addressForm">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="nome">Nome</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="nome" name="nome">
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="cognome">Cognome</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="cognome" name="cognome">
+												</div>
+											</div>
+
+                                            <div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="via">Via</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="via" name="via">
+												</div>
+											</div>
+
+                                            <div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="civico">Civico</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="civico" name="civico">
+												</div>
+											</div>
+
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="citta">Città</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="citta" name="citta">
+												</div>
+											</div>
+
+                                            <div class="col-md-6">
+												<div class="form-group">
+													<label class="label" for="provincia">Provincia</label>
+                                                    <br>
+                                                    <input type="text" class="form-control" id="provincia" name="provincia">
+												</div>
+											</div>
+
+											<div class="col-md-3"></div>
+											<div class="col-md-6 p-3" style="display: flex; align-items: center; justify-content: center;">
+                                                <form action="add-address.php" method="POST">
+													<button type="submit" name="addAddress" class="btn btn-lg" style="background-color: var(--primary-color);">Aggiungi</button>
+												</form>                                                
+                                            </div>
+											<div class="col-md-3"></div>
+
+                                            <div class="col-md-3"></div>
+											<div class="col-md-6 p-3" style="display: flex; align-items: center; justify-content: center;">
+                                                <label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>                                     
+                                            </div>
+											<div class="col-md-3"></div>
+                                            
+                                            <br>
+										</div>
+									</form>
+								</div>
+							</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+    <[footer]>
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/popper.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+	<script src="js/google-map.js"></script>
+	<script src="js/main.js"></script>
+
+	</body>
+</html>
+
