@@ -7,6 +7,7 @@
     require "include/db.inc.php";
     require "include/template2.inc.php";
 
+
                                            
     $body = new Template("prodotti-admin");
     $sideBar = new Template("side-bar");
