@@ -15,15 +15,16 @@ $offset = 8; // max prodotti caricati per volta
 $start = $page*$offset;
 
 $statement = DB::getInstance()->prepare(
-        "SELECT 
-        variante.id as id_variante, 
+        "SELECT variante.id as id_variante, 
        variante.colore, 
        variante.url_immagine, 
        variante.prezzo, 
        prodotto.nome, 
-       prodotto.id 
+       prodotto.id,
+       promozione.prezzo_nuovo
         FROM variante 
         JOIN prodotto ON variante.prodotto = prodotto.id 
+        LEFT JOIN promozione ON variante.prodotto = promozione.prodotto
         ORDER BY prodotto.nome, variante.colore
                 LIMIT ?, ?");
 
@@ -46,4 +47,3 @@ if ($result->num_rows > 0) {
 }
 
 echo $output;
-?>
