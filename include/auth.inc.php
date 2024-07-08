@@ -93,8 +93,9 @@ if (!isset($_SESSION['user'])) {
     }
 
     // Se l'utente è autenticato ma sono passate più di 2 ore
-    if(time() - $_SESSION['login_time'] > 7200) {
+    if(time() - $_SESSION['login_time'] > 2 * 60 * 60) {
         save_cart();
+        session_destroy();
         Header("Location: login.php?error=2");
         exit;
     }

@@ -50,26 +50,39 @@
     }
 
     // Seleziona tutti gli ordini attivi dell'utente loggato
-    $statement = DB::getInstance()->prepare("SELECT id, codice_ordine, stato, prezzo FROM ordine WHERE id_utente = ?");
+    $statement = DB::getInstance()->prepare("SELECT id, codice_ordine, data_emissione, stato, prezzo FROM ordine WHERE id_utente = ?");
     $statement->bind_param('i', $_SESSION['user']['id']);
     $statement->execute();
     $result = $statement->get_result();
 
-    $orders = array();
     while($row = $result->fetch_assoc()) {
-        $orders[] = $row;
-    }
-
-    // Passa i dati al template
-    $ordersMarkup = '';
-    foreach ($orders as $order) {
-        $ordersMarkup .= '<li class="list-group-item"><a href="order-summary.php?order_id=' . $order['id'] . '" style="color: black;">Ordine: ' . htmlspecialchars($order['codice_ordine']) . ' / Stato: ' . htmlspecialchars($order['stato']) . ' / Totale: €' . htmlspecialchars($order['prezzo']) . '</a></li>';
+        $body->setContent("ordine.id", $row['id']);
+        $body->setContent("ordine.codice_ordine", $row['codice_ordine']);
+        try {
+            $date = new DateTime($row['data_emissione']);
+            $body->setContent("ordine.data", $date->format('d/m/Y'));
+        } catch (Exception $e) {
+            $body->setContent("ordine.data", "Data non disponibile");
+        }
+        $stato = $row['stato'];
+        $body->setContent("ordine.stato", $stato);
+        switch ($stato) {
+            case "In elaborazione":
+                $body->setContent("ordine.badge", "badge-primary");
+                break;
+            case "In consegna":
+                $body->setContent("ordine.badge", "badge-warning");
+                break;
+            case "Consegnato":
+                $body->setContent("ordine.badge", "badge-success");
+                break;
+        }
+        $body->setContent("ordine.prezzo", $row['prezzo']);
     }
 
 
     $body->setContent("cards", $cardsMarkup);
     $body->setContent("addresses", $addressesMarkup);
-    $body->setContent("orders", $ordersMarkup);
 
     $body->setContent("header", $header->get());
     $body->setContent("footer", $footer->get());
