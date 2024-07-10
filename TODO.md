@@ -1,41 +1,18 @@
-- carosello
-- secondo slider (con offerte e unico button)
-- Terzo slider (compra un regalo)
-- Pensa a testimonial
-- Backoffice (tabella carosello e tabella testimonial)
-- italianizzare
-- Cambia scritte why
-- togli testimonial da navbar
-- Immagini default sfondo e copertina
-- Lasciare recensioni (su riepilogo ordini)
-- Far funzionare i ticket e trova template ticket
-- categorie shop
-- remember password togli
-- Implementare registrazione utente
-- Conferma al pagamento
+# Gea
+- [ ] carosello
+- [ ] secondo slider (con offerte e unico button)
+- [ ] Terzo slider (compra un regalo)
+- [ ] Pensa a testimonial
+- [ ] Backoffice (tabella carosello e tabella testimonial)
+- [ ] Fetch php tutti i prodotti togli rimetti senza ricaricare 
+- [ ] Lavora su foto (FORSE)
+- [ ] Aggiungi bottone ordini
+- [ ] Carosello modifica anche colore
+- [ ] CRUD Promozioni
+- [ ] Rispondere ai Ticket
+- [ ] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
 
-Backoffice:
-- Fetch php tutti i prodotti togli rimetti senza ricaricare 
-- Lavora su foto
-- Aggiungi bottone ordini
-- Carosello modifica anche colore
-- Promozioni
-- Ticket
-- Togli dashboard metti prodotti
-
-
-Da pensarci in seguito
-- Accorpare descrizione-venditore-recensione su detai
-- Creazione dei controllori delle viste all'interno dell'applicazione
-- Refacotoring dell'html delle pagine per aggiungere i placeholder per il template engine
-- Ricontrollare triggers
-- Cambiare highlight shop etc
-- Sezione login
-- Sezione sign up
-- Sezione dati personali —> fare una cosa che quando cliccata si apre a destra e collassa (gioca con dislpay hidden)
-- Tutta parte admin e crud
-
-Michael:
+# Michael
 - [x] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
 - [x] Aggiungere la possibilità di visualizzare le recensioni sotto al prodotto
 - [x] Rimuovere il bottone di acquista ora daòlla pagina di dettaglio
@@ -47,8 +24,12 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 - [x] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
 - [ ] searching around for something to do
+- [ ] togli testimonial e why us da navbar
+- [ ] Lasciare recensioni (su riepilogo ordini)
+- [ ] creare un modo per filtrare le categorie dello shop
 
-Giulia:
+
+# Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
 - [x] Aggiunta carta al db dalla vista
@@ -57,3 +38,12 @@ Giulia:
 - [ ] Implementare cambio password
 - [ ] Popolare testimonial
 - [ ] Aggiustare la homepage togliendo/cambiando le cose
+- [ ] Far funzionare i ticket e trova template ticket
+- [ ] remember password togli
+- [ ] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
+- [ ] Implementare registrazione utente
+
+Da pensarci in seguito:
+- [ ] Italianizzare e cambiare scritte why (nella home)
+- [ ] Accorpare (lo sa MIK) descrizione-venditore-recensione su detail
+- [ ] Ricontrollare triggers

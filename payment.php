@@ -20,15 +20,15 @@ if(isset($_POST['buy']) ) {
     $id_indirizzo = $_POST['address_id'];
 
     /*
-     * Array ( [nome_cognome] => Michael Piccirilli
+     * Array (
+     *         [nome_cognome] => Michael Piccirilli
      *         [numero_carta] => 1234 5678 9012 3456
      *         [data_di_scadenza] => 12/25
      *         [cvv] => 123
      *         [buy] =>
      *       )
      */
-    print_r($_SESSION);
-    
+
     $nome = $_SESSION['user']['nome'];
     $cognome = $_SESSION['user']['cognome'];
 
