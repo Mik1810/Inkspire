@@ -16,6 +16,7 @@ require "include/utils.inc.php";
 // farlo entrare qui devo reindirizzarla al login nel caso in cui non sia loggata
 
 if(isset($_POST['buy']) ) {
+
     $id_indirizzo = $_POST['address_id'];
 
     /*
