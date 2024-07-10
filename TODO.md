@@ -16,9 +16,9 @@ Michael:
 cartellino new randomicamente
 - [x] Gestire l'acquisto finto dei prodotti, con inserimento della carta di credito, finto caricamento
 e riepilogo (guardare link inviato su whatsapp)
-- [ ] Aggiungere un id_utente nella tabella indirizzo nell'ER (Non ho controllato se l'ho messo, se non l'ho messo va bene lo stesso perchè funziona)
-- [ ] Aggiungere un attributo prezzo alla tabella ordine nell'ER
-- [ ] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
+- [x] Aggiungere un attributo prezzo alla tabella ordine nell'ER
+- [x] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
+- [ ] searching around for something to do
 
 Giulia:
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente

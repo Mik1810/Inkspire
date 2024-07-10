@@ -23,7 +23,7 @@
 
     <!-- bootstrap core css -->
     <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- responsive style -->
     <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
@@ -71,17 +71,32 @@
                   <h6 class="title-card">
                     <[nome]>
                   </h6>
-                  <h6 class="price-card">
+
+                  <h6 style="display: <[normal-view]>" class="price-card">
                     €
                     <span>
                       &nbsp;<[prezzo]>
                     </span>
                   </h6>
+
+
+                  <div>
+                    <h6 style="display: <[promo-view]>" class="price-card">
+                      <del>€
+                      <span>
+                        &nbsp;<[prezzo]>
+                      </span>
+                      </del>
+                    </h6>
+                    <h6 style="display: <[promo-view]>" class="price-card">
+                      €&nbsp;
+                      <span><[prezzo-promo]></span>
+                    </h6>
+                  </div>
+
                 </div>
-                <div class="new">
-                  <span>
-                    New
-                  </span>
+                <div class="new" style="display: <[promo-view]>; font-size: 1.3ch">
+                  Promo
                 </div>
               </a>
             </div>
