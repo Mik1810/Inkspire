@@ -105,7 +105,7 @@ if (!isset($_SESSION['user'])) {
     // Se un utente è autenticato ma non per quello script allora
     // lo rimando alla login.php
     if (!isset($_SESSION['user']['service'][$script])) {
-        Header("Location: login.php?error=1");
+        Header("Location: login.php?error=5");
         exit;
     }
 

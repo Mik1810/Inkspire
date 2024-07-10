@@ -27,9 +27,10 @@ if(isset($_POST['buy']) ) {
      *         [buy] =>
      *       )
      */
-
-    $nome = explode(" ", $_POST['nome_cognome'])[0];
-    $cognome = explode(" ", $_POST['nome_cognome'])[1];
+    print_r($_SESSION);
+    
+    $nome = $_SESSION['user']['nome'];
+    $cognome = $_SESSION['user']['cognome'];
 
      /* Possibili problemi: IL codice ordine potrebbe esistere e potrebbe non riuscire la query di inserimento
      * ma con una probabilità piccolissima

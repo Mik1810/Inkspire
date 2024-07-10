@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function() {
             const row = button.closest('tr');
             const id = row.getAttribute('data-id');
+            console.log('id: '+id)
             const colore = row.querySelector('.colore-input').value;
             const prezzo = parseFloat(row.querySelector('.prezzo-input').value);
             const disponibilita = parseInt(row.querySelector('.disponibilita-input').value);
@@ -162,7 +163,10 @@ document.addEventListener('DOMContentLoaded', function() {
         fileInput.addEventListener('change', function(event) {
           const input = event.target;
           const file = input.files[0];
-          const id = input.closest('tr').getAttribute('data-id');
+          const row = fileInput.closest('tr');
+          const id = row.getAttribute('data-id');
+          console.log('id: '+id)
+          console.log(file)
       
           if (file) {
             $.ajax({
@@ -178,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     if (response.success) {
                         alert('Caricamento andato a buon fine!');
-                        location.reload();
+                        //location.reload();
                     } else {
                         alert('Errore durante il caricamento: ' + response.message); // Utilizza response.message invece di json.message
                     }
