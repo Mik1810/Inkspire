@@ -1,3 +1,31 @@
+- carosello
+- secondo slider (con offerte e unico button)
+- Terzo slider (compra un regalo)
+- Pensa a testimonial
+- Backoffice (tabella carosello e tabella testimonial)
+- italianizzare
+- Cambia scritte why
+- togli testimonial da navbar
+- Immagini default sfondo e copertina
+- Lasciare recensioni (su riepilogo ordini)
+- Far funzionare i ticket e trova template ticket
+- categorie shop
+- remember password togli
+- Implementare registrazione utente
+- Conferma al pagamento
+
+Backoffice:
+- Fetch php tutti i prodotti togli rimetti senza ricaricare 
+- Lavora su foto
+- Aggiungi bottone ordini
+- Carosello modifica anche colore
+- Promozioni
+- Ticket
+- Togli dashboard metti prodotti
+
+
+Da pensarci in seguito
+- Accorpare descrizione-venditore-recensione su detai
 - Creazione dei controllori delle viste all'interno dell'applicazione
 - Refacotoring dell'html delle pagine per aggiungere i placeholder per il template engine
 - Ricontrollare triggers
