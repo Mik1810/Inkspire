@@ -173,8 +173,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function showLoading() {
         document.getElementById("overlay").style.display = "block";
         setTimeout(async () => {
+            const address_id = document.querySelector("#address-select").value
             await save_shipping_method()
-            window.location.href = "payment.php"
+            window.location.href = `payment.php?address_id=${address_id}`
         }, 3000);
     }
 
