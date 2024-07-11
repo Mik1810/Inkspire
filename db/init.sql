@@ -26,6 +26,8 @@ DROP TABLE IF EXISTS utente;
 DROP TABLE IF EXISTS prodotto;
 DROP TABLE IF EXISTS venditore;
 DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS carosello;
+DROP TABLE IF EXISTS testimonial;
 
 
 
@@ -311,7 +313,20 @@ CREATE TABLE include (
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
+CREATE TABLE carosello(
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    testo_grande VARCHAR(200) NOT NULL,
+    testo_piccolo VARCHAR(200),
+    colore  VARCHAR(7) NOT NULL,
+    url_immagine VARCHAR(100) NOT NULL
+);
 
+CREATE TABLE testimonial(
+    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    descrizione VARCHAR(100) NOT NULL,
+    testo VARCHAR(200) NOT NULL
+);
 -- FUNCTIONS --
 
 /* per generare un codice alfanumerico automaticamente */

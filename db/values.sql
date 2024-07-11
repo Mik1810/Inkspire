@@ -180,3 +180,11 @@ INSERT INTO recensione (stelle, commento, prodotto, utente) VALUES
 (5, 'Zaino molto capiente e comodo, lo consiglio', 10, 3),
 (4, 'Ottima penna, inchiostro fluido ma la gomma lascia qualche residuo sul foglio', 7, 5),
 (2, 'Matita di bassa qualità, si rompe facilmente', 3, 4);
+
+INSERT INTO carosello (testo_grande, testo_piccolo, colore, url_immagine) VALUES
+('Pronti per il back to school?', 'Penne cancellabili per tutti i gusti', 'f89cab', 'penne_cancellabili.png'),
+('Pronti per il back to school?', 'Dai un occhiata alle nostre agende', 'ffa500', 'agenda-legami.png');
+
+INSERT INTO testimonial (nome, descrizione, testo) VALUES
+('Roberto L.', 'Cliente da 5 anni', 'Da quando ho scoperto questo sito, non acquisto cancelleria da nessun altra parte. Hanno un ampia scelta e prezzi molto competitivi. Il servizio clienti è sempre disponibile e cordiale'),
+('Claudia G.', 'Imprenditrice', 'Ho trovato tutto il materiale di cancelleria di cui avevo bisogno per il mio ufficio su questo sito. La qualità dei prodotti è eccellente e la consegna è stata rapidissima. Consigliatissimo!');

@@ -15,8 +15,6 @@
     $header = new Template("header-home");
     $footer = new Template("footer");
 
-    $body->setContent("home", "Ciao, sono Michael e qui non funziona niente :)!");
-
     $statement = DB::getInstance()->prepare("
                 SELECT variante.url_immagine, variante.prezzo, prodotto.nome,
                 variante.id as id_variante
@@ -38,6 +36,29 @@
         }
     }
 
+    $stmt = DB::getInstance()->prepare("
+                SELECT *
+                FROM carosello 
+                ");
+
+    $stmt->execute();
+    $res = $stmt->get_result();
+
+    $isFirstItem = true;
+
+if ($res->num_rows > 0) {
+    while ($row = $res->fetch_assoc()) {
+        $activeClass = $isFirstItem ? 'active' : '';
+        $isFirstItem = false; // After the first item, this will be false
+        
+        $body->setContent("active", $activeClass);
+        $body->setContent("immagine", "inkspire-html/images/" . $row['url_immagine']);
+        $body->setContent("testo1", $row['testo_grande']);
+        $body->setContent("testo2", $row['testo_piccolo']);
+        $body->setContent("colore", $row['colore']);
+
+    }
+}
     $body->setContent("header", $header->get());
     $body->setContent("footer", $footer->get());
     $body->close();
