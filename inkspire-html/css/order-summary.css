@@ -47,3 +47,12 @@ a {
     border: 1px solid #eff0f2;
     border-radius: 1rem;
 }
+
+.text-area-recensione {
+    resize: none;
+}
+
+.button-submit-recensione {
+    background-color: #f89cab;
+    color: white;
+}

@@ -29,7 +29,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [ ] Aggiungere alla tabella servizi la colonna allowed_referer nell'ER
 - [x] Popolare testimonial
 - [x] Aggiustare la homepage togliendo/cambiando le cose
-- [ ] remember password togli
+- [x] Togliere remember password dal login
 - 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente

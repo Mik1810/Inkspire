@@ -21,6 +21,18 @@ $header = new Template("header");
 $footer = new Template("footer");
 $body = new Template("order-summary");
 
+if(isset($_POST['recensione-text'])) {
+    $recensione = $_POST['recensione-text'];
+    $id_prodotto = $_POST['prodotto_id'];
+    $stelle = $_POST['star-score'];
+    $id_utente = $_SESSION['user']['id'];
+
+    $statement = DB::getInstance()->prepare("INSERT INTO recensione (stelle, commento, prodotto, utente) VALUES (?, ?, ?, ?)");
+    $statement->bind_param('isii', $stelle, $recensione, $id_prodotto, $id_utente);
+    $statement->execute();
+    Header("Location: order-summary.php?order_id=".$_POST['order_id']);
+}
+
 if(isset($_GET['order_id'])) {
     $id_ordine = intval($_GET['order_id']);
 
@@ -52,6 +64,7 @@ if(isset($_GET['order_id'])) {
         v.id as variante_id,
         v.colore as variante_colore,
         p.nome as prodotto_nome,
+        p.id as prodotto_id,
         c.quantita as variante_quantita,
         c.is_regalo as variante_is_gift,
         o.codice_ordine as ordine_codice_ordine,
@@ -67,6 +80,7 @@ if(isset($_GET['order_id'])) {
     $statement->execute();
     $result = $statement->get_result();
     foreach ($result as $row) {
+        $body->setContent("order_id", $id_ordine);
         $body->setContent('variante.image_url', $row['variante_image_url']);
         $body->setContent('variante.id', $row['variante_id']);
         $body->setContent('prodotto.nome', $row['prodotto_nome']);
@@ -79,8 +93,35 @@ if(isset($_GET['order_id'])) {
         if(intval($row['variante_is_gift'])) {
             $body->setContent('variante.is_gift', "mdi mdi-gift");
         }
+        $body->setContent('prodotto.id', $row['prodotto_id']);
         $body->setContent('variante.prezzo', floatval($row['variante_prezzo']));
         $body->setContent('variante.totale', floatval($row['variante_prezzo'])*intval($row['variante_quantita']));
+
+
+        $statement = DB::getInstance()->prepare("SELECT * FROM recensione WHERE utente = ? AND prodotto = ?");
+        $statement->bind_param('ii', $_SESSION['user']['id'], $row['prodotto_id']);
+        $statement->execute();
+        $result = $statement->get_result();
+
+        if($result->num_rows > 0) {
+            foreach ($result as $row2) {
+                $body->setContent("recensione.testo", $row2['commento']);
+                $i = 1;
+                while ($i <= $row2['stelle']) {
+                    $body->setContent("stella_$i", "fa fa-star text-warning");
+                    $i++;
+                }
+                while ($i <= 5) {
+                    $body->setContent("stella_$i", "fa fa-star text-secondary");
+                    $i++;
+                }
+            }
+            $body->setContent('no_recensioni', 'none');
+            $body->setContent('si_recensioni', 'block');
+        } else {
+            $body->setContent('no_recensioni', 'block');
+            $body->setContent('si_recensioni', 'none');
+        }
     }
 
 }
