@@ -13,8 +13,6 @@
   <meta name="author" content="" />
   <link rel="shortcut icon" href="inkspire-html/images/favicon.png" type="image/x-icon">
 
-
-
   <title>
     Inkspire
   </title>
@@ -113,18 +111,33 @@
                 <h6 class="title-card">
                   <[nome]>
                 </h6>
-                <h6 class="price-card">
+                <h6 style="display: <[normal-view]>" class="price-card">
                   €
                   <span>
-                    &nbsp;<[prezzo]>
-                  </span>
+                      &nbsp;<[prezzo]>
+                    </span>
                 </h6>
+
+                <div>
+                  <h6 style="display: <[promo-view]>" class="price-card">
+                    <del>€
+                      <span>
+                        &nbsp;<[prezzo]>
+                      </span>
+                    </del>
+                  </h6>
+
+                  <h6 style="display: <[promo-view]>" class="price-card">
+                    €&nbsp;
+                    <span><[prezzo-promo]></span>
+                  </h6>
+                </div>
+
               </div>
-              <div class="new">
-                <span>
-                  New
-                </span>
+              <div class="new" style="display: <[promo-view]>; font-size: 1.3ch">
+                Promo
               </div>
+
             </a>
           </div>
         </div>
@@ -156,20 +169,16 @@
             <div class="detail-box">
               <div class="heading_container">
                 <h2>
-                  Best Savings on <br>
-                  new arrivals
+                  Acquista i prodotti in promozione <br> per
+                  un super risparmio!
                 </h2>
               </div>
               <p>
-                Qui ex dolore at repellat, quia neque doloribus omnis adipisci, ipsum eos odio fugit ut eveniet
-                blanditiis praesentium totam non nostrum dignissimos nihil eius facere et eaque. Qui, animi obcaecati.
+                Decine di prodotti in promozione per i bambini e la famiglia. Approfitta delle offerte e risparmia.
               </p>
-              <div class="btn-box">
-                <a href="#" class="btn1">
-                  Buy Now
-                </a>
-                <a href="#" class="btn2">
-                  See More
+              <div class="d-flex justify-content-center btn-box">
+                <a href="shop.php" class="btn2">
+                  Compra ora
                 </a>
               </div>
             </div>

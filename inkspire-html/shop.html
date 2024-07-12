@@ -22,11 +22,11 @@
   <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
 
     <!-- bootstrap core css -->
-    <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- responsive style -->
-    <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
 
   <!--Custom made css-->
   <link href="inkspire-html/css/custom.css" rel="stylesheet" />
@@ -55,11 +55,30 @@
     <div class="container">
       <div class="heading_container heading_center">
         <h2>
-          Aggiunti di recente
+          Prodotti
         </h2>
       </div>
+
+      <!-- Category selector -->
+      <div class="d-flex justify-content-end pb-3">
+        <div class="form-inline">
+          <label class="text-muted mr-3" for="order-sort">Ordina per</label>
+          <select class="form-control" id="order-sort">
+            <option>Tutti</option>
+            <option>Promozioni</option>
+
+            <[foreach]>
+                <option><[categoria]></option>
+            <[/foreach]>
+
+          </select>
+        </div>
+      </div>
+      <!-- End category selector -->
+
+
         <div class="row">
-          <div class="prodotti-container row" id="list-cardbox">
+          <div class="prodotti-container row" id="list-cardbox" style="flex: auto">
             <[foreach]>
             <div class="col-sm-6 col-md-4 col-lg-3">
             <div class="box prodotti-custom">

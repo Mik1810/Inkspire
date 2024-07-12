@@ -23,7 +23,6 @@ cartellino new randomicamente
 e riepilogo (guardare link inviato su whatsapp)
 - [x] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 - [x] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
-- [ ] searching around for something to do
 - [ ] togli testimonial e why us da navbar
 - [ ] Lasciare recensioni (su riepilogo ordini)
 - [ ] creare un modo per filtrare le categorie dello shop

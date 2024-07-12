@@ -18,6 +18,11 @@
     background-repeat: no-repeat;
     background-size: cover;
 }
+
+.author-card-cover {
+    background-image: url('../images/wallpaper.jpg');
+}
+
 .author-card .author-card-cover::after {
     display: block;
     position: absolute;

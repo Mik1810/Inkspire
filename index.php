@@ -16,12 +16,12 @@
     $footer = new Template("footer");
 
     $statement = DB::getInstance()->prepare("
-                SELECT variante.url_immagine, variante.prezzo, prodotto.nome,
-                variante.id as id_variante
-                FROM variante 
-                JOIN prodotto ON variante.prodotto = prodotto.id
-                ORDER BY RAND()
-                LIMIT 8");
+            SELECT variante.id as id_variante, variante.colore, variante.url_immagine, variante.prezzo, prodotto.nome, prodotto.id, promozione.prezzo_nuovo
+            FROM variante 
+            JOIN prodotto ON variante.prodotto = prodotto.id 
+            LEFT JOIN promozione ON variante.prodotto = promozione.prodotto
+            ORDER BY RAND()
+            LIMIT 8;");
 
     $statement->execute();
     $result = $statement->get_result();
@@ -33,6 +33,16 @@
             $body->setContent("prezzo", $row['prezzo']);
             $body->setContent("nome", $row['nome']);
             $body->setContent("id", $row['id_variante']);
+
+            if($row['prezzo_nuovo'] != null) {
+                $body->setContent("normal-view", "none");
+                $body->setContent("promo-view", "flex");
+                $body->setContent("prezzo-promo", $row['prezzo_nuovo']);
+            }
+            else {
+                $body->setContent("normal-view", "block");
+                $body->setContent("promo-view", "none");
+            }
         }
     }
 
