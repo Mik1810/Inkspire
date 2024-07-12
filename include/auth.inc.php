@@ -3,21 +3,7 @@
 require_once "include/db.inc.php";
 require "include/cart.inc.php";
 
-$allowed_referers = [
-    'cart.php',
-];
-
 if (!isset($_SESSION['user'])) {
-
-        $http_referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
-        $referer_script = basename(parse_url($http_referer)['path']);
-
-        if(in_array($referer_script, $allowed_referers)) {
-            Header("Location: login.php?referer=$referer_script");
-            exit;
-        }
-
-
 
         $statement = DB::getInstance()->prepare("
                 SELECT * 
@@ -94,8 +80,28 @@ if (!isset($_SESSION['user'])) {
 
     // Se l'utente è autenticato ma sono passate più di 2 ore
     if(time() - $_SESSION['login_time'] > 2 * 60 * 60) {
+
         save_cart();
         session_destroy();
+
+        // Se scade la sessione, mi salvo l'URL da dove veniva, se questo è effettivamente un
+        // URL allowed per il referrer
+
+        $statement_ref = DB::getInstance()->prepare("SELECT script FROM servizio WHERE allowed_referer = 1");
+        $statement_ref->execute();
+        $result = $statement_ref->get_result();
+        $allowed_referers = [];
+        foreach($result as $row) {
+            $allowed_referers[] = $row['script'];
+        }
+
+        $http_referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+        $referer_script = basename(parse_url($http_referer)['path']);
+
+        if(in_array($referer_script, $allowed_referers)) {
+            Header("Location: login.php?error=2&referer=$referer_script");
+            exit;
+        }
         Header("Location: login.php?error=2");
         exit;
     }
@@ -108,5 +114,7 @@ if (!isset($_SESSION['user'])) {
         Header("Location: login.php?error=5");
         exit;
     }
+
+
 
 

@@ -23,11 +23,14 @@ cartellino new randomicamente
 e riepilogo (guardare link inviato su whatsapp)
 - [x] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 - [x] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
-- [ ] togli testimonial e why us da navbar
+- [x] togli testimonial e why us da navbar
 - [ ] Lasciare recensioni (su riepilogo ordini)
-- [ ] creare un modo per filtrare le categorie dello shop
-
-
+- [x] creare un modo per filtrare le categorie dello shop
+- [ ] Aggiungere alla tabella servizi la colonna allowed_referer nell'ER
+- [x] Popolare testimonial
+- [x] Aggiustare la homepage togliendo/cambiando le cose
+- [ ] remember password togli
+- 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
@@ -35,10 +38,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Implementare gestione indirizzi
 - [x] Implementare vista per l'aggiunta di un nuovo indirizzo al db
 - [ ] Implementare cambio password
-- [ ] Popolare testimonial
-- [ ] Aggiustare la homepage togliendo/cambiando le cose
 - [ ] Far funzionare i ticket e trova template ticket
-- [ ] remember password togli
 - [ ] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
 - [ ] Implementare registrazione utente
 

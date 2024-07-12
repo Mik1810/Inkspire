@@ -73,17 +73,20 @@ INSERT INTO utente_con_gruppo (id_utente, id_gruppo) VALUES
 (4, 2),
 (5, 2);
 
-INSERT INTO servizio (script) VALUES
-('admin_dashboard.php'),
-('logged-in.php'),
-('account.php'),
-('manage-cards.php'),
-('order-summary.php'),
-('payment.php'),
-('manage-address.php'),
-('add-card.php'),
-('add-address.php'),
-('change-password.php');
+INSERT INTO servizio (script, allowed_referer) VALUES
+('admin_dashboard.php', FALSE),
+('logged-in.php', FALSE),
+('account.php', FALSE),
+('manage-cards.php', FALSE),
+('order-summary.php', FALSE),
+('payment.php', FALSE),
+('manage-address.php', FALSE),
+('add-card.php', FALSE),
+('add-address.php', FALSE),
+('change-password.php', FALSE),
+('cart.php', TRUE);
+-- TRUE indica che il servizio può essere richiamato come referer, non è necessario legarlo
+-- ad un gruppo dal momento che anche un utente non loggato ha accesso al carrello
 
 INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (1, 1),

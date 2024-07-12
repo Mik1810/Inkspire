@@ -108,7 +108,8 @@ CREATE TABLE utente_con_gruppo(
 
 CREATE TABLE servizio (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    script VARCHAR(100) NOT NULL UNIQUE
+    script VARCHAR(100) NOT NULL UNIQUE,
+    allowed_referer BOOLEAN DEFAULT FALSE NOT NULL
 );
 
 CREATE TABLE gruppo_con_servizio (
