@@ -30,7 +30,9 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Popolare testimonial
 - [x] Aggiustare la homepage togliendo/cambiando le cose
 - [x] Togliere remember password dal login
-- 
+- [x] Far funzionare selettore stati ordini nella agina di account
+- [x] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
+
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
 - [x] Gestione carte: aggiustare allineamento button e implementare cancellazione carta
@@ -39,7 +41,6 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Implementare vista per l'aggiunta di un nuovo indirizzo al db
 - [ ] Implementare cambio password
 - [ ] Far funzionare i ticket e trova template ticket
-- [ ] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
 - [ ] Implementare registrazione utente
 
 Da pensarci in seguito:
