@@ -4,10 +4,8 @@ $(document).ready(function() {
     star_raters.each(function(index, star_rater) {
         $(star_rater).raty({
             starType: 'i',
-            starOff: 'fa fa-star text-secondary',
-            starOn: 'fa fa-star text-warning',
-            starWidth: '32px',
-            starHeight: '32px',
+            starOff: 'fa fa-lg fa-star text-secondary',
+            starOn: 'fa fa-lg fa-star text-warning',
             number: 5,
             score: 3,
             click: function(score, evt) {

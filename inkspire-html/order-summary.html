@@ -116,10 +116,13 @@
 
                 <div class="card-body">
                     <div style="display: <[no_recensioni]>">
-                        <h5 class="font-size-16 mb-3">Lascia una recensione</h5>
+                        <h3 class="font-size-16 mb-3">Lascia una recensione</h3>
                         <form method="POST" action="order-summary.php" class="flex-column d-flex align-items-center">
                             <input type="hidden" name="order_id" value="<[order_id]>">
-                            <div class="star-rating"></div>
+                            <div class="d-flex justify-content-start w-100 align-items-center">
+                                <h5 class="mb-0 mr-2">Stelle: </h5>
+                                <div class="star-rating"></div>
+                            </div>
                             <p class="p-1"></p>
                             <input type="hidden" name="prodotto_id" value="<[prodotto.id]>">
                             <input type="hidden" id="star-score" name="star-score" value="3">
