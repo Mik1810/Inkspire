@@ -150,9 +150,11 @@
                     <span class="nav-link d-flex align-items-center justify-content-center w-100 active" style="background: #f89cab">Recensioni</span>
                   </li>
                 </ul>
-                <div>
+                <div class="p-2 mr-2" style="border: 2px solid #f89cab; border-radius: 10px">
                   <span><[nessuna_recensione]></span>
                   <[foreach]>
+                  <div class="d-flex">
+                    <h5 class="mr-2"><[recensione_autore]></h5>
                     <div class="recensione">
                       <div class="stelle">
                         <div class="text-warning mb-1 me-2">
@@ -162,13 +164,18 @@
                           <i class="<[stella_4]>"></i>
                           <i class="<[stella_5]>"></i>
                         </div>
-                      <div class="recensione-testo">
-                        <span><[recensione_testo]></span>
                       </div>
+                    </div>
+                  </div>
+
+                  <div class="recensione-testo">
+                    <span><[recensione_testo]></span>
+                  </div>
+
 
                   <[/foreach]>
-                    </div>
-                </div>
+
+
 
               </div>
 

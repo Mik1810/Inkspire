@@ -1,54 +1,83 @@
 <?php
 
-    session_start();
+session_start();
 
-    ini_set('display_errors', 1);
-    ini_set('display_startup_errors', 1);
-    error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
-    require "include/config.inc.php";
-    require "include/db.inc.php";
-    require "include/template2.inc.php";
-    require "include/auth.inc.php";
-    
-    $body = new Template("account");
-    $header = new Template("header");
-    $footer = new Template("footer");
+require "include/config.inc.php";
+require "include/db.inc.php";
+require "include/template2.inc.php";
+require "include/auth.inc.php";
 
-    // Seleziona tutti gli ordini attivi dell'utente loggato
-    $statement = DB::getInstance()->prepare("SELECT id, codice_ordine, data_emissione, stato, prezzo FROM ordine WHERE id_utente = ?");
-    $statement->bind_param('i', $_SESSION['user']['id']);
-    $statement->execute();
-    $result = $statement->get_result();
+$body = new Template("account");
+$header = new Template("header");
+$footer = new Template("footer");
 
-    $body->setContent("ordini.count", $result->num_rows);
+if(isset($_POST['category'])) {
+    $category = $_POST['category'];
 
-    while($row = $result->fetch_assoc()) {
-        $body->setContent("ordine.id", $row['id']);
-        $body->setContent("ordine.codice_ordine", $row['codice_ordine']);
-        try {
-            $date = new DateTime($row['data_emissione']);
-            $body->setContent("ordine.data", $date->format('d/m/Y'));
-        } catch (Exception $e) {
-            $body->setContent("ordine.data", "Data non disponibile");
+    if($category == "Tutti") {
+        $statement = DB::getInstance()->prepare("SELECT * FROM ordine WHERE id_utente = ?");
+        $statement->bind_param('i', $_SESSION['user']['id']);
+        $statement->execute();
+        $result = $statement->get_result();
+        $ordini = array();
+        foreach ($result as $row) {
+            $ordini[] = $row;
         }
-        $stato = $row['stato'];
-        $body->setContent("ordine.stato", $stato);
-        switch ($stato) {
-            case "In elaborazione":
-                $body->setContent("ordine.badge", "badge-primary");
-                break;
-            case "In consegna":
-                $body->setContent("ordine.badge", "badge-warning");
-                break;
-            case "Consegnato":
-                $body->setContent("ordine.badge", "badge-success");
-                break;
+        echo json_encode($ordini);
+    }
+    else {
+        $statement = DB::getInstance()->prepare("SELECT * FROM ordine WHERE id_utente = ? AND stato = ?");
+        $statement->bind_param('is', $_SESSION['user']['id'], $category);
+        $statement->execute();
+        $result = $statement->get_result();
+        $ordini = array();
+        foreach ($result as $row) {
+            $ordini[] = $row;
         }
-        $body->setContent("ordine.prezzo", $row['prezzo']);
+        echo json_encode($ordini);
     }
 
-    $body->setContent("header", $header->get());
-    $body->setContent("footer", $footer->get());
-    $body->close();
-?>
+    exit;
+
+}
+
+// Seleziona tutti gli ordini attivi dell'utente loggato
+$statement = DB::getInstance()->prepare("SELECT id, codice_ordine, data_emissione, stato, prezzo FROM ordine WHERE id_utente = ?");
+$statement->bind_param('i', $_SESSION['user']['id']);
+$statement->execute();
+$result = $statement->get_result();
+
+$body->setContent("ordini.count", $result->num_rows);
+
+while($row = $result->fetch_assoc()) {
+    $body->setContent("ordine.id", $row['id']);
+    $body->setContent("ordine.codice_ordine", $row['codice_ordine']);
+    try {
+        $date = new DateTime($row['data_emissione']);
+        $body->setContent("ordine.data", $date->format('d/m/Y'));
+    } catch (Exception $e) {
+        $body->setContent("ordine.data", "Data non disponibile");
+    }
+    $stato = $row['stato'];
+    $body->setContent("ordine.stato", $stato);
+    switch ($stato) {
+        case "In elaborazione":
+            $body->setContent("ordine.badge", "badge-primary");
+            break;
+        case "In consegna":
+            $body->setContent("ordine.badge", "badge-warning");
+            break;
+        case "Consegnato":
+            $body->setContent("ordine.badge", "badge-success");
+            break;
+    }
+    $body->setContent("ordine.prezzo", $row['prezzo']);
+}
+
+$body->setContent("header", $header->get());
+$body->setContent("footer", $footer->get());
+$body->close();

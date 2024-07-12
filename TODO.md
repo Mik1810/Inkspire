@@ -24,9 +24,9 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Aggiungere un attributo prezzo alla tabella ordine nell'ER
 - [x] Aggiornare le tabelle sql dei servizi e capire perchè fino ad ora mi ha sempre fatto accedere a tutte le pagine nonstante ci sia un controllo nell'auth
 - [x] togli testimonial e why us da navbar
-- [ ] Lasciare recensioni (su riepilogo ordini)
+- [x] Lasciare recensioni (su riepilogo ordini)
 - [x] creare un modo per filtrare le categorie dello shop
-- [ ] Aggiungere alla tabella servizi la colonna allowed_referer nell'ER
+- [x] Aggiungere alla tabella servizi la colonna allowed_referer nell'ER
 - [x] Popolare testimonial
 - [x] Aggiustare la homepage togliendo/cambiando le cose
 - [x] Togliere remember password dal login
@@ -44,5 +44,5 @@ e riepilogo (guardare link inviato su whatsapp)
 
 Da pensarci in seguito:
 - [ ] Italianizzare e cambiare scritte why (nella home)
-- [ ] Accorpare (lo sa MIK) descrizione-venditore-recensione su detail
+- [] Accorpare (lo sa MIK) descrizione-venditore-recensione su detail
 - [ ] Ricontrollare triggers

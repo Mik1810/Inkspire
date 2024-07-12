@@ -27,8 +27,8 @@ if(isset($_POST['recensione-text'])) {
     $stelle = $_POST['star-score'];
     $id_utente = $_SESSION['user']['id'];
 
-    $statement = DB::getInstance()->prepare("INSERT INTO recensione (stelle, commento, prodotto, utente) VALUES (?, ?, ?, ?)");
-    $statement->bind_param('isii', $stelle, $recensione, $id_prodotto, $id_utente);
+    $statement = DB::getInstance()->prepare("INSERT INTO recensione (stelle, commento, prodotto, ordine, utente) VALUES (?, ?, ?, ?, ?)");
+    $statement->bind_param('isiii', $stelle, $recensione, $id_prodotto, $_POST['order_id'], $id_utente);
     $statement->execute();
     Header("Location: order-summary.php?order_id=".$_POST['order_id']);
 }
@@ -98,8 +98,8 @@ if(isset($_GET['order_id'])) {
         $body->setContent('variante.totale', floatval($row['variante_prezzo'])*intval($row['variante_quantita']));
 
 
-        $statement = DB::getInstance()->prepare("SELECT * FROM recensione WHERE utente = ? AND prodotto = ?");
-        $statement->bind_param('ii', $_SESSION['user']['id'], $row['prodotto_id']);
+        $statement = DB::getInstance()->prepare("SELECT * FROM recensione WHERE utente = ? AND prodotto = ? AND ordine = ?");
+        $statement->bind_param('iii', $_SESSION['user']['id'], $row['prodotto_id'], $id_ordine);
         $statement->execute();
         $result = $statement->get_result();
 

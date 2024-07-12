@@ -176,13 +176,13 @@ INSERT INTO ticket (descrizione, stato, utente, problema) VALUES
 ('Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 3);
 
 -- Popolamento della tabella recensione
-INSERT INTO recensione (stelle, commento, prodotto, utente) VALUES 
-(4, 'Ottimo quaderno, carta di buona qualità', 1, 1),
-(5, 'Penna scrive in modo fluido, la consiglio', 2, 2),
-(3, 'Comodo per scuola e lavoro, ma purtroppo il tessuto non è molto resistente e si sta iniziando a rovinare', 9, 3),
-(5, 'Zaino molto capiente e comodo, lo consiglio', 10, 3),
-(4, 'Ottima penna, inchiostro fluido ma la gomma lascia qualche residuo sul foglio', 7, 5),
-(2, 'Matita di bassa qualità, si rompe facilmente', 3, 4);
+INSERT INTO recensione (stelle, commento, prodotto, ordine, utente) VALUES
+(4, 'Ottimo quaderno, carta di buona qualità',1, 1, 1),
+(5, 'Penna scrive in modo fluido, la consiglio', 2, 2, 2),
+-- (3, 'Comodo per scuola e lavoro, ma purtroppo il tessuto non è molto resistente e si sta iniziando a rovinare', 9, 1, 3),
+-- (5, 'Zaino molto capiente e comodo, lo consiglio', 10, 1, 3),
+-- (4, 'Ottima penna, inchiostro fluido ma la gomma lascia qualche residuo sul foglio', 7, 1, 5),
+(2, 'Matita di bassa qualità, si rompe facilmente', 3, 3, 4);
 
 INSERT INTO carosello (testo_grande, testo_piccolo, colore, url_immagine) VALUES
 ('Pronti per il back to school?', 'Penne cancellabili per tutti i gusti', 'f89cab', 'penne_cancellabili.png'),

@@ -280,6 +280,10 @@ CREATE TABLE recensione (
     */
     prodotto INTEGER UNSIGNED NOT NULL,
     utente INTEGER UNSIGNED NOT NULL,
+    ordine INTEGER UNSIGNED NOT NULL,
+    CONSTRAINT recensione_ordine FOREIGN KEY (ordine)
+        REFERENCES ordine (id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT recensione_prodotto FOREIGN KEY (prodotto)
         REFERENCES prodotto (id)
         ON DELETE CASCADE ON UPDATE CASCADE,

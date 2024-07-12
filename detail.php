@@ -104,8 +104,9 @@
         }
 
         $statement = DB::getInstance()->prepare(
-            "SELECT recensione.commento, recensione.stelle 
-                    FROM recensione 
+            "SELECT recensione.commento, recensione.stelle, CONCAT(utente.nome, ' ', SUBSTR(utente.cognome, 1, 1), '.') AS autore
+                    FROM recensione
+                    JOIN utente ON utente.id = recensione.utente
                     WHERE   recensione.prodotto = ?");
 
         $statement->bind_param('i', $prodottoId);
@@ -116,6 +117,7 @@
         if($result->num_rows > 0)  {
             foreach ($result as $row) {
                 $template->setContent("recensione_testo", $row['commento']);
+                $template->setContent("recensione_autore", $row['autore']);
                 $i = 1;
                 while($i <= $row['stelle']){
                     $template->setContent("stella_$i", "fa fa-star");

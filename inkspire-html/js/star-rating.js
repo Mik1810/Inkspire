@@ -9,7 +9,8 @@ $(document).ready(function() {
             number: 5,
             score: 3,
             click: function(score, evt) {
-                evt.target.parentElement.parentElement.querySelector('#star-score').value = score;
+                console.log
+                evt.target.parentElement.parentElement.parentElement.querySelector('#star-score').value = score;
             }
         });
     });
