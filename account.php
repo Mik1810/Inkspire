@@ -45,6 +45,14 @@ if(isset($_POST['category'])) {
 
 }
 
+// Seleziono tutti i resi per contarli
+$statement = DB::getInstance()->prepare("SELECT * FROM reso WHERE utente = ?");
+$statement->bind_param('i', $_SESSION['user']['id']);
+$statement->execute();
+$result = $statement->get_result();
+
+$body->setContent("resi.count", $result->num_rows);
+
 // Seleziona tutti gli ordini attivi dell'utente loggato
 $statement = DB::getInstance()->prepare("SELECT id, codice_ordine, data_emissione, stato, prezzo FROM ordine WHERE id_utente = ?");
 $statement->bind_param('i', $_SESSION['user']['id']);

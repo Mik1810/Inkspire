@@ -32,6 +32,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Togliere remember password dal login
 - [x] Far funzionare selettore stati ordini nella agina di account
 - [x] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
+- [x] Gestire logica di reso
 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
