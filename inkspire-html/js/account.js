@@ -1,17 +1,17 @@
 $(document).ready(function() {
 
-    $('#order-sort').on('change', function() {
+    $('#order-sort').on('change', function () {
         // Ripulisco la pagina dalle card presenti
         $('#tbody-orders').empty();
 
         // Controllo in che stato è la select
-        if($('#stato-span').text() === '1') {
+        if ($('#stato-span').text() === '1') {
 
             // Mi prendo la categoria selezionata
             let category = $('#order-sort').val();
 
             fetch_orders(category);
-        } else if($('#stato-span').text() === '2') {
+        } else if ($('#stato-span').text() === '2') {
 
             let category = $('#order-sort').val();
 
@@ -63,7 +63,7 @@ $(document).ready(function() {
         * </tr>
         */
 
-        for(let ordine of data) {
+        for (let ordine of data) {
             html_string += `
             <tr>
                 <td><a class="navi-link" href="order-summary.php?order_id=${ordine['id']}">${ordine['codice_ordine']}</a></td>
@@ -90,8 +90,20 @@ $(document).ready(function() {
         return `${day}/${month}/${year}`;
     }
 
-    $('#returned-a').click(function() {
-        $('#nav-menu').each(function() {
+    function formatScadenza(dateString) {
+        // Estrarre la data dalla stringa
+        let date = new Date(dateString);
+
+        // Ottenere il giorno, il mese e l'anno
+        let day = String(date.getDate()).padStart(2, '0');
+        let month = String(date.getMonth() + 1).padStart(2, '0'); // I mesi partono da 0
+        let year = String(date.getFullYear()).slice(2, 4);
+        // Restituire la data formattata
+        return `${month}/${year}`;
+    }
+
+    $('#returned-a').click(function () {
+        $('#nav-menu').each(function () {
             $(this).find('a').removeClass('active');
         });
         $('#returned-a').addClass('active');
@@ -112,7 +124,7 @@ $(document).ready(function() {
         $('#stato-span').text('2');
 
         // Rimpiazzio l'header della tabella
-        const thead =  $('#thead-orders');
+        const thead = $('#thead-orders');
         thead.empty();
         thead.append(`
             <tr>
@@ -127,7 +139,7 @@ $(document).ready(function() {
         fetch_returned('Tutti');
     });
 
-    $('#address-a').click(function() {
+    $('#address-a').click(function () {
         $('#nav-menu').each(function () {
             $(this).find('a').removeClass('active');
         });
@@ -142,7 +154,7 @@ $(document).ready(function() {
         $('#stato-span').text('2');
 
         // Rimpiazzio l'header della tabella
-        const thead =  $('#thead-orders');
+        const thead = $('#thead-orders');
         thead.empty();
         thead.append(`
             <tr>
@@ -155,9 +167,42 @@ $(document).ready(function() {
             </tr>
         `);
 
-        // Al cambiamento della select carico tutti i resi poichè l'option selezionata di default è 'Tutti'
+        // Al cambiamento della select carico tutti i resi
         fetch_addresses();
     });
+
+    $('#payment-a').click(function () {
+        $('#nav-menu').each(function () {
+            $(this).find('a').removeClass('active');
+        });
+        $('#payment-a').addClass('active');
+
+        // Ripulisco la pagina dalle card presenti
+        $('#tbody-orders').empty();
+
+        // Nascondo le categorie della select, non mi servono
+        const select = $('#select-group');
+        select.hide();
+        $('#stato-span').text('2');
+
+        // Rimpiazzio l'header della tabella
+        const thead = $('#thead-orders');
+        thead.empty();
+        thead.append(`
+            <tr>
+                <th>Numero carta</th>
+                <th>CVV</th>
+                <th>Scadenza</th>
+                <th>Titolare</th>
+                <th>Modifica</th>
+                <th>Elimina</th>
+            </tr>
+        `);
+
+        // Al cambiamento della select carico tutti i metodi di pagamento'
+        fetch_payment_methods();
+    });
+
 
     function fetch_returned(categoria) {
         console.log("Fetching resi 2...")
@@ -178,6 +223,7 @@ $(document).ready(function() {
             }
         });
     }
+
     function populate_page_returned(response) {
 
         const data = JSON.parse(response);
@@ -197,7 +243,7 @@ $(document).ready(function() {
             </tr>
         */
 
-        for(let reso of data) {
+        for (let reso of data) {
             html_string += `
             <tr>
                 <td><a class="navi-link" href="returned.php?order_id=${reso['ordine']}">${reso['codice']}</a></td>
@@ -209,13 +255,13 @@ $(document).ready(function() {
         $('#tbody-orders').prepend(html_string);
     }
 
-    function fetch_addresses() {
+    function fetch_payment_methods() {
 
         $.ajax({
-            url: 'manage-address.php',
+            url: 'manage-cards.php',
             type: 'POST',
             data: {
-              type: 'fetch',
+                type: 'fetch',
             },
 
             success: function (response) {
@@ -225,16 +271,16 @@ $(document).ready(function() {
                 console.log(data)
                 let html_string = '';
 
-                for(let address of data) {
+                for (let method of data) {
                     html_string += `
                     <tr>
-                        <td style="display: none">${address['id']}</td>
-                        <td>${address['via']}</a></td>
-                        <td>${address['civico']}</td>
-                        <td>${address['citta']}</td>
-                        <td>${address['provincia']}</td>
-                        <td><button class="btn btn-primary modify-btn">Modifica</button></td>
-                        <td><button class="btn btn-danger delete-btn">Elimina</button></td>
+                        <td style="display: none">${method['id']}</td>
+                        <td>${method['numero_carta'].match(/.{1,4}/g).join(' ')}</a></td>
+                        <td>${method['CVV']}</td>
+                        <td>${formatScadenza(method['scadenza'])}</td>
+                        <td>${method['titolare']}</td>
+                        <td><button class="btn btn-primary modify-method-btn">Modifica</button></td>
+                        <td><button class="btn btn-danger delete-method-btn">Elimina</button></td>
                     </tr>`;
                 }
                 $('#tbody-orders').prepend(html_string);
@@ -244,147 +290,326 @@ $(document).ready(function() {
                 console.error(xhr.responseText);
             }
         });
+    }
 
-        // Delega degli eventi per i bottoni Modifica ed Elimina
-        $('#tbody-orders').on('click', '.modify-btn', function(event) {
-            console.log("Modifica pulsante cliccato.");
+    function fetch_addresses() {
 
-            const address = {
-                'id' : $(this).closest('tr').find('td:eq(0)').text(),
-                'via' : $(this).closest('tr').find('td:eq(1)').text(),
-                'civico' : $(this).closest('tr').find('td:eq(2)').text(),
-                'citta' : $(this).closest('tr').find('td:eq(3)').text(),
-                'provincia' : $(this).closest('tr').find('td:eq(4)').text(),
+        $.ajax({
+            url: 'manage-address.php',
+            type: 'POST',
+            data: {
+                type: 'fetch',
+            },
+
+            success: function (response) {
+                console.log("Data fetched...")
+
+                const data = JSON.parse(response);
+                console.log(data)
+                let html_string = '';
+
+                for (let address of data) {
+                    html_string += `
+                    <tr>
+                        <td style="display: none">${address['id']}</td>
+                        <td>${address['via']}</a></td>
+                        <td>${address['civico']}</td>
+                        <td>${address['citta']}</td>
+                        <td>${address['provincia']}</td>
+                        <td><button class="btn btn-primary modify-address-btn">Modifica</button></td>
+                        <td><button class="btn btn-danger delete-address-btn">Elimina</button></td>
+                    </tr>`;
+                }
+                $('#tbody-orders').prepend(html_string);
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
             }
-            modifyAddress(address);
         });
-
-        $('#tbody-orders').on('click', '.delete-btn', function(event) {
-            console.log("Elimina pulsante cliccato.");
-
-            const address = {
-                'id' : $(this).closest('tr').find('td:eq(0)').text(),
-                'via' : $(this).closest('tr').find('td:eq(1)').text(),
-                'civico' : $(this).closest('tr').find('td:eq(2)').text(),
-                'citta' : $(this).closest('tr').find('td:eq(3)').text(),
-                'provincia' : $(this).closest('tr').find('td:eq(4)').text(),
-            }
-            deleteAddress(address);
-        });
-
-        function modifyAddress(address) {
-
-            Swal.fire({
-                title: 'Inserisci i tuoi dati',
-                html:
-
-                    `<input style="display: none" id="id" class="mb-2 form-control" value="${address.id}">
-                    <input id="via" class="mb-2 form-control" value="${address.via}">
-                    <input id="civico" class="mb-2 form-control" value="${address.civico}">
-                    <input id="citta" class="mb-2 form-control" value="${address.citta}">
-                    <input id="provincia" class="mb-2 form-control" value="${address.provincia}">`,
-                showCancelButton: true,
-                customClass: {
-                    confirmButton: 'custom-confirm-btn'
-                },
-                confirmButtonText: 'Invia',
-                cancelButtonText: 'Annulla',
-                showLoaderOnConfirm: true,
-                preConfirm: () => {
-                    const id = document.getElementById('id').value;
-                    const via = document.getElementById('via').value;
-                    const civico = document.getElementById('civico').value;
-                    const citta = document.getElementById('citta').value;
-                    const provincia = document.getElementById('provincia').value;
-
-                    // Qua una golosa chiamata ajax
-                    $.ajax({
-                        url: 'manage-address.php',
-                        type: 'POST',
-                        data: {
-                            type: 'insert',
-                            id: id,
-                            via: via,
-                            civico: civico,
-                            citta: citta,
-                            provincia: provincia
-                        },
-
-                        success: function (response) {
-                            console.log("Result code:", response)
-                            if(JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
-                        },
-
-                        error: function (xhr, status, error) {
-                            console.error(xhr.responseText);
-                            return {'isConfirmed': false}
-                        }
-                    })
-                }
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Swal.fire({
-                        title: 'Operazione completata!',
-                        text: 'L\'azione è stata completata con successo.',
-                        icon: 'success',
-                        confirmButtonText: 'OK'
-                    });
-                }
-            }).then(() => {
-                $('#address-a').click();
-            });
-        }
-
-        function deleteAddress(address) {
-            Swal.fire({
-
-                title: 'Conferma Cancellazione',
-                html: `
-                    <p>Sei sicuro di voler cancellare questo indirizzo?</p>`,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Sì, cancella',
-                cancelButtonText: 'Annulla',
-                customClass: {
-                    confirmButton: 'custom-confirm-btn'
-                },
-                preConfirm: () => {
-                    const id = address.id;
-
-                    // Qua una golosa chiamata ajax
-                    $.ajax({
-                        url: 'manage-address.php',
-                        type: 'POST',
-                        data: {
-                            type: 'delete',
-                            id: id,
-                        },
-
-                        success: function (response) {
-                            console.log("Result code:", response)
-                            if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
-                        },
-
-                        error: function (xhr, status, error) {
-                            console.error(xhr.responseText);
-                            return {'isConfirmed': false}
-                        }
-                    })
-                }
-            }).then((result) => {
-                    if(result.isConfirmed) {
-                        Swal.fire({
-                            title: 'Cancellazione Completata',
-                            text: 'L\'indirizzo è stato cancellato con successo.',
-                            icon: 'success',
-                            confirmButtonText: 'OK'
-                        });
-                        $('#address-a').click();
-                    }
-            });
-        }
     }
 
 
+    // Delega degli eventi per i bottoni Modifica ed Elimina
+    $('#tbody-orders').on('click', '.modify-address-btn', function (event) {
+        console.log("Modifica pulsante cliccato.");
+
+        const address = {
+            'id': $(this).closest('tr').find('td:eq(0)').text(),
+            'via': $(this).closest('tr').find('td:eq(1)').text(),
+            'civico': $(this).closest('tr').find('td:eq(2)').text(),
+            'citta': $(this).closest('tr').find('td:eq(3)').text(),
+            'provincia': $(this).closest('tr').find('td:eq(4)').text(),
+        }
+        modifyAddress(address);
+    });
+
+    $('#tbody-orders').on('click', '.delete-address-btn', function (event) {
+        console.log("Elimina pulsante cliccato.");
+
+        const address = {
+            'id': $(this).closest('tr').find('td:eq(0)').text(),
+            'via': $(this).closest('tr').find('td:eq(1)').text(),
+            'civico': $(this).closest('tr').find('td:eq(2)').text(),
+            'citta': $(this).closest('tr').find('td:eq(3)').text(),
+            'provincia': $(this).closest('tr').find('td:eq(4)').text(),
+        }
+        deleteAddress(address);
+    });
+
+    $('#tbody-orders').on('click', '.modify-method-btn', function (event) {
+
+        const method = {
+            'id': $(this).closest('tr').find('td:eq(0)').text(),
+            'numero_carta': $(this).closest('tr').find('td:eq(1)').text(),
+            'CVV': $(this).closest('tr').find('td:eq(2)').text(),
+            'scadenza': $(this).closest('tr').find('td:eq(3)').text(),
+            'titolare': $(this).closest('tr').find('td:eq(4)').text(),
+        }
+        modifyPaymentMethod(method);
+    });
+
+    $('#tbody-orders').on('click', '.delete-method-btn', function (event) {
+
+        const method = {
+            'id': $(this).closest('tr').find('td:eq(0)').text(),
+            'numero_carta': $(this).closest('tr').find('td:eq(1)').text(),
+            'CVV': $(this).closest('tr').find('td:eq(2)').text(),
+            'scadenza': $(this).closest('tr').find('td:eq(3)').text(),
+            'titolare': $(this).closest('tr').find('td:eq(4)').text(),
+        }
+
+        deleteMethod(method);
+    });
+
+    function modifyAddress(address) {
+
+        Swal.fire({
+            title: 'Inserisci i tuoi dati',
+            html:
+
+                `<input style="display: none" id="id" class="mb-2 form-control" value="${address.id}">
+                <input id="via" class="mb-2 form-control" value="${address.via}">
+                <input id="civico" class="mb-2 form-control" value="${address.civico}">
+                <input id="citta" class="mb-2 form-control" value="${address.citta}">
+                <input id="provincia" class="mb-2 form-control" value="${address.provincia}">`,
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            confirmButtonText: 'Invia',
+            cancelButtonText: 'Annulla',
+            showLoaderOnConfirm: true,
+            preConfirm: () => {
+                const id = document.getElementById('id').value;
+                const via = document.getElementById('via').value;
+                const civico = document.getElementById('civico').value;
+                const citta = document.getElementById('citta').value;
+                const provincia = document.getElementById('provincia').value;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-address.php',
+                    type: 'POST',
+                    data: {
+                        type: 'insert',
+                        id: id,
+                        via: via,
+                        civico: civico,
+                        citta: citta,
+                        provincia: provincia
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Operazione completata!',
+                    text: 'L\'azione è stata completata con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+        }).then(() => {
+            $('#address-a').click();
+        });
+    }
+
+    function deleteAddress(address) {
+        Swal.fire({
+
+            title: 'Conferma Cancellazione',
+            html: `
+                <p>Sei sicuro di voler cancellare questo indirizzo?</p>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Sì, cancella',
+            cancelButtonText: 'Annulla',
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            preConfirm: () => {
+                const id = address.id;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-address.php',
+                    type: 'POST',
+                    data: {
+                        type: 'delete',
+                        id: id,
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Cancellazione Completata',
+                    text: 'L\'indirizzo è stato cancellato con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+                $('#address-a').click();
+            }
+        });
+    }
+
+    function modifyPaymentMethod(method) {
+
+        Swal.fire({
+            title: 'Inserisci i tuoi dati',
+            html:
+                `<input style="display: none" id="id" class="mb-2 form-control" value="${method.id}">
+                <input id="numero_carta" class="mb-2 form-control" value="${method.numero_carta}">
+                <input id="CVV" class="mb-2 form-control" value="${method.CVV}">
+                <input id="scadenza" class="mb-2 form-control" value="${method.scadenza}">
+                <input id="nome_titolare" class="mb-2 form-control" value="${method.titolare.split(' ')[0]}">
+                <input id="cognome_titolare" class="mb-2 form-control" value="${method.titolare.split(' ')[1]}">`,
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            confirmButtonText: 'Invia',
+            cancelButtonText: 'Annulla',
+            showLoaderOnConfirm: true,
+            preConfirm: () => {
+                const id = document.getElementById('id').value;
+                const numero_carta = document.getElementById('numero_carta').value;
+                const CVV = document.getElementById('CVV').value;
+                const scadenza = document.getElementById('scadenza').value;
+                const nome_titolare = document.getElementById('nome_titolare').value;
+                const cognome_titolare = document.getElementById('cognome_titolare').value;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-cards.php',
+                    type: 'POST',
+                    data: {
+                        type: 'insert',
+                        id: id,
+                        numero_carta: numero_carta,
+                        CVV: CVV,
+                        scadenza: scadenza,
+                        nome_titolare: nome_titolare,
+                        cognome_titolare: cognome_titolare
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Operazione completata!',
+                    text: 'Metodo di pagamento salvato con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+        }).then(() => {
+            $('#payment-a').click();
+        });
+    }
+
+    function deleteMethod(method) {
+        Swal.fire({
+
+            title: 'Conferma Cancellazione',
+            html: `
+                <p>Sei sicuro di voler cancellare questo metodo di pagamento?</p>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Sì, cancella',
+            cancelButtonText: 'Annulla',
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            preConfirm: () => {
+                const id = method.id;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-cards.php',
+                    type: 'POST',
+                    data: {
+                        type: 'delete',
+                        id: id,
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Cancellazione Completata',
+                    text: 'Il metodo di pagamento è stato cancellato con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+                $('#payment-a').click();
+            }
+        });
+    }
+
+
+    //Fine document ready
 });
+
 

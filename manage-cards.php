@@ -8,53 +8,49 @@ error_reporting(E_ALL);
 
 require "include/config.inc.php";
 require "include/db.inc.php";
-require "include/template2.inc.php";
 require "include/auth.inc.php";
 
-$body = new Template("manage-cards");
-$header = new Template("header");
-$footer = new Template("footer");
+if(isset($_POST['type'])) {
+    if($_POST['type'] == 'fetch') {
+        $statement = DB::getInstance()->prepare("
+        SELECT m.id, m.numero_carta, m.CVV, m.scadenza, CONCAT(m.cognome_titolare, ' ', m.nome_titolare) as titolare
+        FROM metodo_di_pagamento m 
+        JOIN associato a ON m.id = a.id_metodo_di_pagamento
+        JOIN utente u ON a.id_utente = u.id
+        WHERE u.id = ?");
+        $statement->bind_param('i', $_SESSION['user']['id']);
+        $statement->execute();
+        $result = $statement->get_result();
 
-// Mostra le carte dell'utente sottoforma di elenco con radio button per la selezione
-$statement = DB::getInstance()->prepare("SELECT metodo_di_pagamento.id AS id, numero_carta, scadenza FROM metodo_di_pagamento JOIN associato ON metodo_di_pagamento.id = associato.id_metodo_di_pagamento WHERE associato.id_utente = ?");
-$statement->bind_param("i", $_SESSION['user']['id']);
-$statement->execute();
-$result = $statement->get_result();
-$cards = array();
-while($row = $result->fetch_assoc()) {
-    $cards[] = $row;
-}
-$cardsMarkup = '';
-foreach ($cards as $card) {
-    $cardsMarkup .= '<li class="list-group-item">
-                        <input type="radio" name="selectedCard" value="' . $card['id'] . '">
-                        Carta: ' . htmlspecialchars($card['numero_carta']) . ' / Scadenza: ' . htmlspecialchars($card['scadenza']) . '
-                    </li>';
-}
+        $payment_methods = array();
+        while ($row = $result->fetch_assoc()) {
+            $payment_methods[] = $row;
+        }
+        echo json_encode($payment_methods);
+    } else if($_POST['type'] == 'insert') {
 
-// Rimozione della carta selezionata dal db se viene cliccato il pulsante di rimozione
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['removeCard'])) {
-    if(!isset($_POST['selectedCard'])) {
-        // Messaggio d'errore se non viene selezionata nessuna carta
-        $body->setContent("error_message", "Nessuna carta selezionata!");
-        $body->setContent("visibility", "visible");
+        // Devo modificare la via
+        $id = $_POST['id'];
+        $numero_carta = str_replace(' ', '', $_POST['numero_carta']);
+        $CVV = $_POST['CVV'];
+        list($month, $year) = explode('/', $_POST['scadenza']);
+        $year = ($year > 68) ? '19' . $year : '20' . $year;
+        $scadenza = $year . '-' . $month . '-01';
+        $nome_titolare = $_POST['nome_titolare'];
+        $cognome_titolare = $_POST['cognome_titolare'];
+
+        $statement = DB::getInstance()->prepare("UPDATE metodo_di_pagamento SET numero_carta = ?, CVV = ?, scadenza = ?, nome_titolare = ?, cognome_titolare = ? WHERE id = ?");
+        $statement->bind_param('sssssi', $numero_carta, $CVV, $scadenza, $nome_titolare, $cognome_titolare, $id);
+        $statement->execute();
+
+        echo json_encode(["code" => 200, "message" => "Indirizzo modificato con successo!"]);
+    } else if($_POST['type'] == 'delete') {
+        $id = $_POST['id'];
+        $statement = DB::getInstance()->prepare("DELETE FROM metodo_di_pagamento WHERE id = ?");
+        $statement->bind_param('i', $id);
+        $statement->execute();
+
+        echo json_encode(["code" => 200, "message" => "Indirizzo rimosso con successo!"]);
     }
-    else {
-        $body->setContent("error_message", "");
-        $body->setContent("visibility", "hidden");
-        $selectedCardId = $_POST['selectedCard'];
-        $userId = $_SESSION['user']['id'];
-        $deleteStatement = DB::getInstance()->prepare("DELETE FROM associato WHERE id_metodo_di_pagamento = ? AND id_utente = ?");
-        $deleteStatement->bind_param("ii", $selectedCardId, $userId);
-        $deleteStatement->execute();
-
-        // Reindirizza a account.php
-        header("Location: account.php");
-        exit();
-    }
+    exit;
 }
-
-$body->setContent("cards", $cardsMarkup);
-$body->setContent("header", $header->get());
-$body->setContent("footer", $footer->get());
-$body->close();
