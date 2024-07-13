@@ -38,6 +38,30 @@ if ($res->num_rows > 0) {
     }
 }
 
+$statement = $mysqli->prepare("
+            SELECT *
+            FROM testimonial 
+            ");
+
+$statement->execute();
+$result = $statement->get_result();
+
+$isFirstItem = true;
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $activeClass = $isFirstItem ? 'active' : '';
+        $isFirstItem = false;
+       
+        $body->setContent("active-test", $activeClass);
+        $body->setContent("id-testimonial", $row['id']);
+        $body->setContent("nome",  $row['nome']);
+        $body->setContent("descrizione", $row['descrizione']);
+        $body->setContent("testo", $row['testo']);
+
+    }
+}
+
    
 
     $body->setContent("sideBar", $sideBar->get());
