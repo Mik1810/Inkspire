@@ -22,7 +22,7 @@ switch ($_REQUEST['state']) {
     case 0:
         break;
 
-    // update no img    
+    // update carosello no img    
     case 1:
         $stmt = $mysqli->prepare("UPDATE carosello SET testo_grande = ?, testo_piccolo = ? WHERE id = ?");
         $stmt->bind_param("ssi", $_POST['testo1'], $_POST['testo2'], $_POST['id']);
@@ -35,7 +35,7 @@ switch ($_REQUEST['state']) {
         }
         break;
     
-
+    //update carosello img
     case 2:
         $immagine = $_POST['url_immagine'];
         $stmt = $mysqli->prepare("UPDATE carosello SET url_immagine = ? WHERE id = ?");
@@ -51,6 +51,33 @@ switch ($_REQUEST['state']) {
             
 
             break;
+
+        //update testimonial
+        case 3:
+            $stmt = $mysqli->prepare("UPDATE testimonial SET nome = ?, descrizione = ?, testo = ? WHERE id = ?");
+            $stmt->bind_param("sssi", $_POST['nome'], $_POST['descrizione'], $_POST['testo'], $_POST['id']);
+        
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+        break;
+
+        case 4:
+            $stmt = $mysqli->prepare("DELETE FROM testimonial WHERE id = ?");
+            $stmt->bind_param("i", $_POST['id']);
+        
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+        break;
+
+
             
 }
 

@@ -1,4 +1,4 @@
-//update
+//update carosello no img
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.update-btn').forEach(button => {
       button.addEventListener('click', function() {
@@ -36,7 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     });
 
-        document.querySelectorAll('.custom-file-button').forEach(button => {
+    // update carosello img
+        document.querySelectorAll('.pic-btn').forEach(button => {
             button.addEventListener('click', function() {
               const id = button.getAttribute('data-id');
               const fileInput = document.getElementById('immagine-input-' + id);
@@ -47,18 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const formData = new FormData();
                 formData.append('file', file);
             
-                /* fetch('/upload.php', {
-                    method: 'POST',
-                    body: formData
-                  })
-                  .then(response => response.json())
-                  .then(data => {
-                    console.log('Server response:', data);
-                    // Gestisci la risposta del server qui
-                  })
-                  .catch(error => {
-                    console.error('Error:', error);
-                  }); */
                 $.ajax({
                     url: 'upload.php',
                     type: 'POST',
@@ -100,5 +89,76 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           });
           
+    // update testimonial
+    document.querySelectorAll('.update-test-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const id = button.getAttribute('data-id');
+          const name = 'nome-'+ id;
+          const descr = 'descrizione-'+ id;
+          const text = 'testo-'+id;
+          const nome = document.getElementById(name).value
+          const descrizione = document.getElementById(descr).value
+          const testo =document.getElementById(text).value
+  
+          $.ajax({
+              url: 'contenuti-admin-crud.php',
+              type: 'POST',
+              data: {
+                  state: 3,
+                  id: id,
+                  nome: nome,
+                  descrizione: descrizione,
+                  testo: testo
+              },
+              success: function (response){
+                  console.log('Server response:', response); 
+                  
+                      if (response.success) {
+                          alert('Elemento aggiornato');
+                          //location.reload();
+                      } else {
+                          alert('Errore durante l\'aggiornamento: ' + response.message);
+                      }
+  
+              },
+              error: function(xhr, status, error) {
+                console.error(xhr.responseText);
+              }               
+           })
+         
+      });
+      });
+
+      document.querySelectorAll('.fa-trash').forEach(icon => {
+        icon.addEventListener('click', function() {
+            const id = icon.getAttribute('data-id');
+            const isConfirmed = confirm('Sei sicuro di voler eliminare questo elemento?');
+            if (isConfirmed) {
+                $.ajax({
+                    url: 'contenuti-admin-crud.php',
+                    type: 'POST',
+                    data: {
+                        state: 4,
+                        id: id
+                    },
+                    success: function (response){
+                        console.log('Server response:', response); 
+                        
+                            if (response.success) {
+                                alert('Elemento eliminato');
+                                location.reload();
+                            } else {
+                                alert('Errore durante l\'eliminazione: ' + response.message);
+                            }
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }               
+                 })
+                
+            }
+        });
+    });
       
   });

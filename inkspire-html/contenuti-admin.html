@@ -53,7 +53,7 @@
     }
     .custom-file-button {
   height: 25px ;
-  width: 70px;
+  width: 80px;
   font-size: 10px;
   font-weight: 700;
   appearance: button;
@@ -83,8 +83,30 @@
   filter: brightness(0.9);
 }
 
+input{
+    border: none;
+      background: none;
+      outline: none;
+}
 
+textarea{
+  border: none;
+      background: none;
+      outline: none;
+}
 
+.pink-text{
+  font-weight: 600;
+    color: #db4f66;
+    font-size: 1.25rem;
+}
+
+.text-light-grey{
+  margin-bottom: 0;
+    color: #bfc0c0;
+    font-weight: normal;
+    font-size: 15px;
+}
   </style>
 </head>
 <body>
@@ -119,7 +141,7 @@
                                       <div class="img-box">
                                         <img src="<[immagine]>" alt="" />
                                         <input type="file" class="file-input" id="immagine-input-<[id]>" accept="image/*">
-                                        <button class="custom-file-button" data-id="<[id]>">Scegli</button>
+                                        <button class="custom-file-button pic-btn" data-id="<[id]>">Scegli</button>
                                       </div>
                                       
                                     </div>
@@ -233,77 +255,32 @@
             <h2>
               Testimonial
             </h2>
+            <button class="custom-file-button create-test-btn">+ crea</button>
           </div>
         </div>
         <div class="container px-0">
-          <div id="customCarousel2" class="carousel  carousel-fade" data-ride="carousel">
+          <div id="customCarousel2" class="carousel  carousel-fade" data-ride="carousel" data-interval="false">
             <div class="carousel-inner">
-              <div class="carousel-item active">
+              <[foreach]>
+              <div class="carousel-item <[active-test]>" data-id="<[id-testimonial]>">
                 <div class="box">
                   <div class="client_info">
                     <div class="client_name">
-                      <h5>
-                        Morijorch
+                      <h5> <input id="nome-<[id-testimonial]>" class="pink-text" type="text" value="<[nome]>">
                       </h5>
-                      <h6>
-                        Default model text
+                      <h6><input id="descrizione-<[id-testimonial]>" class="text-light-grey" type="text" value="<[descrizione]>">
                       </h6>
                     </div>
-                    <i class="fa fa-quote-left" aria-hidden="true"></i>
+                    <i class="fa fa-trash" aria-hidden="true" data-id="<[id-testimonial]>" style="cursor: pointer;"></i>
                   </div>
                   <p>
-                    editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover
-                    many web sites still in their infancy. Variouseditors now use Lorem Ipsum as their default model text,
-                    and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Variouseditors now
-                    use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites
-                    still in their infancy. Various
+                    <textarea id="testo-<[id-testimonial]>" style="width: 100%"><[testo]></textarea>
                   </p>
+                  <button class="custom-file-button update-test-btn" data-id="<[id-testimonial]>">Aggiorna</button>
+
                 </div>
               </div>
-              <div class="carousel-item">
-                <div class="box">
-                  <div class="client_info">
-                    <div class="client_name">
-                      <h5>
-                        Rochak
-                      </h5>
-                      <h6>
-                        Default model text
-                      </h6>
-                    </div>
-                    <i class="fa fa-quote-left" aria-hidden="true"></i>
-                  </div>
-                  <p>
-                    Variouseditors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will
-                    uncover many web sites still in their infancy. Variouseditors now use Lorem Ipsum as their default model
-                    text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. editors now use
-                    Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites
-                    still in their infancy.
-                  </p>
-                </div>
-              </div>
-              <div class="carousel-item">
-                <div class="box">
-                  <div class="client_info">
-                    <div class="client_name">
-                      <h5>
-                        Brad Johns
-                      </h5>
-                      <h6>
-                        Default model text
-                      </h6>
-                    </div>
-                    <i class="fa fa-quote-left" aria-hidden="true"></i>
-                  </div>
-                  <p>
-                    Variouseditors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will
-                    uncover many web sites still in their infancy, editors now use Lorem Ipsum as their default model text,
-                    and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Variouseditors now
-                    use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites
-                    still in their infancy. Various
-                  </p>
-                </div>
-              </div>
+              <[/foreach]>
             </div>
             <div class="carousel_btn-box">
               <a class="carousel-control-prev" href="#customCarousel2" role="button" data-slide="prev">
