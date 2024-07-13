@@ -122,10 +122,10 @@ INSERT INTO ordine (codice_ordine, stato, prezzo, spedizione, id_indirizzo, id_m
 
 -- Popolamento della tabella associato
 INSERT INTO associato (id_utente, id_metodo_di_pagamento) VALUES 
-(1, 1),
-(2, 2),
-(3, 3),
-(4, 3);
+(2, 1),
+(3, 2),
+(4, 3),
+(5, 3);
 
 -- Popolamento della tabella compone
 INSERT INTO compone (ordine, variante, quantita, is_regalo) VALUES 

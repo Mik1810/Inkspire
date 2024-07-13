@@ -25,19 +25,11 @@
                 </li>
             </ul>
             <div class="user_option">
-
-                <script>
-                    var userNome = "<[user.nome]>";
-                    if (userNome != "Login") {
-                        document.write('<a href="account.php">');
-                    } else {
-                        document.write('<a href="login.php">');
-                    }
-                </script>
-                <i class="fa fa-user" aria-hidden="true"></i>
-                <span>
-                    <[user.nome]>
-                </span>
+                <a href="login.php">
+                    <i class="fa fa-user" aria-hidden="true"></i>
+                    <span id="logged-in">
+                        <[user.nome]>
+                    </span>
                 </a>
 
                 <a href="cart.php">
@@ -46,11 +38,7 @@
                         <div class="<[badge]>"><[cart_number]></div>
                     </div>
                 </a>
-                <!-- <form class="form-inline ">
-                    <button class="btn nav_search-btn" type="submit">
-                        <i class="fa fa-search" aria-hidden="true"></i>
-                    </button>
-                </form> -->
+
                 <a href="logout.php">
                     <i class="fa fa-sign-out logout-icon" aria-hidden="true"></i>
                 </a>
@@ -58,3 +46,4 @@
         </div>
     </nav>
 </header>
+<script src="inkspire-html/js/login.js"></script>

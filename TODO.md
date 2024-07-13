@@ -33,6 +33,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Far funzionare selettore stati ordini nella agina di account
 - [x] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
 - [x] Gestire logica di reso
+- [ ] Rimuovere visualizzazione cvv da account.js
 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
