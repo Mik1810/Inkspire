@@ -59,7 +59,7 @@
 					</div>
 				</div>
 				<div class="wizard">
-					<nav class="list-group list-group-flush">
+					<nav id="nav-menu" class="list-group list-group-flush">
 						<a class="list-group-item active" id="orders-a" href="account.php">
 							<div class="d-flex justify-content-between align-items-center">
 								<div>
@@ -78,7 +78,7 @@
 								<span class="badge badge-secondary"><[resi.count]></span>
 							</div>
 						</a>
-						<a class="list-group-item" href="manage-address.php"><i class="fa fa-map-marker text-muted"></i>Indirizzi</a>
+						<a id="address-a" class="list-group-item" style="cursor: pointer;"><i class="fa fa-map-marker text-muted"></i>Indirizzi</a>
 						<a class="list-group-item" href="manage-cards.php"><i style="margin-left: -3px; font-size: 13px; color: grey;" class="fa fa-credit-card-alt"></i>Metodi di pagamento</a>
 						<a class="list-group-item" href="manage-address.php"><i class="fa fa-key "></i>Cambia password</a>
 						<a class="list-group-item" href="tickets.php"><i class="fa fa-ticket	"></i>Tickets</a>
@@ -88,7 +88,7 @@
 			<!-- Orders Table-->
 			<div class="col-lg-8 pb-5">
 				<div class="d-flex justify-content-end pb-3">
-					<div class="form-inline">
+					<div id="select-group" class="form-inline">
 						<label class="text-muted mr-3" for="order-sort">Ordina per</label>
 						<span id="stato-span" style="display: none">1</span>
 						<select class="form-control" id="order-sort">
@@ -128,6 +128,7 @@
     <[footer]>
 
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
 	<script src="inkspire-html/js/account.js"></script>
 	</body>
 </html>
