@@ -4,13 +4,24 @@ $(document).ready(function() {
         // Ripulisco la pagina dalle card presenti
         $('#tbody-orders').empty();
 
-        // Mi prendo la categoria selezionata
-        let category = $('#order-sort').val();
+        // Controllo in che stato è la select
+        if($('#stato-span').text() === '1') {
 
-        fetch_data(category);
+            // Mi prendo la categoria selezionata
+            let category = $('#order-sort').val();
+
+            fetch_orders(category);
+        } else if($('#stato-span').text() === '2') {
+
+            let category = $('#order-sort').val();
+
+            fetch_returned(category);
+        } else {
+            console.log('Errore nella stato della select!');
+        }
     });
 
-    function fetch_data(categoria) {
+    function fetch_orders(categoria) {
         console.log("Fetching data 2...")
         $.ajax({
             url: 'account.php',
@@ -22,7 +33,7 @@ $(document).ready(function() {
             success: function (response) {
                 console.log("Data fetched...")
 
-                populate_page(response)
+                populate_page_orders(response)
             },
 
             error: function (xhr, status, error) {
@@ -31,7 +42,7 @@ $(document).ready(function() {
         });
     }
 
-    function populate_page(response) {
+    function populate_page_orders(response) {
         const data = JSON.parse(response);
 
         const badges = {
@@ -77,6 +88,87 @@ $(document).ready(function() {
 
         // Restituire la data formattata
         return `${day}/${month}/${year}`;
+    }
+
+    $('#returned-a').click(function() {
+        $('#orders-a').removeClass('active');
+        $('#returned-a').addClass('active');
+        console.log("cliccando")
+        // Ripulisco la pagina dalle card presenti
+        $('#tbody-orders').empty();
+
+        // Rimpiazzio le categorie della select
+        $('#order-sort').empty();
+        $('#order-sort').append('<option value="Tutti">Tutti</option>');
+        $('#order-sort').append('<option value="In elaborazione">In elaborazione</option>');
+        $('#order-sort').append('<option value="Accettato">Accettato</option>');
+        $('#order-sort').append('<option value="Rifiutato">Rifiutato</option>');
+
+        $('#stato-span').text('2');
+
+        // Rimpiazzio l'header della tabella
+        $('#thead-orders').empty();
+        $('#thead-orders').append(`
+            <tr>
+                <th>Reso</th>
+                <th>Stato</th>
+                <th>Motivazione</th>
+                <th>Data richiesta</th>
+            </tr>
+        `);
+
+        // Al cambiamento della select carico tutti i resi poichè l'option selezionata di default è 'Tutti'
+        fetch_returned('Tutti');
+    });
+
+    function fetch_returned(categoria) {
+        console.log("Fetching resi 2...")
+        $.ajax({
+            url: 'returned.php',
+            type: 'POST',
+            data: {
+                category: categoria,
+            },
+
+            success: function (response) {
+                console.log("Resi fetched...")
+                populate_page_returned(response)
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    }
+    function populate_page_returned(response) {
+
+        const data = JSON.parse(response);
+
+        const badges = {
+            'In elaborazione': 'badge-warning',
+            'Accettato': 'badge-success',
+            'Rifiutato': 'badge-error'
+        }
+
+        let html_string = '';
+        /*  <tr>
+                <th>Reso</th>
+                <th>Stato</th>
+                <th>Motivazione</th>
+                <th>Data richiesta</th>
+            </tr>
+        */
+
+        for(let reso of data) {
+            html_string += `
+            <tr>
+                <td><a class="navi-link" href="returned.php?order_id=${reso['ordine']}">${reso['codice']}</a></td>
+                <td><span class="badge ${badges[reso['stato']]} m-0">${reso['stato']}</span></td>
+                <td>${reso['motivazione']}</td>
+                 <td>${formatDate(reso['data_richiesta'])}</td>
+            </tr>`;
+        }
+        $('#tbody-orders').prepend(html_string);
     }
 });
 

@@ -84,7 +84,8 @@ INSERT INTO servizio (script, allowed_referer) VALUES
 ('add-card.php', FALSE),
 ('add-address.php', FALSE),
 ('change-password.php', FALSE),
-('cart.php', TRUE);
+('cart.php', TRUE),
+('returned.php', TRUE);
 -- TRUE indica che il servizio può essere richiamato come referer, non è necessario legarlo
 -- ad un gruppo dal momento che anche un utente non loggato ha accesso al carrello
 
@@ -98,7 +99,8 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (2, 7),
 (2, 8),
 (2, 9),
-(2, 10);
+(2, 10),
+(2, 12);
 
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 
