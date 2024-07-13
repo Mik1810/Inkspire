@@ -77,6 +77,18 @@ switch ($_REQUEST['state']) {
             }
         break;
 
+        case 5:
+            $stmt = $mysqli->prepare("INSERT INTO testimonial (nome, descrizione, testo) VALUES (?,?,?)");
+            $stmt->bind_param("sss", $_POST['nome'], $_POST['descrizione'], $_POST['testo']);
+        
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+        break;
+
 
             
 }

@@ -107,6 +107,29 @@ textarea{
     font-weight: normal;
     font-size: 15px;
 }
+
+.overlay-card {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 80%;
+      max-width: 500px;
+      z-index: 10000000;
+      padding: 20px;
+    }
+
+    .overlay-card .close-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      cursor: pointer;
+      font-size: 20px;
+    }
   </style>
 </head>
 <body>
@@ -255,7 +278,7 @@ textarea{
             <h2>
               Testimonial
             </h2>
-            <button class="custom-file-button create-test-btn">+ crea</button>
+            <button class="custom-file-button create-test-btn" onclick="viewCard()">+ crea</button>
           </div>
         </div>
         <div class="container px-0">
@@ -296,6 +319,18 @@ textarea{
         </div>
       </section>
 
+      <div class="overlay-card" id="overlay-card">
+        <div class="close-icon" onclick="toggleCard()">&times;</div>
+        <label class="font-weight-normal mb-2 text-muted" for="nome">Nome recensore:</label><br>
+        <input type="text" id="nome-input" style="border:1px solid #db4f66;"><br>
+        <label class="font-weight-normal mb-2 text-muted" for="descrizione-input">Titolo del recensore:</label><br>
+        <input type="text" id="descrizione-input" style="border:1px solid #db4f66;"><br>
+        <label class="font-weight-normal mb-2 text-muted" for="testo-input">Testimonial:</label><br>
+        <textarea id="testo-input" style="width: 100%; border:1px solid #db4f66;"></textarea><br>
+        <button class="custom-file-button" onclick="saveTestimonial()">Salva</button>
+
+    </div>
+
             </div>
             <!-- content-wrapper ends -->
             <!-- partial:partials/_footer.html -->
@@ -311,6 +346,8 @@ textarea{
         </div>
         <!-- page-body-wrapper ends -->
       </div>
+
+    
 
 
   <!-- container-scroller -->

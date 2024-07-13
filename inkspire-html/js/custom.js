@@ -27,11 +27,4 @@ $('.owl-carousel').owlCarousel({
     }
 })
 
-$(document).ready(function() {
-    $('#carouselExampleIndicators').on('slide.bs.carousel', function (e) {
-      var slide = $(e.relatedTarget);
-      var colore = slide.data('colore');
-      $('.slider_container').css('background-color', colore);
-    });
-  });
   

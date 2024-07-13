@@ -2,7 +2,7 @@
 - [ ] carosello
 - [ ] secondo slider (con offerte e unico button)
 - [ ] Terzo slider (compra un regalo)
-- [ ] Pensa a testimonial
+- [x] Pensa a testimonial
 - [x] Backoffice (tabella carosello e tabella testimonial)
 - [ ] Fetch php tutti i prodotti togli rimetti senza ricaricare 
 - [ ] Lavora su foto (FORSE)

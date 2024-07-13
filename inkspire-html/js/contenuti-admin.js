@@ -162,3 +162,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
       
   });
+
+  function viewCard() {
+    console.log('sono qui');
+    const card = document.getElementById('overlay-card');
+    console.log('break 2')
+    card.style.display = 'block';
+}
+
+function toggleCard() {
+    const card = document.getElementById('overlay-card');
+    card.style.display = (card.style.display === 'block') ? 'none' : 'block';
+}
+
+function saveTestimonial(){
+    const nome = document.getElementById('nome-input').value
+    const descrizione = document.getElementById('descrizione-input').value
+    const testo = document.getElementById('testo-input').value
+
+    $.ajax({
+        url: 'contenuti-admin-crud.php',
+        type: 'POST',
+        data:{
+            state:5,
+            nome: nome,
+            descrizione: descrizione,
+            testo: testo
+        },
+        success: function (response){
+            console.log('Server response:', response); 
+            
+                if (response.success) {
+                    alert('Elemento aggiunto');
+                    location.reload();
+                } else {
+                    alert('Errore durante l\'inserimento: ' + response.message);
+                }
+
+        },
+        error: function (xhr, status, error) {
+            console.error(xhr.responseText);
+        }               
+    })
+}
+
