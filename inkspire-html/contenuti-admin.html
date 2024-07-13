@@ -51,6 +51,39 @@
       width: 100%;
 
     }
+    .custom-file-button {
+  height: 25px ;
+  width: 70px;
+  font-size: 10px;
+  font-weight: 700;
+  appearance: button;
+  background-color: #ffb5c1;
+  border: solid transparent;
+  border-radius: 16px;
+  border-width: 0 0 4px;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0;
+  outline: none;
+  padding: 8px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: filter .2s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.custom-file-button:hover {
+  filter: brightness(1.1);
+}
+
+.custom-file-button:active {
+  filter: brightness(0.9);
+}
+
+
 
   </style>
 </head>
@@ -85,7 +118,10 @@
                                     <div class="col-md-5">
                                       <div class="img-box">
                                         <img src="<[immagine]>" alt="" />
+                                        <input type="file" class="file-input" id="immagine-input-<[id]>" accept="image/*">
+                                        <button class="custom-file-button" data-id="<[id]>">Scegli</button>
                                       </div>
+                                      
                                     </div>
                                   </div>
                                 </div>

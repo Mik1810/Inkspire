@@ -35,6 +35,22 @@ switch ($_REQUEST['state']) {
         }
         break;
     
+
+    case 2:
+        $immagine = $_POST['url_immagine'];
+        $stmt = $mysqli->prepare("UPDATE carosello SET url_immagine = ? WHERE id = ?");
+        $stmt->bind_param("si", $immagine, $_POST['id']);
+            
+            if ($stmt->execute()) {
+                $response['success'] = true;
+                $response['fileName'] = $immagine;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+                }
+            
+
+            break;
             
 }
 
