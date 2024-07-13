@@ -43,14 +43,14 @@ if(isset($_POST['type'])) {
         $statement->bind_param('sssssi', $numero_carta, $CVV, $scadenza, $nome_titolare, $cognome_titolare, $id);
         $statement->execute();
 
-        echo json_encode(["code" => 200, "message" => "Indirizzo modificato con successo!"]);
+        echo json_encode(["code" => 200, "message" => "Metodo di pagamento modificato con successo!"]);
     } else if($_POST['type'] == 'delete') {
         $id = $_POST['id'];
         $statement = DB::getInstance()->prepare("DELETE FROM metodo_di_pagamento WHERE id = ?");
         $statement->bind_param('i', $id);
         $statement->execute();
 
-        echo json_encode(["code" => 200, "message" => "Indirizzo rimosso con successo!"]);
+        echo json_encode(["code" => 200, "message" => "Metodo di pagamento rimosso con successo!"]);
     }
     exit;
 }

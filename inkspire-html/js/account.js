@@ -151,7 +151,6 @@ $(document).ready(function() {
         // Nascondo le categorie della select, non mi servono
         const select = $('#select-group');
         select.hide();
-        $('#stato-span').text('2');
 
         // Rimpiazzio l'header della tabella
         const thead = $('#thead-orders');
@@ -183,7 +182,6 @@ $(document).ready(function() {
         // Nascondo le categorie della select, non mi servono
         const select = $('#select-group');
         select.hide();
-        $('#stato-span').text('2');
 
         // Rimpiazzio l'header della tabella
         const thead = $('#thead-orders');
@@ -203,6 +201,34 @@ $(document).ready(function() {
         fetch_payment_methods();
     });
 
+    $('#password-a').click(function () {
+        $('#nav-menu').each(function () {
+            $(this).find('a').removeClass('active');
+        });
+        $('#password-a').addClass('active');
+
+        // Ripulisco la pagina dalle card presenti
+        $('#tbody-orders').empty();
+
+        // Nascondo le categorie della select, non mi servono
+        const select = $('#select-group');
+        select.hide();
+
+        // Rimpiazzio l'header della tabella
+        const thead = $('#thead-orders');
+        thead.empty();
+        thead.append(`
+            <tr>
+                <th>Nome</th>
+                <th>Cognome</th>
+                <th>Email</th>
+                <th>Modifica Password</th>
+            </tr>
+        `);
+
+        // Al cambiamento della select carico tutti i metodi di pagamento'
+        fetch_credentials();
+    });
 
     function fetch_returned(categoria) {
         console.log("Fetching resi 2...")
@@ -292,6 +318,41 @@ $(document).ready(function() {
         });
     }
 
+    function fetch_credentials() {
+
+        $.ajax({
+            url: 'change-password.php',
+            type: 'POST',
+            data: {
+                type: 'fetch',
+            },
+
+            success: function (response) {
+                console.log("Data fetched...")
+
+                const data = JSON.parse(response);
+                console.log(data)
+                let html_string = '';
+
+                for (let credential of data) {
+                    html_string += `
+                    <tr>
+                        <td style="display: none">${credential['id']}</td>
+                        <td>${credential['nome']}</a></td>
+                        <td>${credential['cognome']}</td>
+                        <td>${credential['email']}</td>
+                        <td class="d-flex justify-content-center"><button class="btn btn-primary modify-credential-btn">Modifica</button></td>
+                    </tr>`;
+                }
+                $('#tbody-orders').prepend(html_string);
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    }
+
     function fetch_addresses() {
 
         $.ajax({
@@ -329,6 +390,19 @@ $(document).ready(function() {
         });
     }
 
+    // Delega degli eventi per i bottoni Modifica ed Elimina
+    $('#tbody-orders').on('click', '.modify-credential-btn', function (event) {
+        console.log("Modifica pulsante cliccato.");
+
+        const credentials = {
+            'id': $(this).closest('tr').find('td:eq(0)').text(),
+            'nome': $(this).closest('tr').find('td:eq(1)').text(),
+            'cognome': $(this).closest('tr').find('td:eq(2)').text(),
+            'email': $(this).closest('tr').find('td:eq(3)').text(),
+        }
+
+        modifyPassword(credentials);
+    });
 
     // Delega degli eventi per i bottoni Modifica ed Elimina
     $('#tbody-orders').on('click', '.modify-address-btn', function (event) {
@@ -381,6 +455,61 @@ $(document).ready(function() {
 
         deleteMethod(method);
     });
+
+    function modifyPassword(credentials) {
+
+        Swal.fire({
+            title: 'Inserisci la nuova password',
+            html:
+
+                `<input style="display: none" id="id" class="mb-2 form-control" value="${credentials.id}">
+                <input id="password" class="mb-2 form-control" placeholder="Password...">`,
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            confirmButtonText: 'Invia',
+            cancelButtonText: 'Annulla',
+            showLoaderOnConfirm: true,
+            preConfirm: () => {
+                const id = document.getElementById('id').value;
+                const password = document.getElementById('password').value;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'change-password.php',
+                    type: 'POST',
+                    data: {
+                        type: 'insert',
+                        id: id,
+                        password: password
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Operazione completata!',
+                    text: 'Password modificata con success.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+        }).then(() => {
+            // Questo totalmente inutile ma ce lo lasciamo
+            $('#password-a').click();
+        });
+    }
 
     function modifyAddress(address) {
 
