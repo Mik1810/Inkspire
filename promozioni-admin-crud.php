@@ -61,7 +61,7 @@ switch ($_REQUEST['state']) {
         break;
 
         case 4:
-        $stmt = $mysqli->prepare("SELECT id, url_immagine, colore FROM variante WHERE prodotto = ?");
+        $stmt = $mysqli->prepare("SELECT id, url_immagine, colore, prezzo FROM variante WHERE prodotto = ?");
         $stmt->bind_param("i", $_GET['id']);
 
         if ($stmt->execute()) {
@@ -74,6 +74,18 @@ switch ($_REQUEST['state']) {
             $response['message'] = $stmt->error;
         }
         break;
+
+        case 5:
+            $stmt = $mysqli->prepare("INSERT INTO promozione (prodotto, prezzo_nuovo) VALUES (?, ?)");
+            $stmt->bind_param("id", $_POST['prodotto'], $_POST['nuovoPrezzo']);
+    
+            if ($stmt->execute()) {
+                $response['success'] = true;
+            } else {
+                $response['success'] = false;
+                $response['message'] = $stmt->error;
+            }
+            break;
     
         
 

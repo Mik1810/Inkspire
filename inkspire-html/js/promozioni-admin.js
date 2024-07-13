@@ -131,9 +131,15 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 row.innerHTML = `
                                                     <td><img src="inkspire-html/images/${variante.url_immagine}"/ style="width: 40px"></td>
                                                     <td>${variante.colore}</td>
+                                                    <td>${variante.prezzo}</td>
                                                 `;
                                                 row.addEventListener('click', function() {
-                                                   console.log('che stress')
+                                                   tabellaVarianti.style.display = 'none';
+                                                   titoloVarianti.style.display = 'none';
+                                                   const prezzoSection = document.getElementById('prezzo-div')
+                                                   prezzoSection.style.display = 'block';
+                                                   const aggiungiButton = document.getElementById('aggiungi-btn')
+                                                   aggiungiButton.setAttribute('data-id', variante.id)
                                                 });
                                                 tabellaVarianti.appendChild(row);
                                             });
@@ -188,5 +194,34 @@ function toggleCard() {
         const tabellaVarianti = document.getElementById('varianti-div').querySelector('table');
         tabellaVarianti.innerHTML = ''; 
     }
+}
+
+function addPromozione(){
+    const nuovoPrezzo = parseFloat(document.getElementById('prezzo-input').value)
+    const aggiungiButton = document.getElementById('aggiungi-btn')
+    const variante = parseInt(aggiungiButton.getAttribute('data-id'))
+    console.log('la variante è: '+variante)
+    $.ajax({
+        url: 'promozioni-admin-crud.php',
+                    type: 'POST',
+                    data: {
+                        state: 5,
+                        prodotto: variante,
+                        nuovoPrezzo: nuovoPrezzo
+                    },
+                    success: function (response){
+                        console.log('Server response:', response); 
+                        
+                        if (response.success) {
+                            alert('Elemento aggiunto');
+                            location.reload();
+                        } else {
+                            alert('Errore durante l\'operazione: ' + response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    } 
+    })
 }
 
