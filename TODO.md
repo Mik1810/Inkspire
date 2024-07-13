@@ -6,11 +6,11 @@
 - [x] Backoffice (tabella carosello e tabella testimonial)
 - [ ] Fetch php tutti i prodotti togli rimetti senza ricaricare 
 - [ ] Lavora su foto (FORSE)
-- [ ] Aggiungi bottone ordini
+- [x] Aggiungi bottone ordini
 - [ ] Carosello modifica anche colore
 - [ ] CRUD Promozioni
 - [ ] Rispondere ai Ticket
-- [ ] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
+- [x] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
 
 # Michael
 - [x] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto

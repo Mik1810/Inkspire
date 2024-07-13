@@ -292,13 +292,14 @@
     <p class="font-weight-normal mb-2 text-muted">Destinatario: <span class="destinatario"></span></p>
     <p class="font-weight-normal mb-2 text-muted">Importo: <span class="importo"></span></p>
     <p class="font-weight-normal mb-2 text-muted">Stato:
-        <select id="stato" onchange="updateStatus(this)">
+        <select id="stato">
             <option value="In elaborazione">In elaborazione</option>
             <option value="In consegna">In consegna</option>
             <option value="Consegnato">Consegnato</option>
         </select>
     </p>
     <div class="prodotti"> </div>
+    <button class="update-button pink-btn" onclick="updateStatus()">Agggiorna</button> 
 </div>
 
   <!-- container-scroller -->

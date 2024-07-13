@@ -80,7 +80,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }); 
 });
 
-function updateStatus(selectElement) {
+function updateStatus() {
+    const selectElement = document.getElementById('stato')
     const stato = selectElement.value;
     const id = selectElement.getAttribute('data-id');
 
@@ -95,7 +96,7 @@ function updateStatus(selectElement) {
         success: function(response) {
             console.log('Status update response:', response);
             if (response.success) {
-                alert('Stato aggiornato con successo!');
+                location.reload()
             } else {
                 console.error('Errore durante l\'aggiornamento dello stato');
             }
@@ -109,6 +110,4 @@ function updateStatus(selectElement) {
 function toggleCard() {
     const ordineCard = document.getElementById('overlay-card');
     ordineCard.style.display = (ordineCard.style.display === 'block') ? 'none' : 'block';
-    //questo lo fasccio per quando cambio lo stato ma vorrei trovare un'alternativa migliore
-    location.reload()
 }
