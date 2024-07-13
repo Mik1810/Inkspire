@@ -38,29 +38,22 @@
   <div class="hero_area">
 
     <[header]>
-
     <section class="slider_section">
       <div class="slider_container">
         <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-          <[foreach]>
           <div class="carousel-inner">
+            <[foreach]>
             <div class="carousel-item <[active]>">
               <div class="container-fluid">
                 <div class="row">
                   <div class="col-md-7">
                     <div class="detail-box">
-                      <h1>
-                        <[testo1]>
-                      </h1>
-                      <p>
-                        <[testo2]>
-                      </p>
-                      <a href="shop.php">
-                        Vedi i prodotti
-                      </a>
+                      <h1><[testo1]></h1>
+                      <p><[testo2]></p>
+                      <a href="shop.php">Vedi i prodotti</a>
                     </div>
                   </div>
-                  <div class="col-md-5 ">
+                  <div class="col-md-5">
                     <div class="img-box">
                       <img src="<[immagine]>" alt="" />
                     </div>
@@ -68,7 +61,8 @@
                 </div>
               </div>
             </div>
-
+            <[/foreach]>
+          </div>
           <div class="carousel_btn-box">
             <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
               <i class="fa fa-arrow-left" aria-hidden="true"></i>
@@ -80,10 +74,10 @@
               <span class="sr-only">Next</span>
             </a>
           </div>
-          <[/foreach]>
         </div>
       </div>
     </section>
+    
 
     <!-- end slider section -->
   </div>
