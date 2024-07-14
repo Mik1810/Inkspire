@@ -134,13 +134,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const tableRows = document.querySelectorAll('table tbody tr');
         
         tableRows.forEach(row => {
-            //const code = row.querySelector('.codice-span');
+            const productCode = row.querySelector('.codice-span').textContent.toLowerCase();
             const productName = row.querySelector('.nome-input').value.toLowerCase();
             //const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();
             const productCategory = row.querySelector('.categoria-input').value.toLowerCase();
             const vendorName = row.querySelector('.venditore-input').value.toLowerCase();
           
-            if (productName.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
+            if ( productCode.includes(searchText) || productName.includes(searchText) || productCategory.includes(searchText) || vendorName.includes(searchText)) {
                 row.style.display = '';
             } else {
                 row.style.display = 'none';

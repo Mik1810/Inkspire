@@ -1,14 +1,13 @@
 # Gea
-- [ ] carosello
-- [ ] secondo slider (con offerte e unico button)
-- [ ] Terzo slider (compra un regalo)
+- [x] carosello
+- [x] secondo slider (con offerte e unico button)
+- [x] Terzo slider (compra un regalo)
 - [x] Pensa a testimonial
 - [x] Backoffice (tabella carosello e tabella testimonial)
 - [ ] Fetch php tutti i prodotti togli rimetti senza ricaricare 
 - [ ] Lavora su foto (FORSE)
 - [x] Aggiungi bottone ordini
-- [ ] Carosello modifica anche colore
-- [ ] CRUD Promozioni
+- [x] CRUD Promozioni
 - [ ] Rispondere ai Ticket
 - [x] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
 

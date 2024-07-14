@@ -26,5 +26,3 @@ $('.owl-carousel').owlCarousel({
         }
     }
 })
-
-  

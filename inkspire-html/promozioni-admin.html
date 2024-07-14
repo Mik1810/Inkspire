@@ -21,6 +21,8 @@
   <!-- End plugin css for this page -->
   <!-- inject:css -->
   <link rel="stylesheet" href="inkspire-html/css/style-admin.css">
+  <link rel="stylesheet" href="inkspire-html/css/costum-admin.css">
+
   <!-- endinject -->
   <link rel="shortcut icon" href="inkspire-html/images/favicon.png" />
 
@@ -29,115 +31,6 @@
 			--primary-color: #f89cab;
 			--navbar-color: #f9ece6;
 		}
-
-    .row{
-      width: 1300px;
-    }
-
-    .nome-input {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
-}
-
-
-    .pink-btn {
-    height: 30px ;
-    width: 80px;
-    appearance: button;
-    background-color: #ffb5c1;
-    border: solid transparent;
-    border-radius: 16px;
-    border-width: 0 0 4px;
-    box-sizing: border-box;
-    color: #FFFFFF;
-    cursor: pointer;
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    line-height: 20px;
-    margin: 0;
-    outline: none;
-    overflow: visible;
-    text-align: center;
-    text-transform: uppercase;
-    touch-action: manipulation;
-    transform: translateZ(0);
-    transition: filter .2s;
-    user-select: none;
-    -webkit-user-select: none;
-    vertical-align: middle;
-    white-space: nowrap;
-   }
-   
-   .pink-btn:after {
-    background-clip: padding-box;
-    background-color: #ff869a;
-    border: solid transparent;
-    border-radius: 16px;
-    border-width: 0 0 4px;
-    bottom: -4px;
-    content: "";
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: -1;
-   }
-   
-   .pink-btn:main, .update-btn:focus {
-    user-select: auto;
-   }
-   
-   .pink-btn:hover:not(:disabled) {
-    filter: brightness(1.1);
-   }
-   
-   .pink-btn:disabled {
-    cursor: auto;
-   }
-   
-   .pink-btn:active:after {
-    border-width: 0 0 0px;
-   }
-   
-   .pink-btn:active {
-    padding-bottom: 10px;
-   }
-
-   .overlay-card {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: white;
-      border-radius: 20px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      width: 80%;
-      max-width: 500px;
-      z-index: 1000;
-      padding: 20px;
-    }
-
-    .overlay-card .close-icon {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      cursor: pointer;
-      font-size: 20px;
-    }
-
-    .costum-table-row {
-    background-color: #f9f9f9; 
-    border:11px solid #7e7d7d; 
-    border-radius: 8px; 
-    cursor: pointer; 
-}
-
-.custom-table-row:hover {
-    background-color: #f0f0f0;
-}
     
   </style>
 </head>
@@ -311,7 +204,7 @@
             </div>
             <div id="prezzo-div" style="display: none;">
             <h5 id="seleziona-prezzo" >Nuovo prezzo:</h5>
-            <input type="text" id="prezzo-input" class="prezzo-input">
+            <input type="text" id="prezzo-input" class="prezzo-input nome-input">
             <button class="update-button pink-btn" id="aggiungi-btn" onclick="addPromozione()">Aggiungi</button> 
             </div>
         </div>

@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     success: function(response) {
                                         if (response.success) {
                                             tabellaVarianti.innerHTML = '';
+                                            if (response.varianti.length > 0) {
                                             response.varianti.forEach(variante => {
                                                 const row = document.createElement('tr');
                                                 row.setAttribute('data-id', variante.id);
@@ -143,6 +144,9 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 });
                                                 tabellaVarianti.appendChild(row);
                                             });
+                                        } else {
+                                            tabellaVarianti.innerHTML = '<tr><td colspan="3">Questo prodotto è già in promozione</td></tr>';
+                                        }
                                         } else {
                                             console.error('Search error:', response.message);
                                         }
@@ -170,30 +174,41 @@ document.addEventListener('DOMContentLoaded', function() {
 function showCard(){
     const card = document.getElementById('overlay-card')
     card.style.display = 'block' 
+    document.getElementById('card-title').style.display = 'block';
+    const searchResults = document.getElementById('product-search-input');
+    searchResults.style.display = 'block';
+    // Pulisce i risultati della ricerca
+    searchResults.querySelector('table').innerHTML = '';
+
+    document.getElementById('seleziona-varianti').style.display = 'none';
+    document.getElementById('varianti-div').querySelector('table').innerHTML = '';
+    document.getElementById('prezzo-div').style.display = 'none';
+    document.getElementById('prezzo-input').value = '';
     
 }
 
 function toggleCard() {
-    const card = document.getElementById('overlay-card');
-    const cardTitle = document.getElementById('card-title');
+        const card = document.getElementById('overlay-card');
     const productSearchInput = document.getElementById('product-search-input');
-    const searchResults = document.getElementById('search-results');
+    const searchResults = document.getElementById('search-results').querySelector('table');
+    const titoloVarianti = document.getElementById('seleziona-varianti');
+    const tabellaVarianti = document.getElementById('varianti-div').querySelector('table');
+    const prezzoSection = document.getElementById('prezzo-div');
+    const prodottiDiv = document.getElementById('prodotti-div');
 
-    if (card.style.display === 'block') {
-        card.style.display = 'none';
-        cardTitle.style.display = 'block';
-        productSearchInput.style.display = 'block';
-        searchResults.style.display = 'block';
-    } else {
-        card.style.display = 'block';
-        cardTitle.style.display = 'block';
-        productSearchInput.style.display = 'block';
-        searchResults.style.display = 'block';
-        const titoloVarianti = document.getElementById('seleziona-varianti');
-        titoloVarianti.style.display = 'none';
-        const tabellaVarianti = document.getElementById('varianti-div').querySelector('table');
-        tabellaVarianti.innerHTML = ''; 
-    }
+    card.style.display = (card.style.display === 'block') ? 'none' : 'block';
+
+    document.getElementById('card-title').style.display = 'block';
+    productSearchInput.style.display = 'block';
+    searchResults.style.display = 'block';
+    titoloVarianti.style.display = 'none';
+    tabellaVarianti.style.display = 'block';
+    prezzoSection.style.display = 'none';
+    prodottiDiv.style.display = 'block';
+
+    productSearchInput.value = '';
+    searchResults.innerHTML = '';
+    tabellaVarianti.innerHTML = '';
 }
 
 function addPromozione(){

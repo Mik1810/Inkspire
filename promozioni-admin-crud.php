@@ -61,7 +61,7 @@ switch ($_REQUEST['state']) {
         break;
 
         case 4:
-        $stmt = $mysqli->prepare("SELECT id, url_immagine, colore, prezzo FROM variante WHERE prodotto = ?");
+        $stmt = $mysqli->prepare("SELECT id, url_immagine, colore, prezzo FROM variante WHERE prodotto = ? AND id NOT IN (SELECT prodotto FROM promozione)");
         $stmt->bind_param("i", $_GET['id']);
 
         if ($stmt->execute()) {
