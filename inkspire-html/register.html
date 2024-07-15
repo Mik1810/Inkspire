@@ -21,112 +21,64 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
 
   <!-- bootstrap core css -->
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
 
   <!-- Custom styles for this template -->
-  <link href="css/style.css" rel="stylesheet" />
-  <link href="css/login.css" rel="stylesheet" />
+  <link href="inkspire-html/css/login.css" rel="stylesheet" />
+  <link href="inkspire-html/css/style.css" rel="stylesheet" />
   <link href="inkspire-html/css/cart-badge.css" rel="stylesheet" />
   <!-- responsive style -->
-  <link href="css/responsive.css" rel="stylesheet" />
+  <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
 </head>
 
 <body>
+    <!-- header section strats -->
     <div class="hero_area">
-      <!-- header section strats -->
-      <header class="header_section">
-        <nav class="navbar navbar-expand-lg custom_nav-container ">
-          <a class="navbar-brand" href="index.html">
-            <span>
-              Inkspire
-            </span>
-          </a>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class=""></span>
-          </button>
-  
-          <div class="collapse navbar-collapse" id="navbarSupportedContent" style="background-color : #f9ece6">
-            <ul class="navbar-nav  ">
-              <li class="nav-item active">
-                <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="shop.html">
-                  Shop
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="_why.html">
-                  Why Us
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="_testimonial.html">
-                  Testimonial
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="contact.html">Contact Us</a>
-              </li>
-            </ul>
-            <div class="user_option">
-              <a href="login.html">
-                <i class="fa fa-user" aria-hidden="true"></i>
-                <span>
-                  Login
-                </span>
-              </a>
-              <a href="cart.html">
-                <i class="fa fa-shopping-bag" aria-hidden="true"></i>
-              </a>
-              <form class="form-inline ">
-                <button class="btn nav_search-btn" type="submit">
-                  <i class="fa fa-search" aria-hidden="true"></i>
-                </button>
-              </form>
-            </div>
-          </div>
-        </nav>
-      </header>
- 
-  </div>
-  <!-- end hero area -->
+      <[header]>
+    </div>
+    <!-- end hero area -->
 
   <section class="vh-100">
-    <div class="container py-5 h-100">
+    <div class="container py-5 h-100" >
       <div class="row d-flex justify-content-center align-items-center h-100">
         <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-          <div class="card shadow-2-strong" style="border-radius: 1rem;">
+          <div class="card shadow-2-strong" style="border-radius: 1rem; margin-bottom: 50px;">
             <div class="card-body p-5 text-center" style="background-color: #f9ece6; ">
   
-              <h3 class="mb-5">Sign up</h3>
+              <h3 class="mb-5">Registrazione</h3>
+              <label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>
   
-              <div class="form-outline mb-4">
-                <input type="email" id="typeEmailX-2" class="form-control form-control-lg" />
-                <label class="form-label" for="typeEmailX-2">Email</label>
-              </div>
-  
-              <div class="form-outline mb-4">
-                <input type="password" id="typePasswordX-2" class="form-control form-control-lg" />
-                <label class="form-label" for="typePasswordX-2">Password</label>
-              </div>
-              <div class="form-outline mb-4">
-                <input type="password" id="typePasswordX-2" class="form-control form-control-lg" />
-                <label class="form-label" for="typePasswordX-2">Confirm Password</label>
-              </div>
-  
-              <!-- Checkbox -->
-              <div class="form-check d-flex justify-content-start mb-4">
-                <input class="form-check-input" type="checkbox" value="" id="form1Example3" />
-                <label class="form-check-label" for="form1Example3">Accept terms and conditions </label>
-              </div>
-  
-              <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit">Register</button>
-  
+              <form method="POST" id="registrationForm" name="registrationForm" class="registrationForm" action="register.php">
+                <div class="form-outline mb-4">
+                  <input type="text" id="typeName" name="typeName" class="form-control form-control-lg" />
+                  <label class="form-label" for="typeName">Nome</label>
+                </div>
+
+                <div class="form-outline mb-4">
+                  <input type="text" id="typeSurname" name="typeSurname" class="form-control form-control-lg" />
+                  <label class="form-label" for="typeSurname">Cognome</label>
+                </div>
+
+                <div class="form-outline mb-4">
+                  <input type="email" id="typeEmail" name="typeEmail" class="form-control form-control-lg" />
+                  <label class="form-label" for="typeEmail">Email</label>
+                </div>
+              
+                <div class="form-outline mb-4">
+                  <input type="password" id="typePassword" name="typePassword" class="form-control form-control-lg" />
+                  <label class="form-label" for="typePassword">Password</label>
+                </div>
+                <div class="form-outline mb-4">
+                  <input type="password" id="typePasswordX-2" name="typePasswordX-2" class="form-control form-control-lg" />
+                  <label class="form-label" for="typePasswordX-2">Conferma password</label>
+                </div>
+
+                <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit">Registrati</button>
+              </form>
+
               <hr class="my-4">
-              <p>Already a member?</p>
-              <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit"  onclick="location.href='login.html'">Sign In</button>
+              <p>Hai già un account?</p>
+              <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit"  onclick="location.href='login.php'">Accedi</button>
   
             </div>
           </div>
@@ -134,9 +86,7 @@
       </div>
     </div>
   </section>
-
-
-
+  
   <script src="js/jquery-3.4.1.min.js"></script>
   <script src="js/bootstrap.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js">

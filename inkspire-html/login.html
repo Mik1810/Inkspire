@@ -52,12 +52,13 @@
     <div class="container py-5 h-100">
       <div class="row d-flex justify-content-center align-items-center h-100">
         <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-          <div class="card shadow-2-strong" style="border-radius: 1rem;">
+          <div class="card shadow-2-strong" style="border-radius: 1rem; margin-bottom: 50px;">
             <div class="card-body p-5 text-center" style="background-color: #f9ece6; ">
   
               <h3 class="mb-3">Accedi</h3>
               <form method="POST" action="logged-in.php?<[referer]>">
                 <label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>
+                <label style="color: #ff738a; font-size: 21px; visibility: <[visibility_success]>"><b><[success_message]></b></label>
                 <div class="form-outline mb-4">
                   <input type="email" id="email" name="email" class="form-control form-control-lg" autocomplete="email" />
                   <label class="form-label" for="email">Email</label>
@@ -77,22 +78,13 @@
               </p>
               <hr class="my-4">
               <p>Non sei ancora registrato?</p>
-              <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit"  onclick="location.href='inkspire-html/register.html'">Registrati</button>
-  
+              <button class="btn btn-primary btn-lg btn-block btn-dark" type="submit"  onclick="location.href='register.php'">Registrati</button>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  <br>
-  
-  <[footer]>
 
   <script src="inkspire-html/js/jquery-3.4.1.min.js"></script>
   <script src="inkspire-html/js/bootstrap.js"></script>

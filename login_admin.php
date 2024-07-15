@@ -12,7 +12,7 @@
 
     $body = new Template("login_admin");
     $header = new Template("header");
-    $footer = new Template("footer");
+/*     $footer = new Template("footer"); */
 
 
     if (isset($_GET['error'])) {
@@ -38,7 +38,7 @@
     }
 
     $body->setContent("header", $header->get());
-    $body->setContent("footer", $footer->get());
+/*     $body->setContent("footer", $footer->get()); */
     $body->close();
 
 ?>

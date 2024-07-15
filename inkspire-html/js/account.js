@@ -500,7 +500,7 @@ $(document).ready(function() {
             if (result.isConfirmed) {
                 Swal.fire({
                     title: 'Operazione completata!',
-                    text: 'Password modificata con success.',
+                    text: 'Password modificata con successo',
                     icon: 'success',
                     confirmButtonText: 'OK'
                 });
