@@ -20,6 +20,19 @@ textarea{
   box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
 }
 
+.table-input {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
+  width: 125px;
+}
+
+#email-input {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
+  width: 165px;
+}
+
+
 
   .pink-btn {
   height: 30px ;
