@@ -173,9 +173,11 @@ INSERT INTO problema (nome) VALUES
 ('Spedizione non arrivata');
 
 -- Popolamento della tabella ticket
-INSERT INTO ticket (descrizione, stato, utente, problema) VALUES 
-('Richiesta di assistenza per prodotto danneggiato', 'Aperto', 1, 2),
-('Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 3);
+INSERT INTO ticket (codice, data, descrizione, stato, utente, problema, risposta) VALUES 
+(123456, '2024-06-12', 'Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 3, 'Il prodotto è stato smarrito durante la spedizione, provvederemo a rimborsare l\'intero importo');
+
+INSERT INTO ticket (codice, data, descrizione, stato, utente, problema) VALUES 
+(234567, '2023-12-07', 'Richiesta di assistenza per prodotto danneggiato', 'Aperto', 1, 2);
 
 -- Popolamento della tabella recensione
 INSERT INTO recensione (stelle, commento, prodotto, ordine, utente) VALUES

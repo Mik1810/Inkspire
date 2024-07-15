@@ -256,10 +256,13 @@ CREATE TABLE problema (
 
 CREATE TABLE ticket (
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    codice INTEGER UNSIGNED NOT NULL,
+    data DATE NOT NULL,
     descrizione TEXT NOT NULL,
     stato ENUM('Aperto', 'Risolto'),
     utente INTEGER UNSIGNED NOT NULL,
     problema INTEGER UNSIGNED NOT NULL,
+    risposta TEXT,
     CONSTRAINT ticket_utente FOREIGN KEY (utente)
         REFERENCES utente (id)
         ON DELETE CASCADE ON UPDATE CASCADE,
