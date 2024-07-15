@@ -63,6 +63,7 @@ $(document).ready(function() {
         * </tr>
         */
 
+
         for (let ordine of data) {
             html_string += `
             <tr>
@@ -112,6 +113,10 @@ $(document).ready(function() {
 
         $('#select-group').show();
 
+        // Nascondo il bottone per aggiungere un indirizzo
+        const addressAddButton = $('#add-button');
+        addressAddButton.hide();
+
         // Rimpiazzio le categorie della select
         const select = $('#order-sort');
 
@@ -152,6 +157,18 @@ $(document).ready(function() {
         const select = $('#select-group');
         select.hide();
 
+        // Mostro il bottone per aggiungere un indirizzo
+        const addressAddButton = $('#add-button');
+        addressAddButton.show();
+
+        // Gli assegno una classe per riconoscere la categoria del bottone
+        if(addressAddButton.hasClass('add-payment-btn')) {
+            addressAddButton.removeClass('add-payment-btn');
+            addressAddButton.addClass('add-address-btn');
+        } else {
+            addressAddButton.addClass('add-address-btn');
+        }
+
         // Rimpiazzio l'header della tabella
         const thead = $('#thead-orders');
         thead.empty();
@@ -183,13 +200,24 @@ $(document).ready(function() {
         const select = $('#select-group');
         select.hide();
 
+        // Mostro il bottone per aggiungere un metodo di pagamento
+        const addressAddButton = $('#add-button');
+        addressAddButton.show();
+
+        // Gli assegno una classe per riconoscere la categoria del bottone
+        if(addressAddButton.hasClass('add-address-btn')) {
+            addressAddButton.removeClass('add-address-btn');
+            addressAddButton.addClass('add-payment-btn');
+        } else {
+            addressAddButton.addClass('add-payment-btn');
+        }
+
         // Rimpiazzio l'header della tabella
         const thead = $('#thead-orders');
         thead.empty();
         thead.append(`
             <tr>
                 <th>Numero carta</th>
-                <th>CVV</th>
                 <th>Scadenza</th>
                 <th>Titolare</th>
                 <th>Modifica</th>
@@ -302,7 +330,6 @@ $(document).ready(function() {
                     <tr>
                         <td style="display: none">${method['id']}</td>
                         <td>${method['numero_carta'].match(/.{1,4}/g).join(' ')}</a></td>
-                        <td>${method['CVV']}</td>
                         <td>${formatScadenza(method['scadenza'])}</td>
                         <td>${method['titolare']}</td>
                         <td><button class="btn btn-primary modify-method-btn">Modifica</button></td>
@@ -480,7 +507,7 @@ $(document).ready(function() {
                     url: 'change-password.php',
                     type: 'POST',
                     data: {
-                        type: 'insert',
+                        type: 'modify',
                         id: id,
                         password: password
                     },
@@ -541,7 +568,7 @@ $(document).ready(function() {
                     url: 'manage-address.php',
                     type: 'POST',
                     data: {
-                        type: 'insert',
+                        type: 'modify',
                         id: id,
                         via: via,
                         civico: civico,
@@ -654,7 +681,7 @@ $(document).ready(function() {
                     url: 'manage-cards.php',
                     type: 'POST',
                     data: {
-                        type: 'insert',
+                        type: 'modify',
                         id: id,
                         numero_carta: numero_carta,
                         CVV: CVV,
@@ -737,6 +764,131 @@ $(document).ready(function() {
         });
     }
 
+    $('#add-button-containter').on('click', '.add-address-btn', function (event) {
+        console.log("Aggiungi indirizzo cliccato.");
+
+        Swal.fire({
+            title: 'Inserisci i dati del nuovo indirizzo',
+            html:
+
+                `<input id="via" class="mb-2 form-control" placeholder="Via...">
+                <input id="civico" class="mb-2 form-control" placeholder="Civico...">
+                <input id="citta" class="mb-2 form-control" placeholder="Città...">
+                <input id="provincia" class="mb-2 form-control" placeholder="Provincia...">`,
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            confirmButtonText: 'Invia',
+            cancelButtonText: 'Annulla',
+            showLoaderOnConfirm: true,
+            preConfirm: () => {
+                const via = document.getElementById('via').value;
+                const civico = document.getElementById('civico').value;
+                const citta = document.getElementById('citta').value;
+                const provincia = document.getElementById('provincia').value;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-address.php',
+                    type: 'POST',
+                    data: {
+                        type: 'insert',
+                        via: via,
+                        civico: civico,
+                        citta: citta,
+                        provincia: provincia
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Operazione completata!',
+                    text: 'L\'azione è stata completata con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+        }).then(() => {
+            $('#address-a').click();
+        });
+
+    });
+
+    $('#add-button-containter').on('click', '.add-payment-btn', function (event) {
+        console.log("Aggiungi metodo di pagamento cliccato.");
+
+        Swal.fire({
+            title: 'Inserisci i dati del nuovo indirizzo',
+            html:
+                `<input id="numero_carta" class="mb-2 form-control" placeholder="Numero carta...">
+                <input id="CVV" class="mb-2 form-control" placeholder="CVV..">
+                <input id="scadenza" class="mb-2 form-control" placeholder="Scadenza...">
+                <input id="nome_titolare" class="mb-2 form-control" placeholder="Nome titolare...">
+                <input id="cognome_titolare" class="mb-2 form-control" placeholder="Cognome titolare...">`,
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'custom-confirm-btn'
+            },
+            confirmButtonText: 'Invia',
+            cancelButtonText: 'Annulla',
+            showLoaderOnConfirm: true,
+            preConfirm: () => {
+                const id = document.getElementById('id').value;
+                const numero_carta = document.getElementById('numero_carta').value;
+                const CVV = document.getElementById('CVV').value;
+                const scadenza = document.getElementById('scadenza').value;
+                const nome_titolare = document.getElementById('nome_titolare').value;
+                const cognome_titolare = document.getElementById('cognome_titolare').value;
+
+                // Qua una golosa chiamata ajax
+                $.ajax({
+                    url: 'manage-cards.php',
+                    type: 'POST',
+                    data: {
+                        type: 'insert',
+                        numero_carta: numero_carta,
+                        CVV: CVV,
+                        scadenza: scadenza,
+                        nome_titolare: nome_titolare,
+                        cognome_titolare: cognome_titolare
+                    },
+
+                    success: function (response) {
+                        console.log("Result code:", response)
+                        if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                        return {'isConfirmed': false}
+                    }
+                })            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Operazione completata!',
+                    text: 'L\'azione è stata completata con successo.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+        }).then(() => {
+            $('#payment-a').click();
+        });
+
+    });
 
     //Fine document ready
 });

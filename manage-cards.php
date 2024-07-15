@@ -13,7 +13,7 @@ require "include/auth.inc.php";
 if(isset($_POST['type'])) {
     if($_POST['type'] == 'fetch') {
         $statement = DB::getInstance()->prepare("
-        SELECT m.id, m.numero_carta, m.CVV, m.scadenza, CONCAT(m.cognome_titolare, ' ', m.nome_titolare) as titolare
+        SELECT m.id, m.numero_carta, m.scadenza, CONCAT(m.cognome_titolare, ' ', m.nome_titolare) as titolare
         FROM metodo_di_pagamento m 
         JOIN associato a ON m.id = a.id_metodo_di_pagamento
         JOIN utente u ON a.id_utente = u.id
@@ -27,7 +27,7 @@ if(isset($_POST['type'])) {
             $payment_methods[] = $row;
         }
         echo json_encode($payment_methods);
-    } else if($_POST['type'] == 'insert') {
+    } else if($_POST['type'] == 'modify') {
 
         // Devo modificare la via
         $id = $_POST['id'];

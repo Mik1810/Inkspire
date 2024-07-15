@@ -28,6 +28,28 @@ if(isset($_POST['type'])) {
         echo json_encode($addresses);
     } else if($_POST['type'] == 'insert') {
 
+        // Prendo le informazion da inserire
+        $via = $_POST['via'];
+        $civico = $_POST['civico'];
+        $citta = $_POST['citta'];
+        $provincia = $_POST['provincia'];
+
+        $statement = DB::getInstance()->prepare("INSERT INTO indirizzo(via, civico, citta, provincia) VALUES (?, ?, ?, ?)");
+        $statement->bind_param('siss', $via, $civico, $citta, $provincia);
+        $statement->execute();
+
+        // Prendo l'id della riga appena inserita
+        $inserted_id = $statement->insert_id;
+
+        // Inserisco dentro domicilio la entry
+        $statement = DB::getInstance()->prepare("INSERT INTO domicilio(utente, indirizzo) VALUES (?, ?)");
+        $statement->bind_param('ii', $_SESSION['user']['id'], $inserted_id);
+        $statement->execute();
+
+        echo json_encode(["code" => 200, "message" => "Indirizzo inserito con successo!"]);
+
+    } else if($_POST['type'] == 'modify') {
+
         // Devo modificare la via
         $id = $_POST['id'];
         $via = $_POST['via'];

@@ -33,6 +33,8 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Immagini default sfondo e copertina (trovare due immagini di default per tutti gli utenti e una di sfondo)
 - [x] Gestire logica di reso
 - [ ] Rimuovere visualizzazione cvv da account.js
+- [ ] Modificare il modo in cui si verifica se un utente è loggato (fare chiamata al server "logged-in" potrebbe aiutarmi)
+- [ ] rimuovere nome e cognome da indirizzo nell'ER
 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente

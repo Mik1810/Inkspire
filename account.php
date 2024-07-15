@@ -83,7 +83,7 @@ while($row = $result->fetch_assoc()) {
             $body->setContent("ordine.badge", "badge-success");
             break;
     }
-    $body->setContent("ordine.prezzo", $row['prezzo']);
+    $body->setContent("ordine.prezzo", "€ ".$row['prezzo']);
 }
 
 $body->setContent("header", $header->get());

@@ -87,7 +87,7 @@
 			</div>
 			<!-- Orders Table-->
 			<div class="col-lg-8 pb-5">
-				<div class="d-flex justify-content-end pb-3">
+				<div id="add-button-containter" class="d-flex justify-content-end pb-3">
 					<div id="select-group" class="form-inline">
 						<label class="text-muted mr-3" for="order-sort">Ordina per</label>
 						<span id="stato-span" style="display: none">1</span>
@@ -97,6 +97,9 @@
 							<option value="In consegna">In consegna</option>
 							<option value="Consegnato">Consegnati</option>
 						</select>
+					</div>
+					<div>
+						<button id="add-button" class="btn btn-success" style="display: none">Aggiungi</button>
 					</div>
 				</div>
 				<div class="table-responsive">
@@ -115,7 +118,7 @@
 								<td><a class="navi-link" href="order-summary.php?order_id=<[ordine.id]>"><[ordine.codice_ordine]></a></td>
 								<td><[ordine.data]></td>
 								<td><span class="badge <[ordine.badge]> m-0"><[ordine.stato]></span></td>
-								<td><span>€ <[ordine.prezzo]></span></td>
+								<td><span><[ordine.prezzo]></span></td>
 							</tr>
 						<[/foreach]>
 						</tbody>
