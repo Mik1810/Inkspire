@@ -55,7 +55,7 @@
         </ul>
         <ul class="navbar-nav navbar-nav-right">
             <li class="nav-item dropdown d-lg-flex d-none">
-                <button type="button" class="btn btn-info font-weight-bold" id="create-new-product">+ Aggiungi nuovo</button>
+                <button type="button" class="btn btn-info font-weight-bold" id="create-new">+ Aggiungi nuovo</button>
                 
             </li>
           <li class="nav-item dropdown d-flex">
@@ -160,17 +160,17 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr id ='new-product-row' class="new-product-row" style="display: none;">
-                            <td> <input type="text" value="" class="table-input" id="nome-input"></td>
+                          <tr id ='new-vendor-row' class="new-vendor-row" style="display: none;">
+                            <td> <input type="text" value="" class="table-input nome-input"></td>
                             <td>
-                              <input type="text" value="" id="email-input">
+                              <input type="text" value="" id="email-input" class="email-input">
                           </td>
                           
                           <td>
-                            <input type="text" value="" id="piva-input" class="table-input ">
+                            <input type="text" value="" id="new-piva-input" class="table-input piva-input">
                           </td>
                           <td>
-                            <input type="text" value="" id="telefono-input" class="table-input">
+                            <input type="text" value="" id="new-telefono-input" class="table-input telefono-input">
                           </td>
                           <td>
                               <button class="save-btn pink-btn">Salva</button>
@@ -182,13 +182,13 @@
                           <[foreach]> 
                           
                     <tr data-id="<[id]>">
-                      <td><input type="text" value="<[nome]>" class="table-input" id="nome-input"></td>
+                      <td><input type="text" value="<[nome]>" class="table-input nome-input" id="nome-input"></td>
                       <td>
-                        <input type="text" value="<[email]>" id="email-input" class="table-input">
+                        <input type="text" value="<[email]>" id="email-input" class="table-input email-input">
                     </td>
                       
                       <td>
-                        <input type="text" value="<[piva]>" id="piva-input" class="table-input">
+                        <input type="text" value="<[piva]>" id="piva-input" class="table-input piva-input">
                     </td>
                     <td> 
                         <input type="text" value="<[telefono]>" id="telefono-input" class="table-input">

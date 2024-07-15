@@ -44,6 +44,19 @@ switch ($_REQUEST['state']) {
             }
             break;
 
+            case 3:
+                $stmt = $mysqli->prepare("INSERT INTO venditore (nome, email, partita_iva, telefono) VALUES (?, ?, ?, ?)");
+                $stmt->bind_param("ssss", $_POST['nome'], $_POST['email'], $_POST['piva'], $_POST['telefono']);
+        
+                if ($stmt->execute()) {
+                    $response['success'] = true;
+                } else {
+                    $response['success'] = false;
+                    $response['message'] = $stmt->error;
+                }
+                break;
+        
+
         
 
 }
