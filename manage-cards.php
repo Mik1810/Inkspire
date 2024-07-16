@@ -44,6 +44,37 @@ if(isset($_POST['type'])) {
         $statement->execute();
 
         echo json_encode(["code" => 200, "message" => "Metodo di pagamento modificato con successo!"]);
+    } else if($_POST['type'] == 'insert') {
+        /*
+            numero_carta: numero_carta,
+            CVV: CVV,
+            scadenza: scadenza,
+            nome_titolare: nome_titolare,
+            cognome_titolare: cognome_titolare
+         */
+
+        // Prendo le informazioni da inserire
+        $numero_carta = str_replace(' ', '', $_POST['numero_carta']);
+        $CVV = $_POST['CVV'];
+        list($month, $year) = explode('/', $_POST['scadenza']);
+        $year = ($year > 68) ? '19' . $year : '20' . $year;
+        $scadenza = $year . '-' . $month . '-01';
+        $nome_titolare = $_POST['nome_titolare'];
+        $cognome_titolare = $_POST['cognome_titolare'];
+        echo "scadenza".$scadenza;
+
+        $statement = DB::getInstance()->prepare("INSERT INTO metodo_di_pagamento(numero_carta, CVV, scadenza, nome_titolare, cognome_titolare) VALUES (?, ?, ?, ?, ?)");
+        $statement->bind_param('sssss', $numero_carta, $CVV, $scadenza, $nome_titolare, $cognome_titolare);
+        $statement->execute();
+
+        // Prendo l'id della riga appena inserita
+        $inserted_id = $statement->insert_id;
+        $statement = DB::getInstance()->prepare("INSERT INTO associato(id_utente, id_metodo_di_pagamento) VALUES (?, ?)");
+        $statement->bind_param('ii', $_SESSION['user']['id'], $inserted_id);
+        $statement->execute();
+
+        echo json_encode(["code" => 200, "message" => "Metodo di pagamento inserito con successo!"]);
+
     } else if($_POST['type'] == 'delete') {
         $id = $_POST['id'];
         $statement = DB::getInstance()->prepare("DELETE FROM metodo_di_pagamento WHERE id = ?");

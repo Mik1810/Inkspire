@@ -29,13 +29,15 @@ if(isset($_POST['type'])) {
     } else if($_POST['type'] == 'insert') {
 
         // Prendo le informazion da inserire
+        $nome = $_POST['nome'];
+        $cognome = $_POST['cognome'];
         $via = $_POST['via'];
         $civico = $_POST['civico'];
         $citta = $_POST['citta'];
         $provincia = $_POST['provincia'];
 
-        $statement = DB::getInstance()->prepare("INSERT INTO indirizzo(via, civico, citta, provincia) VALUES (?, ?, ?, ?)");
-        $statement->bind_param('siss', $via, $civico, $citta, $provincia);
+        $statement = DB::getInstance()->prepare("INSERT INTO indirizzo(nome, cognome, via, civico, citta, provincia) VALUES (?, ?, ?, ?, ?, ?)");
+        $statement->bind_param('sssiss', $nome, $cognome,  $via, $civico, $citta, $provincia);
         $statement->execute();
 
         // Prendo l'id della riga appena inserita

@@ -771,7 +771,9 @@ $(document).ready(function() {
             title: 'Inserisci i dati del nuovo indirizzo',
             html:
 
-                `<input id="via" class="mb-2 form-control" placeholder="Via...">
+                `<input id="nome" class="mb-2 form-control" placeholder="Nome...">
+                <input id="cognome" class="mb-2 form-control" placeholder="Cognome...">
+                <input id="via" class="mb-2 form-control" placeholder="Via...">
                 <input id="civico" class="mb-2 form-control" placeholder="Civico...">
                 <input id="citta" class="mb-2 form-control" placeholder="Città...">
                 <input id="provincia" class="mb-2 form-control" placeholder="Provincia...">`,
@@ -783,6 +785,8 @@ $(document).ready(function() {
             cancelButtonText: 'Annulla',
             showLoaderOnConfirm: true,
             preConfirm: () => {
+                const nome = document.getElementById('nome').value;
+                const cognome = document.getElementById('cognome').value;
                 const via = document.getElementById('via').value;
                 const civico = document.getElementById('civico').value;
                 const citta = document.getElementById('citta').value;
@@ -794,6 +798,8 @@ $(document).ready(function() {
                     type: 'POST',
                     data: {
                         type: 'insert',
+                        nome: nome,
+                        cognome: cognome,
                         via: via,
                         civico: civico,
                         citta: citta,
@@ -832,11 +838,12 @@ $(document).ready(function() {
         Swal.fire({
             title: 'Inserisci i dati del nuovo indirizzo',
             html:
-                `<input id="numero_carta" class="mb-2 form-control" placeholder="Numero carta...">
-                <input id="CVV" class="mb-2 form-control" placeholder="CVV..">
-                <input id="scadenza" class="mb-2 form-control" placeholder="Scadenza...">
-                <input id="nome_titolare" class="mb-2 form-control" placeholder="Nome titolare...">
-                <input id="cognome_titolare" class="mb-2 form-control" placeholder="Cognome titolare...">`,
+                    `<input id="nome_titolare" class="mb-2 form-control" placeholder="Nome titolare...">
+                    <input id="cognome_titolare" class="mb-2 form-control" placeholder="Cognome titolare...">
+                    <input id="numero_carta" class="mb-2 form-control" placeholder="Numero carta...">
+                    <input id="CVV" class="mb-2 form-control" placeholder="CVV..">
+                    <input id="scadenza" class="mb-2 form-control" placeholder="Scadenza...">
+                    `,
             showCancelButton: true,
             customClass: {
                 confirmButton: 'custom-confirm-btn'
@@ -845,7 +852,6 @@ $(document).ready(function() {
             cancelButtonText: 'Annulla',
             showLoaderOnConfirm: true,
             preConfirm: () => {
-                const id = document.getElementById('id').value;
                 const numero_carta = document.getElementById('numero_carta').value;
                 const CVV = document.getElementById('CVV').value;
                 const scadenza = document.getElementById('scadenza').value;
@@ -866,7 +872,7 @@ $(document).ready(function() {
                     },
 
                     success: function (response) {
-                        console.log("Result code:", response)
+                        console.log("Result:", response)
                         if (JSON.parse(response)['code'] === '200') return {'isConfirmed': true}
                     },
 
