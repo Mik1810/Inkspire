@@ -1,5 +1,8 @@
 <?php
 
+require_once "include/config.inc.php";
+
+
 	/*
 	
 	This file is part of beContent.
@@ -759,6 +762,17 @@ Class Template {
 				$this->setContent("cart_number", $quantity);
 			}
 		}
+
+        if(isset($_SESSION['wishlist'])){
+            $quantity = count($_SESSION['wishlist']);
+            if($quantity == 0) {
+                $this->setContent("badge-wishlist", "");
+                $this->setContent("wishlist_number", 0);
+            } else {
+                $this->setContent("badge-wishlist", "badge");
+                $this->setContent("wishlist_number", $quantity);
+            }
+        }
 
 		if ($this->cache->caching == TRUE){
 			if ($this->cache->cacheFileExists()) {

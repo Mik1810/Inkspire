@@ -1,7 +1,7 @@
 <?php
 
 require_once "include/db.inc.php";
-require "include/cart.inc.php";
+require "include/cart_wishlist.inc.php";
 
 if (!isset($_SESSION['user'])) {
 
@@ -87,6 +87,7 @@ if (!isset($_SESSION['user'])) {
 if(time() - $_SESSION['login_time'] > 2 * 60 * 60) {
 
     save_cart();
+    save_wishlist();
     session_destroy();
 
     // Se scade la sessione, mi salvo l'URL da dove veniva, se questo è effettivamente un

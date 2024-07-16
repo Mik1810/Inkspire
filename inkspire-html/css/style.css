@@ -326,6 +326,24 @@ a:focus {
   border-radius: 100%;
   font-size: 15px;
 }
+.shop_section .box .heart-container {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 15px;
+  right: -10px;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  display: inline-block;
+}
+.shop_section .box .heart {
+  color: #000000;
+}
+.shop_section .box .heart:hover {
+  transition: color 0.3s ease;
+  color: #f89cab;
+}
 .shop_section .btn-box {
   display: flex;
   justify-content: center;

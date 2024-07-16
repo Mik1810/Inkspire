@@ -11,6 +11,7 @@ if(isset($_POST['action']) && $_POST['action'] == "check") {
     exit;
 }
 
+// Salvo prima il carrello
 $price = 0;
 $statement = DB::getInstance()->prepare("SELECT * FROM carrello WHERE id_utente = ?");
 $statement->bind_param('i', $_SESSION['user']['id']);
@@ -30,10 +31,17 @@ foreach ($result as $row) {
 }
 $_SESSION['cart']['price'] = $price;
 
+// Salvo ora la wishlist
+$statement = DB::getInstance()->prepare("SELECT * FROM wishlist WHERE id_utente = ?");
+$statement->bind_param('i', $_SESSION['user']['id']);
+$statement->execute();
+$result = $statement->get_result();
+foreach ($result as $row) {
+    $_SESSION['wishlist'][$row['id_variante']] = 1;
+}
+
 if(isset($_GET['referer'])) {
-    header("Location: ".$_GET['referer']);
-    exit;
+    Header("Location: ".$_GET['referer']);
 } else {
     Header("Location: index.php");
-
 }

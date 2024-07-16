@@ -1,0 +1,98 @@
+<html lang="">
+
+<head>
+    <!-- Basic -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- Site Metas -->
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="shortcut icon" href="inkspire-html/images/favicon.png" type="image/x-icon">
+
+    <title>
+        Inkspire
+    </title>
+
+
+    <!-- slider stylesheet -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="inkspire-html/css/bootstrap.css" />
+
+    <!-- Custom styles for this template -->
+    <link href="inkspire-html/css/style.css" rel="stylesheet" />
+    <link href="inkspire-html/css/custom.css" rel="stylesheet" />
+
+    <!-- responsive style -->
+    <link href="inkspire-html/css/responsive.css" rel="stylesheet" />
+
+    <link href="inkspire-html/css/order-summary.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.css" integrity="sha256-NAxhqDvtY0l4xn+YVa6WjAcmd94NNfttjNsDmNatFVc=" crossorigin="anonymous" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/raty/2.7.1/jquery.raty.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="hero_area">
+    <!-- header section strats -->
+    <[header]>
+    <!-- end header section -->
+</div>
+
+<p class="p-2"></p>
+
+<!-- Center content - Order summary-->
+
+
+
+<div class="container" style="display: <[contents]>">
+    <div class="row">
+        <[foreach]>
+            <div class="col-xl-4">
+
+                <div class="card border shadow-none">
+
+                    <!-- Inizio sezione del riepilogo ordine -->
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-start pb-3">
+                            <div class="me-4">
+                                <img src="inkspire-html/images/<[variante.image_url]>" alt="" class="avatar-lg rounded" style="margin-right: 1rem;">
+                            </div>
+                            <div class="flex-grow-1 align-self-center overflow-hidden">
+                                <div>
+                                    <h5 class="text-truncate font-size-18"><a href="detail.php?id=<[variante.id]>" class="text-dark"><[prodotto.nome]></a></h5>
+                                    <p class="mb-0 mt-1">Colore : <span class="fw-medium"><[variante.colore]></span></p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <[/foreach]>
+
+    </div>
+</div>
+
+<h4 class="d-flex justify-content-center pb-3" style="display: <[no-contents]> !important;" >Non ci sono prodotti nella Wishlist!</h4>
+
+
+<!-- footer section -->
+<[footer]>
+<!-- footer section -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</body>
+
+</html>

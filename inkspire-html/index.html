@@ -12,6 +12,7 @@
   <meta name="description" content="" />
   <meta name="author" content="" />
   <link rel="shortcut icon" href="inkspire-html/images/favicon.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <title>
     Inkspire
@@ -38,6 +39,7 @@
   <div class="hero_area">
 
     <[header]>
+
     <section class="slider_section">
       <div class="slider_container">
         <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
@@ -130,6 +132,11 @@
               </div>
               <div class="new" style="display: <[promo-view]>; font-size: 1.3ch">
                 Promo
+              </div>
+              <div class="heart-container">
+                <button type="submit" style="all: unset" onclick="addToWishlist(event, <[id]>)">
+                  <i class="heart far fa-heart"></i>
+                </button>
               </div>
 
             </a>
@@ -537,6 +544,7 @@
   <script src="inkspire-html/js/bootstrap.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
   <script src="inkspire-html/js/custom.js"></script>
+  <script src="inkspire-html/js/wishlist.js"></script>
 </body>
 
 </html>

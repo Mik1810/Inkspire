@@ -14,7 +14,8 @@ DROP TABLE IF EXISTS compone;
 DROP TABLE IF EXISTS associato;
 DROP TABLE IF EXISTS ordine;
 DROP TABLE IF EXISTS metodo_di_pagamento;
-DROP TABLE IF EXISTS indirizzo; 
+DROP TABLE IF EXISTS indirizzo;
+DROP TABLE IF EXISTS wishlist;
 DROP TABLE IF EXISTS carrello;
 DROP TABLE IF EXISTS promozione;
 DROP TABLE IF EXISTS variante;
@@ -137,6 +138,18 @@ CREATE TABLE carrello (
     CONSTRAINT carrello_variante FOREIGN KEY (id_variante)
         REFERENCES variante (id)
         ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE wishlist (
+      id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      id_variante INTEGER UNSIGNED NOT NULL,
+      id_utente INTEGER UNSIGNED NOT NULL,
+      CONSTRAINT wishlist_utente FOREIGN KEY (id_utente)
+          REFERENCES utente (id)
+          ON DELETE CASCADE ON UPDATE CASCADE,
+      CONSTRAINT wishlist_variante FOREIGN KEY (id_variante)
+          REFERENCES variante (id)
+          ON DELETE CASCADE ON UPDATE CASCADE
 );
 
 CREATE TABLE indirizzo (

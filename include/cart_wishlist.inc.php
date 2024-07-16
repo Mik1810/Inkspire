@@ -18,3 +18,22 @@ function save_cart(): void
         }
     }
 }
+
+function save_wishlist(): void
+{
+    if (isset($_SESSION['user'])) {
+        if (isset($_SESSION['wishlist'])) {
+            $statement = DB::getInstance()->prepare("DELETE FROM wishlist WHERE id_utente = ?");
+            $statement->bind_param('i', $_SESSION['user']['id']);
+            $statement->execute();
+            foreach ($_SESSION['wishlist'] as $id_variante => $nothing) {
+
+                $statement = DB::getInstance()->prepare("
+                            INSERT INTO wishlist(id_variante, id_utente) 
+                            VALUES(?, ?)");
+                $statement->bind_param('ii', $id_variante, $_SESSION['user']['id']);
+                $statement->execute();
+            }
+        }
+    }
+}

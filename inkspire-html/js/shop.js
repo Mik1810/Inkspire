@@ -82,6 +82,11 @@ $(document).ready(function() {
                                                     <div class="new">
                                                         <span>Promo</span>
                                                     </div>
+                                                    <div class="heart-container">
+                                                      <button type="submit" style="all: unset" onclick="addToWishlist(event, ${variante['id_variante']})">
+                                                        <i class="heart far fa-heart"></i>
+                                                      </button>
+                                                    </div>
                                                 </a>
                                             </div>
                                         </div>`
