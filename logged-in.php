@@ -5,6 +5,12 @@ session_start();
 require "include/config.inc.php";
 require "include/auth.inc.php";
 
+// Questo controllo viene fatto da AJAX per verificare se un utente è loggato
+if(isset($_POST['action']) && $_POST['action'] == "check") {
+    echo json_encode(array("logged" => isset($_SESSION['user'])));
+    exit;
+}
+
 $price = 0;
 $statement = DB::getInstance()->prepare("SELECT * FROM carrello WHERE id_utente = ?");
 $statement->bind_param('i', $_SESSION['user']['id']);
