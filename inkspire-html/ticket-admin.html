@@ -156,9 +156,9 @@
                                 Stato
                             </th>
                             <th>
-                                Utente
+                                Codice
                             </th>
-                            <th>Problema</th>
+                            <th>Data</th>
                             <th>Altro</th>
                           </tr>
                         </thead>
@@ -171,12 +171,12 @@
                         <span><[stato]></span>
                       </td>
                       <td>
-                        <span><[utente]></span>
+                        <span><[codice]></span>
                       </td>
                 
-                    <td> <[problema]> </td>
+                    <td> <[data]> </td>
                     
-                      <td><button class="view-button pink-btn" data-id='<[id]>'>View</button> </td>
+                      <td><button class="view-button pink-btn" data-id='<[id]>'>Visualizza</button> </td>
 
                     </tr>
                     <[/foreach]> 
@@ -206,7 +206,17 @@
 
   <div class="overlay-card" id="overlay-card">
     <div class="close-icon" onclick="toggleCard()">&times;</div>
-    <button class="update-button pink-btn" onclick="updateStatus()">Agggiorna</button> 
+    <h4 class="font-weight-bold text-dark" id="card-title"></h4>
+    <p class="font-weight-normal mb-2 text-muted">Utente: <span class="utente-data italic"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Problema: <span class="problema italic"></span></p>
+    <p class="font-weight-normal mb-2 text-muted"><p class="descrizione italic border-pink"></p></p>
+    <p class="font-weight-normal mb-2 text-muted">Risposta: <br>
+      <p class="risposta italic border-pink"></p>
+      <textarea class="risposta-input width100 italic border-pink"></textarea>
+  </p>
+
+
+    <button class="update-button pink-btn" id="update-button" onclick="updateStatus()">Rispondi</button> 
 </div>
 
   <!-- container-scroller -->
