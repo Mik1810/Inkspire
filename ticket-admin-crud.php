@@ -53,7 +53,25 @@ switch ($_REQUEST['state']) {
                 $response['success'] = false;
                 $response['message'] = 'Ordine non trovato';
             }
-            break;   
+            break;  
+            
+            case 2:
+                $id = $_POST['id'];
+                $risposta = $_POST['risposta'];
+        
+                $statement = DB::getInstance()->prepare(
+                    "UPDATE ticket SET stato = 'Risolto', risposta = ? WHERE id = ?"
+                );
+        
+                $statement->bind_param('si', $risposta, $id);
+                if ($statement->execute()) {
+                    $response['success'] = true;
+                    $response['message'] = 'Stato aggiornato con successo';
+                } else {
+                    $response['success'] = false;
+                    $response['message'] = 'Errore durante l\'aggiornamento dello stato';
+                }
+                break;
 
 }
 

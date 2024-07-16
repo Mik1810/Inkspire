@@ -50,9 +50,12 @@ document.addEventListener('DOMContentLoaded', function() {
                             }
                             if (data.stato.toLowerCase() === 'aperto'){
                                 document.querySelector('#overlay-card .risposta').style.display = 'none';
-                                document.querySelector('#overlay-card .risposta-input').style.display = 'block'
+                                const rispostaInput = document.querySelector('#overlay-card .risposta-input')
+                                rispostaInput.style.display = 'block';
+                                rispostaInput.value = '';
                                 const updateBtn = document.getElementById('update-button')
                                 updateBtn.style.display = 'block'
+                                updateBtn.setAttribute('data-id', data.id)                        
                             }
 
                         } else {
@@ -66,10 +69,58 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
+        const searchInput = document.getElementById('search-input');
+
+    searchInput.addEventListener('input', function() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const tableRows = document.querySelectorAll('table tbody tr');
+        
+        tableRows.forEach(row => {
+            const codice = row.querySelector('.code-input').innerText.toLowerCase();
+            if (codice.includes(searchText)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+    }); 
+
 });
 
 function toggleCard() {
     const ordineCard = document.getElementById('overlay-card');
     ordineCard.style.display = (ordineCard.style.display === 'block') ? 'none' : 'block';
 }
+
+
+function updateStatus() {
+    const button = document.getElementById('update-button');
+    const risposta = document.getElementById('risposta-input').value;
+    const id = button.getAttribute('data-id');
+
+        $.ajax({
+            url: 'ticket-admin-crud.php',
+            type: 'POST',
+            data: {
+                state: 2,
+                id: id,
+                risposta: risposta
+            },
+            success: function(response) {
+                console.log('Status update response:', response);
+                if (response.success) {
+                    location.reload()
+                } else {
+                    console.error('Errore durante l\'aggiornamento dello stato');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', xhr.responseText);
+            }
+        });
+    
+}
+
+
 
