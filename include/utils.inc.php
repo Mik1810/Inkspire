@@ -1,7 +1,7 @@
 <?php
 
 function replace_header_active($header, string $active_item) {
-    $active_buttons = array("shop", "why", "testimonial", "support");
+    $active_buttons = array("shop", "support");
 
     foreach ($active_buttons as $item) {
         if(!strcmp($item, $active_item)) {

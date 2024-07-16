@@ -101,6 +101,11 @@ $(document).ready(function() {
                                                     <h6 class="title-card">${variante['nome']} - ${variante['colore']}</h6>
                                                     <h6 class="price-card">€ <span>&nbsp;${variante['prezzo']}</span></h6>
                                                     </div>
+                                                    <div class="heart-container">
+                                                      <button type="submit" style="all: unset" onclick="addToWishlist(event, ${variante['id_variante']})">
+                                                        <i class="heart far fa-heart"></i>
+                                                      </button>
+                                                    </div>
                                                 </a>
                                             </div>
                                         </div>`;
