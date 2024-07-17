@@ -10,6 +10,7 @@
 - [x] CRUD Promozioni
 - [ ] Rispondere ai Ticket
 - [x] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
+- [ ] richieste produzione
 
 # Michael
 - [x] Aggiungere la possibilità di visualizzare le varianti nella pagina di dettaglio del prodotto
