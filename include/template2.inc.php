@@ -743,10 +743,12 @@ Class Template {
 			$this->setContent("user.cognome", $_SESSION['user']['cognome']);
 			$this->setContent("user.email", $_SESSION['user']['email']);
             $this->setContent("redirect", "account.php");
+			$this->setContent("redirect_support", "support.php");
 			
 		} else {
 			$this->setContent("user.nome", "Login");
             $this->setContent("redirect", "login.php");
+			$this->setContent("redirect_support", "redirect_support.php");
 		}
 
 		if(isset($_SESSION['cart']['items'])){

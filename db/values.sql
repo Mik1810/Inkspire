@@ -86,7 +86,8 @@ INSERT INTO servizio (script, allowed_referer) VALUES
 ('change-password.php', FALSE),
 ('cart.php', TRUE),
 ('returned.php', TRUE),
-('wishlist.php', TRUE);
+('wishlist.php', TRUE),
+('support.php', TRUE);
 -- TRUE indica che il servizio può essere richiamato come referer, non è necessario legarlo
 -- ad un gruppo dal momento che anche un utente non loggato ha accesso al carrello
 
@@ -170,16 +171,17 @@ INSERT INTO include (richiesta, variante, quantita) VALUES
 
 -- Popolamento della tabella problema
 INSERT INTO problema (nome) VALUES 
-('Prodotto sbagliato'),
-('Prodotto rovinato'),
-('Spedizione non arrivata');
+('Informazioni'),
+('Problemi con un ordine'),
+('Problemi con il mio account'),
+('Altro');
 
 -- Popolamento della tabella ticket
 INSERT INTO ticket (codice, data, descrizione, stato, utente, problema, risposta) VALUES 
-(123456, '2024-06-12', 'Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 3, 'Il prodotto è stato smarrito durante la spedizione, provvederemo a rimborsare l\'intero importo');
-
-INSERT INTO ticket (codice, data, descrizione, stato, utente, problema) VALUES 
-(234567, '2023-12-07', 'Richiesta di assistenza per prodotto danneggiato', 'Aperto', 1, 2);
+(123456, '2024-06-12', 'Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 2, 'Il prodotto è stato smarrito durante la spedizione, provvederemo a rimborsare l\'intero importo.'),
+(678910, '2022-11-30', 'Salve, volevo sapere se lo zaino rosa è disponibile in magazzino', 'Risolto', 3, 1, 'Buonasera, sì lo zaino rosa è disponibile in magazzino ed è acquistabile direttamente dal nostro sito.'),
+(234567, '2023-12-07', 'Richiesta di assistenza per prodotto danneggiato', 'Aperto', 1, 2, NULL),
+(111213, '2023-01-15', 'Non riesco ad accedere al mio account', 'Aperto', 4, 3, NULL);
 
 -- Popolamento della tabella recensione
 INSERT INTO recensione (stelle, commento, prodotto, ordine, utente) VALUES

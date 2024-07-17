@@ -50,46 +50,32 @@
 							<div class="col-md-7" style="height: 100%;">
 								<div class="contact-wrap w-100 p-md-5 h-100">
 									<h3 class="mb-4">Apri un ticket:</h3>
-									<div id="form-message-warning" class="mb-4"></div> 
-				      		<div id="form-message-success" class="mb-4">
-				            Messaggio inviato, grazie!
-				      		</div>
+									<div class="col-md-12" style="display: flex; align-items: center; justify-content: center;">
+										<label style="color: red; font-size: 21px; visibility: <[visibility]>"><b><[error_message]></b></label>
+										<label style="color: #ff738a; font-size: 21px; visibility: <[visibility_success]>"><b><[success_message]></b></label>
+									</div>
 									<form method="POST" id="contactForm" name="contactForm" class="contactForm">
 										<div class="row">
-											<div class="col-md-6">
-												<div class="form-group">
-													<label class="label" for="name">Nome e cognome</label>
-													<input type="text" class="form-control" name="name" id="name" placeholder="Nome e cognome">
-												</div>
-											</div>
-											<div class="col-md-6"> 
-												<div class="form-group">
-													<label class="label" for="email">Indirizzo email</label>
-													<input type="email" class="form-control" name="email" id="email" placeholder="Email">
-												</div>
-											</div>
 											<div class="col-md-12">
 												<div class="form-group">
 													<label class="label" for="categories">Categoria</label>
 													<br>
-													<select name="categories" id="categories" class="form-control">
-														<option value="info" selected>Informazioni</option>
-														<option value="probOrd">Problemi con un ordine</option>
-														<option value="probAcc">Problemi con il mio account</option>
-														<option value="deleteAcc">Richiesta eliminazione account</option>
-													  </select>
+													<select name="problema" id="problema" class="form-control">
+														<[opzioni_problema]>
+													</select>
 												</div>
 											</div>
 											<div class="col-md-12">
 												<div class="form-group">
 													<label class="label" for="message">Messaggio</label>
-													<textarea name="message" class="form-control" id="message" cols="30" rows="4" placeholder="Inserisci qui il tuo messaggio"></textarea>
+													<textarea name="message" class="form-control" id="message" cols="30" rows="7" placeholder="Inserisci qui il tuo messaggio"></textarea>
 												</div>
 											</div>
 											<div class="col p-3" style="display: flex; align-items: center; justify-content: center;">
 												<input type="submit" value="Invia" class="btn btn-lg" style="margin: 0; background-color: var(--primary-color);">
 												<div class="submitting"></div>												
 											</div>
+											
 										</div>
 									</form>
 								</div>
