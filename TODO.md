@@ -8,7 +8,7 @@
 - [ ] Lavora su foto (FORSE)
 - [x] Aggiungi bottone ordini
 - [x] CRUD Promozioni
-- [ ] Rispondere ai Ticket
+- [x] Rispondere ai Ticket
 - [x] Togliere home dell'admin con dati senza senso e mettere come home quella dei prodotti
 - [ ] richieste produzione
 

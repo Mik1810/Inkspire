@@ -16,6 +16,24 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    const rispostaInput = document.getElementById('risposta-input')
+    const button = document.getElementById('update-button');
+
+    rispostaInput.addEventListener('input', function() {
+        console.log('dentro event listener')
+        const risposta = rispostaInput.value.trim(); 
+
+        if (risposta === '') {
+            button.classList.remove('pink-btn');
+            button.classList.add('disabled-btn');
+            button.disabled = true;
+        } else {
+            button.classList.remove('disabled-btn');
+            button.classList.add('pink-btn');
+            button.disabled = false;
+        }
+    })
+
         document.querySelectorAll('.view-button').forEach(button => {
             button.addEventListener('click', function() {
                 console.log('clicked')
