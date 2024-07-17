@@ -136,7 +136,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">
+            <div class="col-xl-11 grid-margin-lg-0 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Promozioni</h4>
@@ -147,15 +147,15 @@
                             <th>
                               Prodotto
                           </th>
-                            <th>
+                            <th class="text-center">
                                 Prezzo Vecchio
                             </th>
                             
-                            <th>
+                            <th class="text-center">
                                 Prezzo Nuovo
                             </th>
-                            <th>Altro</th>
-                            <th>Elimina</th>
+                            <th class="text-center">Altro</th>
+                            <th class="text-center">Elimina</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -163,16 +163,16 @@
                           
                     <tr data-id="<[id]>">
                       <td><span class="prodotto-span"><[codice]> - <[colore]></span></td>
-                      <td><span><[prezzo]></span></td>
-                      <td>
-                        <input type="text" value="<[prezzo-nuovo]>" class="prezzo-input">
+                      <td class="text-center"><span><[prezzo]></span></td>
+                      <td class="d-flex justify-content-center">
+                        <input class="text-center prezzo-input" type="text" value="<[prezzo-nuovo]>">
                       </td>
                     
-                      <td>
-                        <button class="update-btn pink-btn">Aggiorna</button> 
-                        
+                      <td class="text-center">
+                        <button class="update-btn pink-btn">Aggiorna</button>
                       </td>
-                      <td> <i class="fa fa-trash-o delete-icon" aria-hidden="true" data-id="<[id]>" style="cursor: pointer;"></i>
+
+                      <td class="text-center"> <i class="fa fa-trash-o delete-icon" aria-hidden="true" data-id="<[id]>" style="cursor: pointer;"></i>
                       </td>
 
                     </tr>

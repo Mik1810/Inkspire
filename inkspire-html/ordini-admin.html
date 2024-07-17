@@ -133,7 +133,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">
+            <div class="col-xl-11 grid-margin-lg-0 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Ordini</h4>
@@ -144,11 +144,11 @@
                             <th>
                                 Codice
                             </th>
-                            <th>
+                            <th class="text-center">
                                 Data
                             </th>
-                            <th>Stato</th>
-                            <th>Altro</th>
+                            <th class="text-center">Stato</th>
+                            <th class="text-center">Altro</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -159,13 +159,15 @@
                       <td>
                         <span class="codice-input"><[codice]></span>
                       </td>
-                      <td>
+                      <td class="text-center">
                         <span><[data]></span>
                       </td>
-                
-                    <td> <[stato]> </td>
+
+                      <td class="text-center"> <[stato]> </td>
                     
-                      <td><button class="view-button pink-btn" data-id='<[id]>'>View</button> </td>
+                      <td class="text-center align-middle">
+                        <button class="view-button pink-btn" data-id='<[id]>'>View</button>
+                      </td>
 
                     </tr>
                     <[/foreach]> 

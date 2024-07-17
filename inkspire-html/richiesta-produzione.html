@@ -136,7 +136,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">
+            <div class="col-xl-11 grid-margin-lg-0 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Richieste di produzione</h4>
@@ -145,14 +145,10 @@
                       <table class="table table-header-bg">
                         <thead>
                           <tr>
-                            <th>
-                                Prodotto
-                            </th>
-                            <th>
-                                Quantità
-                            </th>
+                            <th>Prodotto</th>
+                            <th>Quantità</th>
                             <th>Data</th>
-                            <th>Gravità</th>
+                            <th class="d-flex justify-content-center">Gravità</th>
                           </tr>
                         </thead>
                         <tbody id="ticket-table-body">
@@ -171,7 +167,7 @@
                 
                     <td> <[data]> </td>
                     
-                      <td><span style="color: <[color]>;"><[gravita]></span> </td>
+                      <td class="d-flex justify-content-center"><span class="<[badge-color]>" style="font-size: 18px;"><[gravita]></span> </td>
 
                     </tr>
                     <[/foreach]> 

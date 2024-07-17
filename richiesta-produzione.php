@@ -36,11 +36,11 @@ if($result->num_rows > 0 ){
         $body->setContent("gravita", $row['gravita']);
 
         if($row['gravita'] == 'Rosso'){
-            $body->setContent("color", '#cc0000');
+            $body->setContent("badge-color", 'badge badge-pill badge-danger');
         } else if($row['gravita'] == 'Giallo'){
-            $body->setContent("color", '#f1c232');
+            $body->setContent("badge-color", 'badge badge-pill badge-warning');
         } else if($row['gravita'] == 'Arancione'){
-            $body->setContent("color", '#ef8024');
+            $body->setContent("badge-color", 'badge badge-pill badge-orange');
         }
 
 

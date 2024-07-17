@@ -13,7 +13,16 @@ require "include/db.inc.php";
 $body = new Template("login_admin");
 $header = new Template("header");
 
-if(isset($_SESSION['user'])) session_destroy();
+// Risposta ad una chiamata AJAX per verificare se un admin è già loggato
+if (isset($_POST['check'])) {
+    if (isset($_SESSION['user'])) {
+        session_destroy();
+        echo json_encode(array("logged" => true));
+    } else {
+        echo json_encode(array("logged" => false));
+    }
+    exit;
+}
 
 if (isset($_GET['error'])) {
     $error_code = $_GET['error'];
