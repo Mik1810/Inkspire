@@ -117,6 +117,8 @@ $script = basename($_SERVER['SCRIPT_NAME']);
 // Se un utente è autenticato ma non per quello script allora
 // lo rimando alla login.php
 if (!isset($_SESSION['user']['service'][$script])) {
+    unset($_SESSION['user']);
+    unset($_SESSION['login_time']);
     Header("Location: login.php?error=5");
     exit;
 }
