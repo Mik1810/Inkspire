@@ -201,12 +201,27 @@
 
   <div class="overlay-card" id="overlay-card">
     <div class="close-icon" onclick="toggleCard()">&times;</div>
-
-    <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Rispondi</button> 
+    <div id="prodotti-div">
+        <h5 id="card-title">Seleziona il prodotto:</h5>
+        <input type="text" id="product-search-input" placeholder="Cerca prodotto..." class="nome-input">
+        <div id="search-results">
+            <table>
+            </table>
+        </div>
+        <h5 id="seleziona-varianti" style="display: none;">Seleziona la Variante:</h5>
+        <div id="varianti-div">
+            <table>
+            </table>
+        </div>
+        <div id="qt-div" style="display: none;">
+        <h5 id="seleziona-qt" >Quantità:</h5>
+        <input type="text" id="qt-input" class="qt-input nome-input">
+    <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Salva</button> 
+    </div>
 </div>
 
   <!-- container-scroller -->
-  <script  src="inkspire-html/js/ticket-admin.js"></script>
+  <script  src="inkspire-html/js/richiesta-produzione.js"></script>
   <!-- base:js -->
   <script src="js/vendor.bundle.base.js"></script>
   <!-- endinject -->
