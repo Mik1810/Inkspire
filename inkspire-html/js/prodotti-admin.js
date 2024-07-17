@@ -9,6 +9,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
 
+            if (!nome || !categoria || !venditoreId) {
+                alert('Tutti i campi devono essere pieni per aggiornare il prodotto');
+                return;
+            }
+
             $.ajax({
                 url: 'prodotti-admin-crud.php',
                 type: 'POST',
@@ -88,6 +93,12 @@ document.addEventListener('DOMContentLoaded', function() {
             //const descrizione = row.querySelector('.descrizione-input').value;
             const categoria = row.querySelector('.categoria-input').value;
             const venditoreId = row.querySelector('.venditore-input').value;
+
+            if (!nome || !categoria || !venditoreId) {
+                alert('Tutti i campi devono essere pieni per aggiornare il prodotto');
+                return;
+            }
+
 
             $.ajax({
                 url: 'prodotti-admin-crud.php',

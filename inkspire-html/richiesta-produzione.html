@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags --> 
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Inkspire</title>
+  <link rel="shortcut icon" href="inkspire-html/images/favicon.png" type="image/x-icon">
+  <!-- base:css -->
+  <link rel="stylesheet" href="inkspire-html/css/costum.css">
+  <link rel="stylesheet" href="inkspire-html/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="inkspire-html/css/feather.css">
+  <link rel="stylesheet" href=inkspire-html/css/vendor.bundle.base.css">
+  <!-- endinject -->
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" href="inkspire-html/css/flag-icon.min.css"/>
+  <link rel="stylesheet" href="inkspire-html/css/font-awesome.min.css">
+  <link rel="stylesheet" href="inkspire-html/css/fontawesome-stars-o.css">
+  <link rel="stylesheet" href="inkspire-html/css/fontawesome-stars.css">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="inkspire-html/css/style-admin.css">
+  <link rel="stylesheet" href="inkspire-html/css/costum-admin.css">
+
+  <!-- endinject -->
+  <link rel="shortcut icon" href="inkspire-html/images/favicon.png" />
+
+  <style>
+    :root {
+			--primary-color: #f89cab;
+			--navbar-color: #f9ece6;
+		}
+    
+  </style>
+</head>
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+      <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
+        <a class="brand-logo" href="admin_dashboard.php"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
+        <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"><img src="images/logo-mini.svg" alt="logo"/></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+          
+        </button>
+        <ul class="navbar-nav mr-lg-2">
+          <li class="nav-item nav-search d-none d-lg-block">
+            
+            <div class="input-group">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <input type="text" class="form-control" id="search-input" placeholder="Cerca..." aria-label="search" aria-describedby="search">
+            </div>
+          </li>
+        </ul>
+        <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item dropdown d-lg-flex d-none">
+                <button type="button" class="btn btn-info font-weight-bold" id="create-new" onclick="showCard()">+ Nuova Richiesta</button>
+                
+            </li>
+          <li class="nav-item dropdown d-flex">
+            <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
+             
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
+              
+              
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  
+                  
+                </div>
+              
+              <a class="dropdown-item preview-item">
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  
+                </div>
+              </a>
+              <a class="dropdown-item preview-item">
+                <div class="preview-thumbnail">
+                    
+                </div>
+                <div class="preview-item-content flex-grow">
+                  <h6 class="preview-subject ellipsis font-weight-normal"> Johnson
+                  </h6>
+                  <p class="font-weight-light small-text text-muted mb-0">
+                    Upcoming board meeting
+                  </p>
+                </div>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item dropdown d-flex mr-4 ">
+            <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
+              
+            </a>
+            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
+              <p class="mb-0 font-weight-normal float-left dropdown-header">Settings</p>
+              <a class="dropdown-item preview-item">               
+                  <i class="icon-head"></i> Profile
+              </a>
+              <a class="dropdown-item preview-item">
+                  <i class="icon-inbox"></i> Logout
+              </a>
+            </div>
+          </li>
+          <li class="nav-item dropdown mr-4 d-lg-flex d-none">
+            <a class="nav-link count-indicatord-flex align-item s-center justify-content-center" href="#">
+              
+            </a>
+          </li>
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+          
+        </button>
+      </div>
+    </nav>
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+      <!-- partial:partials/_sidebar.html -->
+      <[sideBar]>
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-sm-12 mb-4 mb-xl-0">
+              <h4 class="font-weight-bold text-dark">Hi, welcome back!</h4>
+              <p class="font-weight-normal mb-2 text-muted">APRIL 1, 2019</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xl-9 grid-margin-lg-0 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Richieste di produzione</h4>
+                    
+                    <div class="table-responsive mt-3">
+                      <table class="table table-header-bg">
+                        <thead>
+                          <tr>
+                            <th>
+                                Prodotto
+                            </th>
+                            <th>
+                                Quantità
+                            </th>
+                            <th>Data</th>
+                            <th>Gravità</th>
+                          </tr>
+                        </thead>
+                        <tbody id="ticket-table-body">
+                          
+                          <[foreach]> 
+                          
+                    <tr data-id="<[id]>"  data-status="<[stato]>">
+                      <td>
+                        <span>
+                            <img src="inkspire-html/images/<[immagine]>" alt="Anteprima Immagine" id="image-preview" class="image-preview">
+                            <[prodotto]></span>
+                      </td>
+                      <td>
+                        <span><[quantita]></span>
+                      </td>
+                
+                    <td> <[data]> </td>
+                    
+                      <td><span style="color: <[color]>;"><[gravita]></span> </td>
+
+                    </tr>
+                    <[/foreach]> 
+                        </tbody>
+                      </table>
+                    </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+        <!-- partial:partials/_footer.html -->
+        <footer class="footer">
+          <div class="d-sm-flex justify-content-center justify-content-sm-between">
+            <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
+            <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap dashboard templates</a> from Bootstrapdash.com</span>
+          </div>
+        </footer>
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+
+  <div class="overlay-card" id="overlay-card">
+    <div class="close-icon" onclick="toggleCard()">&times;</div>
+
+    <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Rispondi</button> 
+</div>
+
+  <!-- container-scroller -->
+  <script  src="inkspire-html/js/ticket-admin.js"></script>
+  <!-- base:js -->
+  <script src="js/vendor.bundle.base.js"></script>
+  <!-- endinject -->
+  <!-- Plugin js for this page-->
+  <!-- End plugin js for this page-->
+  <!-- inject:js -->
+  <script src="js/off-canvas.js"></script>
+  <script src="js/hoverable-collapse.js"></script>
+  <script src="js/template.js"></script>
+  <!-- endinject -->
+  <!-- plugin js for this page -->
+  <script src="js/Chart.min.js"></script>
+  <script src="js/jquery.barrating.min.js"></script>
+  <!-- End plugin js for this page -->
+  <!-- Custom js for this page-->
+  <script src="js/dashboard.js"></script>
+  <!-- End custom js for this page
+  <script src="inkspire-html/js/prodotti-admin.js"></script>-->
+</body>
+
+</html>
+
