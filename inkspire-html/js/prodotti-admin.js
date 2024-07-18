@@ -132,6 +132,8 @@ document.addEventListener('DOMContentLoaded', function() {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
             //row.remove();
+            // Non ripuisce i valori delle colonne questo, invito Gea a pensare ad una
+            // soluzione migliore che mi sta per prendere fucoo il pc
             row.style = "display: none;";
         });
     }
