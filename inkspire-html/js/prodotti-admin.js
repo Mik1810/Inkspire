@@ -131,9 +131,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function addDeleteEvent(icon) {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
-            //row.remove();
-            // Non ripuisce i valori delle colonne questo, invito Gea a pensare ad una
-            // soluzione migliore che mi sta per prendere fucoo il pc
+            const nomeInput = row.querySelector('.nome-input');
+            const categoriaInput = row.querySelector('.categoria-input');
+            const venditoreInput = row.querySelector('.venditore-input');
+
+            if (nomeInput) nomeInput.value = '';
+            if (categoriaInput) categoriaInput.value = '';
+            if (venditoreInput) venditoreInput.value = '';
+
             row.style = "display: none;";
         });
     }
