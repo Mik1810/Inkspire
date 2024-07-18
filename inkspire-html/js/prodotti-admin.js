@@ -131,7 +131,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function addDeleteEvent(icon) {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
-            row.remove();
+            //row.remove();
+            row.style = "display: none;";
         });
     }
 
