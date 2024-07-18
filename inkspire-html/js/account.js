@@ -16,6 +16,13 @@ $(document).ready(function() {
             let category = $('#order-sort').val();
 
             fetch_returned(category);
+
+        } else if ($('#stato-span').text() === '3') {
+                
+            let category = $('#order-sort').val();
+
+            fetch_tickets(category);
+
         } else {
             console.log('Errore nella stato della select!');
         }
@@ -258,6 +265,47 @@ $(document).ready(function() {
         fetch_credentials();
     });
 
+    $('#ticket-a').click(function () {
+        $('#nav-menu').each(function () {
+            $(this).find('a').removeClass('active');
+        });
+        $('#ticket-a').addClass('active');
+        // Ripulisco la pagina dalle card presenti
+        $('#tbody-orders').empty();
+
+        $('#select-group').show();
+
+        // Nascondo il bottone per aggiungere un indirizzo
+        const addressAddButton = $('#add-button');
+        addressAddButton.hide();
+
+        // Rimpiazzio le categorie della select
+        const select = $('#order-sort');
+
+        select.empty();
+        select.append('<option value="Tutti">Tutti</option>');
+        select.append('<option value="Aperto">Aperti</option>');
+        select.append('<option value="Risolto">Risolti</option>');
+
+        $('#stato-span').text('3');
+
+        // Rimpiazzio l'header della tabella
+        const thead = $('#thead-orders');
+        thead.empty();
+        thead.append(`
+            <tr>
+                <th>Numero ticket</th>
+                <th>Data emissione</th>
+                <th>Descrizione</th>
+                <th>Stato</th>
+                <th>Risposta</th>
+            </tr>
+        `);
+
+        // Al cambiamento della select carico tutti i ticket poichè l'option selezionata di default è 'Tutti'
+        fetch_tickets('Tutti');
+    });
+
     function fetch_returned(categoria) {
         console.log("Fetching resi 2...")
         $.ajax({
@@ -378,6 +426,51 @@ $(document).ready(function() {
                 console.error(xhr.responseText);
             }
         });
+    }
+
+    function fetch_tickets(categoria) {
+        console.log("Fetching tickets...")
+        $.ajax({
+            url: 'tickets.php',
+            type: 'POST',
+            data: {
+                category: categoria,
+            },
+
+            success: function (response) {
+                console.log("Tickets fetched...")
+                populate_page_tickets(response)
+            },
+
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+            }
+        });
+    }
+
+    function populate_page_tickets(response) {
+
+        const data = JSON.parse(response);
+
+        const badges = {
+            'Aperto': 'badge-primary',
+            'Risolto': 'badge-success'
+        }
+
+        let html_string = '';
+
+        for (let tickets of data) {
+            html_string += `
+            <tr>
+                <td style="display: none">${tickets['id']}</td>
+                        <td>${tickets['codice']}</td>
+                        <td>${formatDate(tickets['data'])}</td>
+                        <td>${tickets['descrizione']}</td>
+                        <td><span class="badge ${badges[tickets['stato']]} m-0">${tickets['stato']}</span></td>
+                        <td>${tickets['risposta']}</td>
+            </tr>`;
+        }
+        $('#tbody-orders').prepend(html_string);
     }
 
     function fetch_addresses() {
