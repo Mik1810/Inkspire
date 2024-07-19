@@ -737,6 +737,7 @@ Class Template {
 		$this->setContent("server", $_SERVER['SERVER_NAME']);
 		$this->setContent("skin", isset($GLOBALS['config']['skin'])?$GLOBALS['config']['skin']:"" );
 		$this->setContent("base", isset($GLOBALS['config']['base'])?$GLOBALS['config']['base']:"" );
+        $this->setContent("now.date", date("d/m/Y"));
 
 		if (isset($_SESSION['user'])) {
 			$this->setContent("user.nome", $_SESSION['user']['nome']);

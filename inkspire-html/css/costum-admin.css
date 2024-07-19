@@ -15,9 +15,8 @@ textarea{
     width: 1300px;
   }
 
-  .nome-input {
+.nome-input {
   border-color: var(--primary-color);
-  box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
 }
 
 .table-input {

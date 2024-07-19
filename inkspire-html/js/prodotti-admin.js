@@ -132,8 +132,14 @@ document.addEventListener('DOMContentLoaded', function() {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
             //row.remove();
-            // Non ripuisce i valori delle colonne questo, invito Gea a pensare ad una
-            // soluzione migliore che mi sta per prendere fucoo il pc
+
+            // ripulisco gli input della row prima di nasconderla
+            row.querySelector('.custom-input').value = '';
+
+            // rimetto come default la prima option della select
+            row.querySelector('.categoria-input').selectedIndex = 0;
+            row.querySelector('.venditore-input').selectedIndex = 0;
+
             row.style = "display: none;";
         });
     }
@@ -148,6 +154,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const tableRows = document.querySelectorAll('table tbody tr');
         
         tableRows.forEach(row => {
+            console.log("Searching ...")
+            console.log(row)
             const productCode = row.querySelector('.codice-span').textContent.toLowerCase();
             const productName = row.querySelector('.nome-input').value.toLowerCase();
             //const productDescription = row.querySelector('.descrizione-input').value.toLowerCase();

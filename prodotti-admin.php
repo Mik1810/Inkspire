@@ -1,57 +1,58 @@
 <?php
 
-    session_start();
+session_start();
 
-    
-    require "include/config.inc.php";
-    require "include/db.inc.php";
-    require "include/template2.inc.php";
 
+require "include/config.inc.php";
+require "include/db.inc.php";
+require "include/template2.inc.php";
+require "include/auth.inc.php";
 
                                            
-    $body = new Template("prodotti-admin");
-    $sideBar = new Template("side-bar");
+$body = new Template("prodotti-admin");
+$sideBar = new Template("side-bar");
 
-    $statement = DB::getInstance()->prepare(
-        "SELECT id, codice, nome, descrizione, categoria, id_venditore
-        FROM prodotto 
-        ORDER BY prodotto.nome
-        ");
+$statement = DB::getInstance()->prepare(
+    "SELECT id, codice, nome, descrizione, categoria, id_venditore
+    FROM prodotto 
+    ORDER BY prodotto.nome
+    ");
 
-    $statement->execute();
-    $result = $statement->get_result();
+$statement->execute();
+$result = $statement->get_result();
 
-    if($result->num_rows > 0)  {
-        for($i = 0; $i < $result->num_rows; $i++) {
-            $row = $result->fetch_assoc();
-            
-            $body->setContent("nome", $row['nome']);
-            $body->setContent("codice", $row['codice']);
-            $body->setContent("descrizione",  $row['descrizione']);
-            $body->setContent("categoria", $row['categoria']);
-            $body->setContent("id", $row['id']);
-            $body->setContent("id_venditore", $row['id_venditore']);
-            $statement_venditore = DB::getInstance()->prepare(
-                "SELECT nome AS nome_venditore
-                FROM venditore 
-                WHERE id = ?"
-            );
-            $statement_venditore->bind_param('i', $row['id_venditore']);
-            $statement_venditore->execute();
-            $result_venditore = $statement_venditore->get_result();
-            if($result_venditore->num_rows > 0)  {
-                $row_venditore = $result_venditore->fetch_assoc();
-                $body->setContent("venditore", $row_venditore['nome_venditore']);
-            }
+if($result->num_rows > 0)  {
+    for($i = 0; $i < $result->num_rows; $i++) {
+        $row = $result->fetch_assoc();
+
+        $body->setContent("nome", $row['nome']);
+        $body->setContent("codice", $row['codice']);
+        $body->setContent("descrizione",  $row['descrizione']);
+        $body->setContent("categoria", $row['categoria']);
+        $body->setContent("id", $row['id']);
+        $body->setContent("id_venditore", $row['id_venditore']);
+        $statement_venditore = DB::getInstance()->prepare(
+            "SELECT nome AS nome_venditore
+            FROM venditore 
+            WHERE id = ?"
+        );
+        $statement_venditore->bind_param('i', $row['id_venditore']);
+        $statement_venditore->execute();
+        $result_venditore = $statement_venditore->get_result();
+        if($result_venditore->num_rows > 0)  {
+            $row_venditore = $result_venditore->fetch_assoc();
+            $body->setContent("venditore", $row_venditore['nome_venditore']);
         }
     }
+}
 
-    $statement_categorie = DB::getInstance()->prepare(
-        "SELECT nome FROM categoria"
-    );
+$statement_categorie = DB::getInstance()->prepare(
+    "SELECT nome FROM categoria"
+);
 $statement_categorie->execute();
 $result_categorie = $statement_categorie->get_result();
 $categorie_options = "";
+
 if($result_categorie->num_rows > 0) {
     for($i = 0; $i < $result_categorie->num_rows; $i++) {
         $row_categoria = $result_categorie->fetch_assoc();
@@ -62,11 +63,12 @@ if($result_categorie->num_rows > 0) {
 $body->setContent("foreach_categorie", $categorie_options);
 
 $statement_venditori = DB::getInstance()->prepare(
-    "SELECT id, nome FROM venditore"
+"SELECT id, nome FROM venditore"
 );
 $statement_venditori->execute();
 $result_venditori = $statement_venditori->get_result();
 $venditori_options = "";
+
 if($result_venditori->num_rows > 0) {
     for($i = 0; $i < $result_venditori->num_rows; $i++){
         $row_venditore = $result_venditori->fetch_assoc();
@@ -80,9 +82,5 @@ $body->setContent("foreach_venditori", $venditori_options);
 $body->setContent("sideBar", $sideBar->get());
 
 
-    $body->close();
+$body->close();
 
-   // echo print_r($_SESSION);
-
-
-?>

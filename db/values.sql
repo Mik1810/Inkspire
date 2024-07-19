@@ -74,7 +74,7 @@ INSERT INTO utente_con_gruppo (id_utente, id_gruppo) VALUES
 (5, 2);
 
 INSERT INTO servizio (script, allowed_referer) VALUES
-('admin_dashboard.php', FALSE),
+('prodotti-admin.php', FALSE),
 ('logged-in.php', FALSE),
 ('account.php', FALSE),
 ('manage-cards.php', FALSE),
@@ -87,7 +87,13 @@ INSERT INTO servizio (script, allowed_referer) VALUES
 ('cart.php', TRUE),
 ('returned.php', TRUE),
 ('wishlist.php', TRUE),
-('support.php', TRUE);
+('support.php', TRUE),
+('ordini-admin.php', FALSE),
+('contenuti-admin.php', FALSE),
+('promozioni-admin.php', FALSE),
+('ticket-admin.php', FALSE),
+('vendors-admin.php', FALSE),
+('richiesta-produzione.php', FALSE);
 -- TRUE indica che il servizio può essere richiamato come referer, non è necessario legarlo
 -- ad un gruppo dal momento che anche un utente non loggato ha accesso al carrello
 
@@ -103,7 +109,15 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 (2, 9),
 (2, 10),
 (2, 12),
-(2, 13);
+(2, 13),
+(2, 14),
+
+(1, 15),
+(1, 16),
+(1, 17),
+(1, 18),
+(1, 19),
+(1, 20);
 
 -- Popolamento della tabella indirizzo
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 

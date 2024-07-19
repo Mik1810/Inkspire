@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="inkspire-html/css/costum-admin.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <!-- endinject -->
-  <link rel="shortcut icon" href="inkspire-html/images/favicon.png" />
 
   <style>
     :root {
@@ -37,7 +36,6 @@
     <!-- partial:partials/_navbar.html -->
     <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
       <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
-        <a class="brand-logo" href="admin_dashboard.php"><img src="inkspire-html/images/favicon.png" alt="logo" width="15%"/></a>
         <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"><img src="" alt="logo"/></a>
       </div>
       <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
@@ -49,75 +47,21 @@
             
             <div class="input-group">
               <i class="fa fa-search" aria-hidden="true"></i>
-              <input type="text" class="form-control" id="search-input" placeholder="Search Products.." aria-label="search" aria-describedby="search">
+              <input type="text" class="form-control" id="search-input" placeholder="Cerca prodotto.." aria-label="search" aria-describedby="search">
             </div>
           </li>
         </ul>
         <ul class="navbar-nav navbar-nav-right">
             <li class="nav-item dropdown d-lg-flex d-none">
-                <button type="button" class="btn btn-info font-weight-bold" id="create-new-product">+ Create new product</button>
+                <button type="button" style="background-color: var(--primary-color)" class="btn text-white font-weight-bold" id="create-new-product">+ Crea nuovo prodotto</button>
                 
             </li>
           <li class="nav-item dropdown d-flex">
-            <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
-             
-            </a>
-            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
-              
-              
-                <div class="preview-thumbnail">
-                    
-                </div>
-                <div class="preview-item-content flex-grow">
-                  
-                  
-                </div>
-              
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                    
-                </div>
-                <div class="preview-item-content flex-grow">
-                  
-                </div>
-              </a>
-              <a class="dropdown-item preview-item">
-                <div class="preview-thumbnail">
-                    
-                </div>
-                <div class="preview-item-content flex-grow">
-                  <h6 class="preview-subject ellipsis font-weight-normal"> Johnson
-                  </h6>
-                  <p class="font-weight-light small-text text-muted mb-0">
-                    Upcoming board meeting
-                  </p>
-                </div>
-              </a>
-            </div>
-          </li>
-          <li class="nav-item dropdown d-flex mr-4 ">
-            <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
-              
-            </a>
-            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
-              <p class="mb-0 font-weight-normal float-left dropdown-header">Settings</p>
-              <a class="dropdown-item preview-item">               
-                  <i class="icon-head"></i> Profile
-              </a>
-              <a class="dropdown-item preview-item">
-                  <i class="icon-inbox"></i> Logout
-              </a>
-            </div>
-          </li>
-          <li class="nav-item dropdown mr-4 d-lg-flex d-none">
-            <a class="nav-link count-indicatord-flex align-item s-center justify-content-center" href="#">
-              
+            <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" href="logout.php">
+             <i style="font-size: 32px;" class="fa fa-sign-out"></i>
             </a>
           </li>
         </ul>
-        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
-          
-        </button>
       </div>
     </nav>
     <!-- partial -->
@@ -129,8 +73,8 @@
         <div class="content-wrapper">
           <div class="row">
             <div class="col-sm-12 mb-4 mb-xl-0">
-              <h4 class="font-weight-bold text-dark">Hi, welcome back!</h4>
-              <p class="font-weight-normal mb-2 text-muted">APRIL 1, 2019</p>
+              <h4 class="font-weight-bold text-dark">Bentornato, <[user.nome]></h4>
+              <p class="font-weight-normal mb-2 text-muted"><[now.date]></p>
             </div>
           </div>
           <div class="row">
@@ -160,7 +104,7 @@
 
                           <tr id ='new-product-row' class="new-product-row" style="display: none;">
                               <td><span class="codice-span">----------------</span></td>
-                              <td> <input class="custom-input" type="text" value="" placeholder="Inserisci nome..."></td>
+                              <td> <input class="nome-input custom-input" type="text" value="" placeholder="Inserisci nome..."></td>
                               <td>
                                   <select class="form-select categoria-input">
                                       <option value="" selected>Select Category</option>
@@ -192,7 +136,7 @@
                           <tr data-id="<[id]>">
                           <td><span class="codice-span"><[codice]></span></td>
                           <td>
-                            <input class="custom-input" type="text" value="<[nome]>">
+                            <input class="nome-input custom-input" type="text" value="<[nome]>">
                           </td>
 
                           <td>

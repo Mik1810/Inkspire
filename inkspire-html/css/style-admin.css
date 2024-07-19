@@ -60,6 +60,9 @@
 /* === Import template variables === */
 /*-------------------------------------------------------------------*/
 /* === SCSS Compass Functions === */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
 @-moz-keyframes flash {
   0% {
     opacity: 1;
@@ -22767,6 +22770,12 @@ dl li {
 
 
  
+}
+
+.sidebar-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
 }
 
 
