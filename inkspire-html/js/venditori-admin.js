@@ -122,7 +122,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function addDeleteEvent(icon) {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
-            row.remove();
+            const nome = row.querySelector('.nome-input');
+            const email = row.querySelector('.email-input');
+            const piva = row.querySelector('.piva-input');
+            const telefono = row.querySelector('.telefono-input');
+
+            nome.value = ''
+            email.value = ''
+            piva.value = ''
+            telefono.value = ''
+            row.style = "display: none;";
+
         });
     }
 

@@ -7,7 +7,6 @@ DROP TABLE IF EXISTS richiesta_produzione;
 DROP TABLE IF EXISTS recensione;
 DROP TABLE IF EXISTS ticket;
 DROP TABLE IF EXISTS problema;
-DROP TABLE IF EXISTS preferiti;
 DROP TABLE IF EXISTS domicilio;
 DROP TABLE IF EXISTS reso;
 DROP TABLE IF EXISTS compone;
@@ -246,19 +245,6 @@ CREATE TABLE domicilio (
         ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT domicilio_indirizzo FOREIGN KEY (indirizzo)
         REFERENCES indirizzo (id)
-        ON DELETE CASCADE ON UPDATE CASCADE
-);
-
--- relazione tra utente e prodotto
-CREATE TABLE preferiti (
-    id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    utente INTEGER UNSIGNED,
-    prodotto INTEGER UNSIGNED,
-    CONSTRAINT preferiti_utente FOREIGN KEY (utente)
-        REFERENCES utente (id)
-        ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT preferiti_prodotto FOREIGN KEY (prodotto)
-        REFERENCES prodotto (id)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 

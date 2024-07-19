@@ -15,8 +15,9 @@ textarea{
     width: 1300px;
   }
 
-.nome-input {
+  .nome-input {
   border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
 }
 
 .table-input {
@@ -25,13 +26,13 @@ textarea{
   width: 125px;
 }
 
-#email-input {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 5px rgba(248, 156, 171, 0.5); 
-  width: 165px;
+.width170px {
+  width: 170px;
 }
 
-
+.width185px {
+  width: 200px;
+}
 
   .pink-btn {
   height: 30px ;

@@ -82,7 +82,15 @@ document.addEventListener('DOMContentLoaded', function() {
     function addDeleteEvent(icon) {
         icon.addEventListener('click', function() {
             const row = icon.closest('tr');
-            row.remove();
+            const coloreInput = row.querySelector('.colore-input');
+            const prezzoInput = row.querySelector('.prezzo-input');
+            const dispoInput = row.querySelector('.disponibilita-input');
+
+            if (coloreInput) coloreInput.value = '';
+            if (prezzoInput) prezzoInput.value = '';
+            if (dispoInput) dispoInput.value = '';
+
+            row.style = "display: none;";
         });
     }
 

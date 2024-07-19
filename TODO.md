@@ -45,9 +45,9 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Implementare vista per l'aggiunta di un nuovo indirizzo al db
 - [x] Togliere remember password da admin
 - [x] Implementare registrazione utente
-- [ ] Modifica ticket nel db (mettere identificativo, data, risposta)
-- [ ] Gestire login admin (ora come ora fa loggare anche gli account utente)
-- [ ] Far funzionare i ticket e trova template ticket
+- [x] Modifica ticket nel db (mettere identificativo, data, risposta)
+- [x] Far funzionare i ticket e trova template ticket
+- [x] Visualizzazione dei ticket in account
 
 Da pensarci in seguito:
 - [ ] Italianizzare e cambiare scritte why (nella home)
