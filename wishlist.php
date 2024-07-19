@@ -41,17 +41,17 @@ if(isset($_SESSION['wishlist']) && count($_SESSION['wishlist']) > 0) {
 
     foreach ($_SESSION['wishlist'] as $key => $value) {
         $statement = DB::getInstance()->prepare("
-            SELECT * 
+            SELECT variante.id AS variante_id, variante.url_immagine, variante.colore, prodotto.nome 
             FROM variante 
             JOIN prodotto ON variante.prodotto = prodotto.id 
             WHERE variante.id = ?");
         $statement->bind_param('i', $key);
         $statement->execute();
         $result = $statement->get_result();
-
+    
         $row = $result->fetch_assoc();
         $body->setContent("variante.image_url", $row['url_immagine']);
-        $body->setContent("variante.id", $row['id']);
+        $body->setContent("variante.id", $row['variante_id']);
         $body->setContent("variante.colore", $row['colore']);
         $body->setContent("prodotto.nome", $row['nome']);
     }
