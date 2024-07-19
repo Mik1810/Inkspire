@@ -109,7 +109,7 @@ INSERT INTO gruppo_con_servizio(id_gruppo, id_servizio) VALUES
 INSERT INTO indirizzo (nome, cognome, via, civico, citta, provincia) VALUES 
 ('Michael', 'Piccirilli', 'Via R. Borgognoni', 12, 'Teramo', 'TE'),
 ('Giulia', 'Di Flamminio', 'Via Garibaldi', 456, 'Roma', 'RM'),
-('Gea', 'Viozzi', 'Corso Vittorio Emanuele', 789, 'Porto Sant\'Elpidio', 'FM');
+('Gea', 'Viozzi', 'Corso Vittorio Emanuele', 789, 'Porto Sant\Elpidio', 'FM');
 
 -- Popolamento della tabella metodo_di_pagamento
 INSERT INTO metodo_di_pagamento (numero_carta, CVV, scadenza, nome_titolare, cognome_titolare) VALUES 
@@ -148,16 +148,6 @@ INSERT INTO domicilio (utente, indirizzo) VALUES
 (3, 2),
 (4, 3);
 
--- Popolamento della tabella preferiti
-INSERT INTO preferiti (utente, prodotto) VALUES 
-(1, 1),
-(1, 5),
-(1, 7),
-(2, 2),
-(2, 4),
-(3, 6),
-(3, 3);
-
 -- Popolamento della tabella richiesta_produzione
 INSERT INTO richiesta_produzione (id_amministratore, gravita) VALUES
 (1, 'Rosso'),
@@ -178,7 +168,7 @@ INSERT INTO problema (nome) VALUES
 
 -- Popolamento della tabella ticket
 INSERT INTO ticket (codice, data, descrizione, stato, utente, problema, risposta) VALUES 
-(123456, '2024-06-12', 'Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 2, 'Il prodotto è stato smarrito durante la spedizione, provvederemo a rimborsare l\'intero importo.'),
+(123456, '2024-06-12', 'Il prodotto richiesto non è ancora arrivato dopo un mese', 'Risolto', 2, 2, 'Il prodotto è stato smarrito durante la spedizione, provvederemo a rimborsare l\intero importo.'),
 (678910, '2022-11-30', 'Salve, volevo sapere se lo zaino rosa è disponibile in magazzino', 'Risolto', 3, 1, 'Buonasera, sì lo zaino rosa è disponibile in magazzino ed è acquistabile direttamente dal nostro sito.'),
 (234567, '2023-12-07', 'Richiesta di assistenza per prodotto danneggiato', 'Aperto', 1, 2, NULL),
 (111213, '2023-01-15', 'Non riesco ad accedere al mio account', 'Aperto', 4, 3, NULL);
@@ -191,6 +181,14 @@ INSERT INTO recensione (stelle, commento, prodotto, ordine, utente) VALUES
 -- (5, 'Zaino molto capiente e comodo, lo consiglio', 10, 1, 3),
 -- (4, 'Ottima penna, inchiostro fluido ma la gomma lascia qualche residuo sul foglio', 7, 1, 5),
 (2, 'Matita di bassa qualità, si rompe facilmente', 3, 3, 4);
+
+-- Popolamento della tabella wishlist
+INSERT INTO wishlist (id_variante, id_utente) VALUES
+(17, 3),
+(18, 3),
+(13, 2),
+(7, 4),
+(9, 5);
 
 INSERT INTO carosello (testo_grande, testo_piccolo, colore, url_immagine) VALUES
 ('Pronti per il back to school?', 'Penne cancellabili per tutti i gusti', 'f89cab', 'penne_cancellabili.png'),

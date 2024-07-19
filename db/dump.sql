@@ -330,30 +330,6 @@ END
 $$
 DELIMITER ;
 
--- --------------------------------------------------------
-
---
--- Struttura della tabella `preferiti`
---
-
-CREATE TABLE `preferiti` (
-  `id` int(10) UNSIGNED NOT NULL,
-  `utente` int(10) UNSIGNED DEFAULT NULL,
-  `prodotto` int(10) UNSIGNED DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dump dei dati per la tabella `preferiti`
---
-
-INSERT INTO `preferiti` (`id`, `utente`, `prodotto`) VALUES
-(1, 1, 1),
-(2, 1, 5),
-(3, 1, 7),
-(4, 2, 2),
-(5, 2, 4),
-(6, 3, 6),
-(7, 3, 3);
 
 -- --------------------------------------------------------
 
@@ -765,13 +741,6 @@ ALTER TABLE `ordine`
   ADD KEY `ordine_metodo_di_pagamento` (`id_metodo_di_pagamento`),
   ADD KEY `ordine_utente` (`id_utente`);
 
---
--- Indici per le tabelle `preferiti`
---
-ALTER TABLE `preferiti`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `preferiti_utente` (`utente`),
-  ADD KEY `preferiti_prodotto` (`prodotto`);
 
 --
 -- Indici per le tabelle `problema`
@@ -928,12 +897,6 @@ ALTER TABLE `ordine`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT per la tabella `preferiti`
---
-ALTER TABLE `preferiti`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
-
---
 -- AUTO_INCREMENT per la tabella `problema`
 --
 ALTER TABLE `problema`
@@ -1058,13 +1021,6 @@ ALTER TABLE `ordine`
   ADD CONSTRAINT `ordine_indirizzo` FOREIGN KEY (`id_indirizzo`) REFERENCES `indirizzo` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `ordine_metodo_di_pagamento` FOREIGN KEY (`id_metodo_di_pagamento`) REFERENCES `metodo_di_pagamento` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `ordine_utente` FOREIGN KEY (`id_utente`) REFERENCES `utente` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
--- Limiti per la tabella `preferiti`
---
-ALTER TABLE `preferiti`
-  ADD CONSTRAINT `preferiti_prodotto` FOREIGN KEY (`prodotto`) REFERENCES `prodotto` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `preferiti_utente` FOREIGN KEY (`utente`) REFERENCES `utente` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Limiti per la tabella `prodotto`
