@@ -9,6 +9,35 @@ const card = document.getElementById('overlay-card');
 card.style.display = (card.style.display === 'block') ? 'none' : 'block';
 }
 
+/* function createNew(){
+    const quantita = parseFloat(document.getElementById('qt-input').value)
+    const aggiungiButton = document.getElementById('create-button')
+    const variante = parseInt(aggiungiButton.getAttribute('data-id'))
+    $.ajax({
+        url: 'richiesta-produzione-crud.php',
+                    type: 'POST',
+                    data: {
+                        state: 3,
+                        prodotto: variante,
+                        quantita: quantita
+                    },
+                    success: function (response){
+                        console.log('Server response:', response); 
+                        
+                        if (response.success) {
+                            alert('Elemento aggiunto');
+                            location.reload();
+                        } else {
+                            alert('Errore durante l\'operazione: ' + response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    } 
+    })
+} */
+
+
 document.addEventListener('DOMContentLoaded', function() {
     const productSearchInput = document.getElementById('product-search-input');
     const searchResults = document.getElementById('search-results').querySelector('table');
@@ -62,10 +91,13 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 row.innerHTML = `
                                                     <td><img src="inkspire-html/images/${variante.url_immagine}"/ style="width: 40px"></td>
                                                     <td>${variante.colore}</td>
+                                                    
                                                 `;
                                                 row.addEventListener('click', function() {
                                                    tabellaVarianti.style.display = 'none';
                                                    titoloVarianti.style.display = 'none';
+                                                   const gravitaSection = document.getElementById('gravita-div')
+                                                   gravitaSection.style.display = 'block';
                                                    const qtSection = document.getElementById('qt-div')
                                                    qtSection.style.display = 'block';
                                                    const aggiungiButton = document.getElementById('create-button')
@@ -94,4 +126,18 @@ document.addEventListener('DOMContentLoaded', function() {
             searchResults.innerHTML = '';
         }
     });
+
+
+    document.querySelectorAll('#gravita-div .badge').forEach(badge => {
+        badge.addEventListener('click', function() {
+            document.querySelectorAll('#gravita-div .badge').forEach(b => {
+                b.classList.remove('selected');
+            });
+            badge.classList.add('selected');
+            selectedGravita = badge.textContent.trim();
+        });
+    });
+
+
+    
 });

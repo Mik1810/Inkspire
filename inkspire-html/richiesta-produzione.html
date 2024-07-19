@@ -199,19 +199,34 @@
     <div class="close-icon" onclick="toggleCard()">&times;</div>
     <div id="prodotti-div">
         <h5 id="card-title">Seleziona il prodotto:</h5>
-        <input type="text" id="product-search-input" placeholder="Cerca prodotto..." class="nome-input">
+        <input type="text" id="product-search-input" placeholder="Cerca prodotto..." class="custom-input nome-input">
         <div id="search-results">
             <table>
             </table>
         </div>
+    </div>
         <h5 id="seleziona-varianti" style="display: none;">Seleziona la Variante:</h5>
         <div id="varianti-div">
             <table>
             </table>
         </div>
+        <div id="gravita-div" style="display: none;">
+            <h5 id="seleziona-gravita" >Gravità:</h5>
+            <table>
+                <tr>
+                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-danger selectable" >Rosso</span> </td>
+                </tr>
+                <tr>
+                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-orange selectable">Arancione</span> </td>
+                </tr>
+                 <tr>
+                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-warning selectable" >Giallo</span> </td>
+                 </tr>
+            </table>
+        </div>
         <div id="qt-div" style="display: none;">
         <h5 id="seleziona-qt" >Quantità:</h5>
-        <input type="text" id="qt-input" class="qt-input nome-input">
+        <input type="text" id="qt-input" class="qt-input custom-input nome-input">
     <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Salva</button> 
     </div>
 </div>
