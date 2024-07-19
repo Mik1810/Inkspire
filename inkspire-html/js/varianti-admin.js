@@ -167,17 +167,33 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // update immagine
-    document.querySelectorAll('.file-input').forEach(fileInput => {
-        fileInput.addEventListener('change', function(event) {
-          const input = event.target;
-          const file = input.files[0];
-          const row = fileInput.closest('tr');
-          const id = row.getAttribute('data-id');
-          console.log('id: '+id)
-          console.log(file)
+    document.querySelectorAll('.pic-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const id = button.getAttribute('data-id');
+            const fileInput = document.getElementById('file-input-'+id);
+            fileInput.click()
+            
+
+            fileInput.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                const formData = new FormData();
+                formData.append('file', file);
+
+                $.ajax({
+                    url: 'upload.php',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false, 
+                    success: function(response) {
+                        console.log('Server response:', response);
+                      },
+                      error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                      }
+                });
       
-          if (file) {
-            $.ajax({
+             $.ajax({
                 url: 'varianti-admin-crud.php',
                 type: 'POST',
                 data: {
@@ -190,21 +206,21 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     if (response.success) {
                         alert('Caricamento andato a buon fine!');
-                        //location.reload();
+                        location.reload();
                     } else {
-                        alert('Errore durante il caricamento: ' + response.message); // Utilizza response.message invece di json.message
+                        alert('Errore durante il caricamento: ' + response.message); 
                     }
 
                 },
                 error: function (xhr, status, error) {
                     console.error(xhr.responseText);
                 }               
-             })
+             });
 
-          }
         });
       });
       
+    });
       
       
       
