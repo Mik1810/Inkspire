@@ -145,10 +145,9 @@
                       <table class="table table-header-bg">
                         <thead>
                           <tr>
-                            <th>Prodotto</th>
-                            <th>Quantità</th>
                             <th>Data</th>
                             <th class="d-flex justify-content-center">Gravità</th>
+                            <th>Altro</th>
                           </tr>
                         </thead>
                         <tbody id="ticket-table-body">
@@ -156,19 +155,13 @@
                           <[foreach]> 
                           
                     <tr data-id="<[id]>"  data-status="<[stato]>">
-                      <td>
-                        <span>
-                            <img src="inkspire-html/images/<[immagine]>" alt="Anteprima Immagine" id="image-preview" class="image-preview">
-                            <[prodotto]></span>
-                      </td>
-                      <td>
-                        <span><[quantita]></span>
-                      </td>
                 
                     <td> <[data]> </td>
                     
                       <td class="d-flex justify-content-center"><span class="<[badge-color]>" style="font-size: 18px;"><[gravita]></span> </td>
-
+                      <td>
+                        <button class="view-button pink-btn" data-id='<[id]>'>View</button>
+                      </td>
                     </tr>
                     <[/foreach]> 
                         </tbody>
@@ -195,8 +188,20 @@
     <!-- page-body-wrapper ends -->
   </div>
 
+  <!-- Card to view request details -->
   <div class="overlay-card" id="overlay-card">
     <div class="close-icon" onclick="toggleCard()">&times;</div>
+    <h4 class="font-weight-bold text-dark" id="card-title">Riepilogo Richiesta</h4>
+    <p class="font-weight-normal mb-2 text-muted">Data: <span class="data"></span></p>
+    <p class="font-weight-normal mb-2 text-muted">Indirizzo: <span class="gravita"></span></p>
+   
+    <div class="prodotti"> </div>
+</div>
+
+<!-- create new card -->
+
+  <div class="overlay-card" id="create-card">
+    <div class="close-icon" onclick="">&times;</div>
     <div id="prodotti-div">
         <h5 id="card-title">Seleziona il prodotto:</h5>
         <input type="text" id="product-search-input" placeholder="Cerca prodotto..." class="custom-input nome-input">
@@ -204,30 +209,17 @@
             <table>
             </table>
         </div>
-    </div>
-        <h5 id="seleziona-varianti" style="display: none;">Seleziona la Variante:</h5>
-        <div id="varianti-div">
+        <div id="chosen-results">
             <table>
             </table>
         </div>
-        <div id="gravita-div" style="display: none;">
-            <h5 id="seleziona-gravita" >Gravità:</h5>
-            <table>
-                <tr>
-                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-danger selectable" >Rosso</span> </td>
-                </tr>
-                <tr>
-                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-orange selectable">Arancione</span> </td>
-                </tr>
-                 <tr>
-                    <td class="d-flex justify-content-center"><span class="badge badge-pill badge-warning selectable" >Giallo</span> </td>
-                 </tr>
-            </table>
+        </div>
+        
+        <div id="gravita-div">
+            <h5 id="seleziona-gravita" >Gravità:</h5>  
         </div>
         <div id="qt-div" style="display: none;">
-        <h5 id="seleziona-qt" >Quantità:</h5>
-        <input type="text" id="qt-input" class="qt-input custom-input nome-input">
-    <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Salva</button> 
+    <button class="create-button pink-btn" data-id="" id="create-button" onclick="createNew()">Invia</button> 
     </div>
 </div>
 

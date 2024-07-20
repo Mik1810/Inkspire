@@ -14,7 +14,7 @@
     $mysqli = DB::getInstance();
 
     $statement = $mysqli->prepare(
-        "SELECT richiesta_produzione.data_emissione, richiesta_produzione.gravita, prodotto.nome, variante.colore, variante.url_immagine, include.quantita
+        "SELECT richiesta_produzione.id, richiesta_produzione.data_emissione, richiesta_produzione.gravita, prodotto.nome, variante.colore, variante.url_immagine, include.quantita
         FROM richiesta_produzione
         JOIN include ON include.richiesta = richiesta_produzione.id
         JOIN variante on variante.id = include.variante
@@ -28,7 +28,7 @@ $result = $statement->get_result();
 if($result->num_rows > 0 ){
     for($i = 0; $i < $result->num_rows; $i++){
         $row = $result->fetch_assoc();
-
+        $body->setContent("id", $row['id']);
         $body->setContent("immagine", $row['url_immagine']);
         $body->setContent("prodotto", $row['nome'].' - '.$row['colore']);
         $body->setContent("quantita", $row['quantita']);
