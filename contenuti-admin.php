@@ -33,7 +33,6 @@ if ($res->num_rows > 0) {
         $body->setContent("immagine", "inkspire-html/images/" . $row['url_immagine']);
         $body->setContent("testo1", $row['testo_grande']);
         $body->setContent("testo2", $row['testo_piccolo']);
-        $body->setContent("colore", $row['colore']);
 
     }
 }
