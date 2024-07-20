@@ -324,7 +324,6 @@ CREATE TABLE carosello(
     id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     testo_grande VARCHAR(200) NOT NULL,
     testo_piccolo VARCHAR(200),
-    colore  VARCHAR(7) NOT NULL,
     url_immagine VARCHAR(100) NOT NULL
 );
 

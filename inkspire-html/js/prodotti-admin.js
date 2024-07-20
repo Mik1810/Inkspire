@@ -144,6 +144,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Trova il pulsante tramite il suo ID
+    var btnApriPannello = document.getElementById('create-new-category');
+
+    // Trova il pannello che vuoi mostrare
+    var pannello = document.getElementById('overlay-card');
+
+    // Aggiungi un event listener al pulsante
+    btnApriPannello.addEventListener('click', function() {
+        // Cambia lo stile del pannello per renderlo visibile
+        pannello.style.display = 'block';
+    });
+
     // Search
     const searchInput = document.getElementById('search-input');
     const newProductRow = document.getElementById('new-product-row');
@@ -180,4 +192,50 @@ document.addEventListener('DOMContentLoaded', function() {
             window.location.href = 'varianti-admin.php?id=' + id;
         });
     });
+
+    // Opens the tab for the new category
+    document.addEventListener('DOMContentLoaded', function() {
+        var btnApriPannello = document.getElementById('create-new-category');
+    
+        var pannello = document.getElementById('overlay-card');
+    
+        btnApriPannello.addEventListener('click', function() {
+            pannello.style.display = 'block';
+        });
+    });
 });
+
+// Closes the tab for the new category
+function toggleCard() {
+    const categoryCard = document.getElementById('overlay-card');
+    categoryCard.style.display = (categoryCard.style.display === 'block') ? 'none' : 'block';
+}
+
+// Add new category
+function addCategory() {
+    const categoryName = document.getElementById('category-input').value; // Assumendo che l'input abbia l'ID 'category-name-input'
+    if (!categoryName) {
+        alert('Il nome della categoria non può essere vuoto');
+        return;
+    }
+
+    $.ajax({
+        url: 'prodotti-admin-crud.php',
+        type: 'POST',
+        data: {
+            state: 5,
+            nome_categoria: categoryName
+        },
+        success: function(response) {
+            if (response.success) {
+                alert('Categoria aggiunta con successo');
+                location.reload();
+            } else {
+                alert('Errore durante l\'aggiunta della categoria: ' + response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Errore AJAX:', xhr.responseText);
+        }
+    });
+}

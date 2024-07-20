@@ -78,6 +78,12 @@
             </div>
           </div>
           <div class="row">
+            <div class="col-xl-12 grid-margin stretch-card">
+              <li class="nav-item dropdown d-lg-flex d-none">
+                <button type="button" style="background-color: var(--primary-color); width: 200px;" class="custom-file-button" id="create-new-category">+ Aggiungi nuova categoria</button>
+              </li>
+            </div>
+          <div class="row">
             <div class="col-xl-11 grid-margin-lg-0 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
@@ -188,6 +194,18 @@
     </div>
     <!-- page-body-wrapper ends -->
   </div>
+
+  <!-- Pannello pop-up per l'aggiunta di categorie -->
+  <div class="overlay-card" id="overlay-card">
+    <div class="close-icon" onclick="toggleCard()">&times;</div>
+    <h4 class="font-weight-bold text-dark" id="addCategoryCard">Aggiungi categoria</h4>
+    <br>
+    <div class="form-group">
+      <input type="text" class="form-control" id="category-input" placeholder="Inserisci nome qui">
+    </div>
+    <button class="update-button pink-btn" onclick="addCategory()">Aggiungi</button> 
+</div>
+
   <!-- container-scroller -->
   <script  src="inkspire-html/js/prodotti-admin.js"></script>
 </body>

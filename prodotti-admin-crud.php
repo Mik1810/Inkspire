@@ -33,42 +33,51 @@ switch ($_REQUEST['state']) {
         }
         break;
     
-        case 2:
-            $stmt = $mysqli->prepare("INSERT INTO prodotto (nome, categoria, id_venditore) VALUES (?, ?, ?)");
-            $stmt->bind_param('ssi',  $_POST['nome'], $_POST['categoria'], $_POST['venditore_id']);
-            if ($stmt->execute()) {
-                $response['success'] = true;
-            } else {
-                $response['success'] = false;
-                $response['message'] = $stmt->error;
-            }
-            break;
-            
-            case 3:
-                $stmt = $mysqli->prepare("DELETE FROM prodotto WHERE id = ?");
-                $stmt->bind_param('i',  $_POST['id']);
-                if ($stmt->execute()) {
-                    $response['success'] = true;
-                } else {
-                    $response['success'] = false;
-                    $response['message'] = $stmt->error;
-                }
-                break;
+    case 2:
+        $stmt = $mysqli->prepare("INSERT INTO prodotto (nome, categoria, id_venditore) VALUES (?, ?, ?)");
+        $stmt->bind_param('ssi',  $_POST['nome'], $_POST['categoria'], $_POST['venditore_id']);
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
+        
+    case 3:
+        $stmt = $mysqli->prepare("DELETE FROM prodotto WHERE id = ?");
+        $stmt->bind_param('i',  $_POST['id']);
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
 
-                case 4:
-                    
-                    $stmt = $mysqli->prepare("UPDATE prodotto SET descrizione = ? WHERE id = ?");
-                    $stmt->bind_param("si", $_POST['descrizione'], $_POST['id']);
-            
-                    if ($stmt->execute()) {
-                        $response['success'] = true;
-                    } else {
-                        $response['success'] = false;
-                        $response['message'] = $stmt->error;
-                    }
-                    break;
-    
+    case 4:
+        $stmt = $mysqli->prepare("UPDATE prodotto SET descrizione = ? WHERE id = ?");
+        $stmt->bind_param("si", $_POST['descrizione'], $_POST['id']);
 
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
+
+    case 5:
+        $nome_categoria = $_POST['nome_categoria'];
+        $stmt = $mysqli->prepare("INSERT INTO categoria (nome) VALUES (?)");
+        $stmt->bind_param("s", $nome_categoria);
+        if ($stmt->execute()) {
+            $response['success'] = true;
+        } else {
+            $response['success'] = false;
+            $response['message'] = $stmt->error;
+        }
+        break;
 }
 
 header('Content-Type: application/json');
