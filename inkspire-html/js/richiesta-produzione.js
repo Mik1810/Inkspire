@@ -66,10 +66,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <td> ${product.colore}</td>
                             `;
                             row.addEventListener('click', function() {
+    
                                 const selectedProduct = {id_var: product.var, img:  product.url_immagine, nome: product.nome, colore: product.colore}
+                                
                                 const tabellaScelti = document.getElementById('chosen-results').querySelector('table');
-
-                                tabellaScelti.innerHTML = '';
                             
                                 const row = document.createElement('tr');
                                 row.setAttribute('data-id', selectedProduct.id_var);
@@ -77,15 +77,18 @@ document.addEventListener('DOMContentLoaded', function() {
                                 row.innerHTML = `
                                 
                                 <td><img src="inkspire-html/images/${selectedProduct.img}"/ style="width: 40px"></td>
-                                <td> ${selectedProduct.nome}</td>
-                                <td> ${selectedProduct.colore}</td>   
-                                
+                                <td> ${selectedProduct.nome} </td>
+                                <td> ${selectedProduct.colore} </td>
+                                <td><input type="text" id="quantita-input" placeholder="Quantità" class="custom-input quantita-input"></td>   
+                                <td><div class="remove-product">  &times;  </div></td>
                                 `;
 
+                                row.querySelector('.remove-product').addEventListener('click', function() {
+                                    row.remove();
+                                });
+
                                 tabellaScelti.appendChild(row);
-    
-                                        
-                                       
+        
                                
                             });
                             searchResults.appendChild(row);

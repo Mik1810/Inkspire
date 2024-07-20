@@ -43,18 +43,17 @@ switch ($_REQUEST['state']) {
         break;
 
         case 2:
-        /* $stmt = $mysqli->prepare("SELECT id, url_immagine, colore FROM variante WHERE prodotto = ?");
-        $stmt->bind_param("i", $_GET['id']);
+        $stmt = $mysqli->prepare("INSERT INTO richiesta_produzione(id_amministratore, data_emissione, gravita) VALUES (1, ?, ?);
+                                ");
+        $stmt->bind_param(+'ss', $_POST['data'], $_POST['gravita']);
 
         if ($stmt->execute()) {
-            $result = $stmt->get_result();
-            $varianti = $result->fetch_all(MYSQLI_ASSOC);
             $response['success'] = true;
-            $response['varianti'] = $varianti;
+            $response['message'] = 'Inviato con successo';
         } else {
             $response['success'] = false;
-            $response['message'] = $stmt->error;
-        } */
+            $response['message'] = 'Errore durante l\'invio';
+        }
         break;
 
         case 3:
@@ -89,7 +88,7 @@ switch ($_REQUEST['state']) {
             case 4:
                 $search = '%' . $_GET['search'] . '%';
                 $stmt = $mysqli->prepare("SELECT prodotto.id AS prod, codice, nome, variante.id AS var, url_immagine, colore FROM prodotto 
-                JOIN variante ON prodotto.id = variante.id
+                JOIN variante ON prodotto.id = variante.prodotto
                 WHERE codice LIKE ? OR nome LIKE ?");
                 $stmt->bind_param("ss", $search, $search);
 
@@ -103,6 +102,21 @@ switch ($_REQUEST['state']) {
                     $response['message'] = $stmt->error;
                 }
             break;
+
+            case 5:
+                $stmt = $mysqli->prepare("INSERT INTO include(richiesta, variante, quantita) VALUES (?, ?, ?);
+                                        ");
+                $stmt->bind_param("iii", $_POST['id'], $_POST['variante'], $_POST['quantita']);
+        
+                if ($stmt->execute()) {
+                    $response['success'] = true;
+                    $response['message'] = 'Inviato con successo';
+                } else {
+                    $response['success'] = false;
+                    $response['message'] = 'Errore durante l\'invio';
+                }
+                break;
+        
 
 }
 
