@@ -43,13 +43,12 @@ switch ($_REQUEST['state']) {
         break;
 
         case 2:
-        $stmt = $mysqli->prepare("INSERT INTO richiesta_produzione(id_amministratore, data_emissione, gravita) VALUES (1, ?, ?);
-                                ");
-        $stmt->bind_param(+'ss', $_POST['data'], $_POST['gravita']);
+        $stmt = $mysqli->prepare("INSERT INTO richiesta_produzione(id_amministratore, data_emissione, gravita) VALUES (1, ?, ?)");
+        $stmt->bind_param('ss', $_POST['data'], $_POST['gravita']);
 
         if ($stmt->execute()) {
             $response['success'] = true;
-            $response['message'] = 'Inviato con successo';
+            $response['id'] = $stmt->insert_id; 
         } else {
             $response['success'] = false;
             $response['message'] = 'Errore durante l\'invio';
@@ -104,13 +103,11 @@ switch ($_REQUEST['state']) {
             break;
 
             case 5:
-                $stmt = $mysqli->prepare("INSERT INTO include(richiesta, variante, quantita) VALUES (?, ?, ?);
-                                        ");
+                $stmt = $mysqli->prepare("INSERT INTO include(richiesta, variante, quantita) VALUES (?, ?, ?)");
                 $stmt->bind_param("iii", $_POST['id'], $_POST['variante'], $_POST['quantita']);
         
                 if ($stmt->execute()) {
                     $response['success'] = true;
-                    $response['message'] = 'Inviato con successo';
                 } else {
                     $response['success'] = false;
                     $response['message'] = 'Errore durante l\'invio';
