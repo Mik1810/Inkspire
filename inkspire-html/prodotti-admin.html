@@ -80,7 +80,7 @@
           <div class="row">
             <div class="col-xl-12 grid-margin stretch-card">
               <li class="nav-item dropdown d-lg-flex d-none">
-                <button type="button" style="background-color: var(--primary-color); width: 200px;" class="custom-file-button" id="create-new-category">+ Aggiungi nuova categoria</button>
+                <button type="button" style="background-color: var(--primary-color); width: 170px;" class="custom-file-button" id="manage-categories">Gestisci le categorie</button>
               </li>
             </div>
           </div>
@@ -205,6 +205,15 @@
       <input type="text" class="form-control" id="category-input" placeholder="Inserisci nome qui">
     </div>
     <button class="update-button pink-btn" onclick="addCategory()">Aggiungi</button> 
+    <hr>
+    <h4 class="font-weight-bold text-dark" id="deleteCategoryCard">Oppure elimina categoria esistente</h4>
+    <br>
+    <div class="form-group">
+      <select name="category-list" id="category-list" class="form-control">
+        <[opzioni_categoria]>
+      </select>
+    </div>
+    <button class="update-button pink-btn" onclick="deleteCategory()">Elimina</button> 
 </div>
 
   <!-- container-scroller -->

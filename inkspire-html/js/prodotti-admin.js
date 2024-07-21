@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Trova il pulsante tramite il suo ID
-    var btnApriPannello = document.getElementById('create-new-category');
+    var btnApriPannello = document.getElementById('manage-categories');
 
     // Trova il pannello che vuoi mostrare
     var pannello = document.getElementById('overlay-card');
@@ -232,6 +232,35 @@ function addCategory() {
                 location.reload();
             } else {
                 alert('Errore durante l\'aggiunta della categoria: ' + response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Errore AJAX:', xhr.responseText);
+        }
+    });
+}
+
+// Deletes a category
+function deleteCategory() {
+    const category = document.getElementById('category-list').value;
+    if (category == '0') {
+        alert('Selezionare una categoria da eliminare');
+        return;
+    }
+
+    $.ajax({
+        url: 'prodotti-admin-crud.php',
+        type: 'POST',
+        data: {
+            state: 6,
+            nome: category
+        },
+        success: function(response) {
+            if (response.success) {
+                alert('Categoria eliminata con successo');
+                location.reload();
+            } else {
+                alert('ERRORE: ' + response.message);
             }
         },
         error: function(xhr, status, error) {

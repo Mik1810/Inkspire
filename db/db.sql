@@ -51,7 +51,7 @@ CREATE TABLE prodotto (   id INTEGER UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     id_venditore INTEGER UNSIGNED NOT NULL,
     CONSTRAINT prodotto_categoria FOREIGN KEY (categoria)
         REFERENCES categoria (nome)
-        ON DELETE SET NULL ON UPDATE CASCADE,
+        ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT prodotto_venditore FOREIGN KEY (id_venditore)
         REFERENCES venditore (id)
         ON DELETE CASCADE ON UPDATE CASCADE
