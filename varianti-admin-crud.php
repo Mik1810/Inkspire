@@ -24,8 +24,8 @@ switch ($_REQUEST['state']) {
 
     // CREATE (manca immagine)
     case 1:
-        $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES (?, 'url', ?, ?, ?)");
-        $stmt->bind_param('sdii', $_POST['colore'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['prodottoId']);
+        $stmt = $mysqli->prepare("INSERT INTO variante (colore, url_immagine, prezzo, disponibilita, prodotto) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param('ssdii', $_POST['colore'], $_POST['url_immagine'], $_POST['prezzo'], $_POST['disponibilita'], $_POST['prodottoId']);
         if ($stmt->execute()) {
             $response['success'] = true;
         } else {

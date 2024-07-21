@@ -5,7 +5,7 @@
 - [x] Pensa a testimonial
 - [x] Backoffice (tabella carosello e tabella testimonial)
 - [ ] Fetch php tutti i prodotti togli rimetti senza ricaricare 
-- [ ] Lavora su foto (FORSE)
+- [x] Lavora su foto (FORSE)
 - [x] Aggiungi bottone ordini
 - [x] CRUD Promozioni
 - [x] Rispondere ai Ticket

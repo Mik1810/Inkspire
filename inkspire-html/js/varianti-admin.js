@@ -36,6 +36,53 @@ document.addEventListener('DOMContentLoaded', function() {
         const newRow = document.getElementById('new-variante-row');
         newRow.style.display = '';
 
+        const button = document.getElementById('pic-btn-new')
+        button.addEventListener('click', function(){
+            const fileInput = document.getElementById('file-input')
+            fileInput.click()
+
+            fileInput.addEventListener('change', function(event){
+                const file = event.target.files[0];
+                const formData = new FormData();
+                formData.append('file', file);
+
+                $.ajax({
+                    url: 'upload.php',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false, 
+                    success: function(response) {
+                        console.log('Server response:', response);
+
+                        try {
+                            const jsonResponse = JSON.parse(response);
+                            if (jsonResponse.success) {
+                                const filePath = jsonResponse.file_path;
+                                console.log('File path:', filePath);
+
+                                const imagePreview = document.getElementById('image-preview');
+                                imagePreview.src = filePath;
+
+                                const fileName = filePath.split('/').pop();
+                                console.log('File name:', fileName);
+
+                                newRow.setAttribute('data-file-path', fileName);
+
+                            } else {
+                                alert('Errore durante il caricamento: ' + jsonResponse.message);
+                            }
+                        } catch (error) {
+                            console.error('Errore durante il parsing della risposta:', error);
+                        }
+                      },
+                      error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                      }
+                });
+            })
+        })
+
         addSaveEvent(newRow.querySelector('.save-btn'));
         addDeleteEvent(newRow.querySelector('.fa-times'));
     });
@@ -47,14 +94,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const prezzo = parseFloat(row.querySelector('.prezzo-input').value);
             const disponibilita = row.querySelector('.disponibilita-input').value;
             const prodottoId = row.getAttribute('data-id');
-            //const url_immagine = 'url';
+            const url = row.getAttribute('data-file-path');
+            
+
             $.ajax({
                 url: 'varianti-admin-crud.php',
                 type: 'POST',
                 data: {
                     state: 1,
                     colore: colore,
-                   // url_immagine: url_immagine,
+                   url_immagine: url,
                    prezzo: prezzo,
                    disponibilita: disponibilita,
                    prodottoId: prodottoId
@@ -85,6 +134,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const coloreInput = row.querySelector('.colore-input');
             const prezzoInput = row.querySelector('.prezzo-input');
             const dispoInput = row.querySelector('.disponibilita-input');
+    
+            row.setAttribute('data-file-path', '')
+            row.querySelector('.image-preview').src = '';
+
 
             if (coloreInput) coloreInput.value = '';
             if (prezzoInput) prezzoInput.value = '';
