@@ -8,9 +8,6 @@ error_reporting(E_ALL);
 
 require "include/config.inc.php";
 require "include/db.inc.php";
-require "include/auth.inc.php";
-require "include/utils.inc.php";
-require "include/template2.inc.php";
 
 // Risposta per la fetch di AJAX
 if(isset($_POST['category'])) {
@@ -47,5 +44,3 @@ if(isset($_POST['category'])) {
     
     exit;
 }
-
-?>

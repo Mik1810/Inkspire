@@ -439,6 +439,7 @@ $(document).ready(function() {
 
             success: function (response) {
                 console.log("Tickets fetched...")
+                console.log(response)
                 populate_page_tickets(response)
             },
 
