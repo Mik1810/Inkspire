@@ -89,16 +89,20 @@ switch ($_REQUEST['state']) {
     // Cancellazione di un problema esistente
     case 4:
         $id = $_POST['id'];
-        $stmt = $mysqli->prepare("DELETE FROM problema WHERE id = ?");
+        $stmt = DB::getInstance()->prepare("DELETE FROM problema WHERE id = ?");
         $stmt->bind_param("i", $id);
-        if ($stmt->execute()) {
+        try {
+            $stmt->execute();
             $response['success'] = true;
-        } else {
+        } catch (mysqli_sql_exception $e) {
             $response['success'] = false;
-            $response['message'] = $stmt->error;
+            if ($e->getCode() == 1451) {
+                $response['message'] = "impossibile eliminare il problema, è associato a dei ticket";
+            } else {
+                $response['message'] = $stmt->error;
+            }
         }
         break;
-
 }
 
 header('Content-Type: application/json');

@@ -203,7 +203,7 @@ function deleteProblem() {
                 alert('Problema eliminato con successo');
                 location.reload();
             } else {
-                alert('Errore durante l\'eliminazione del problema: ' + response.message);
+                alert('ERRORE: ' + response.message);
             }
         },
         error: function(xhr, status, error) {
