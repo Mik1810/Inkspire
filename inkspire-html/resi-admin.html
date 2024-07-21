@@ -136,6 +136,13 @@
               <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Richieste di reso</h4>
+                    <div class="form-inline">
+                        <label class="text-muted mr-3" for="order-sort">Mostra</label>
+                        <select class="form-control" id="order-sort">
+                            <option value="tutti">Tutti</option>
+                            <option value="In elaborazione">In elaborazione</option>
+                        </select>
+                    </div>
                     <div class="table-responsive mt-3">
                       <table class="table table-header-bg">
                         <thead>
@@ -153,11 +160,11 @@
                             <th>Altro</th>
                           </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="table-body">
                           
                           <[foreach]> 
                           
-                    <tr data-id="">
+                    <tr data-id="<[id]>" data-status="<[stato]>">
                       <td>
                         <span class="codice-input"><[codice]></span>
                       </td>
@@ -201,22 +208,21 @@
     <div class="close-icon" onclick="toggleCard()">&times;</div>
     <h4 class="font-weight-bold text-dark" id="card-title"></h4>
     <p class="font-weight-normal mb-2 text-muted">Utente: <span class="utente"></span></p>
-    <p class="font-weight-normal mb-2 text-muted">Indirizzo: <span class="indirizzo"></span></p>
     <p class="font-weight-normal mb-2 text-muted">Destinatario: <span class="destinatario"></span></p>
     <p class="font-weight-normal mb-2 text-muted">Importo: <span class="importo"></span></p>
+    <div class="prodotti"> </div>
     <p class="font-weight-normal mb-2 text-muted">Stato:
         <select id="stato">
             <option value="In elaborazione">In elaborazione</option>
-            <option value="In consegna">In consegna</option>
-            <option value="Consegnato">Consegnato</option>
+            <option value="Accettato">Accettato</option>
+            <option value="Rifiutato">Rifiutato</option>
         </select>
     </p>
-    <div class="prodotti"> </div>
     <button class="update-button pink-btn" onclick="updateStatus()">Aggiorna</button> 
 </div>
 
   <!-- container-scroller -->
-  <script  src="inkspire-html/js/ordini-admin.js"></script>
+  <script  src="inkspire-html/js/resi-admin.js"></script>
   <!-- base:js -->
   <script src="js/vendor.bundle.base.js"></script>
   <!-- endinject -->
