@@ -213,7 +213,7 @@ function toggleCard() {
 
 // Add new category
 function addCategory() {
-    const categoryName = document.getElementById('category-input').value; // Assumendo che l'input abbia l'ID 'category-name-input'
+    const categoryName = document.getElementById('category-input').value;
     if (!categoryName) {
         alert('Il nome della categoria non può essere vuoto');
         return;

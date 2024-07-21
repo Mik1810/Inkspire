@@ -22,7 +22,7 @@
     $options = "<option value='0' disabled selected>Seleziona un problema</option>";
 
     // Opzioni della tendina
-    $statement = DB::getInstance()->prepare('SELECT id, nome FROM problema');
+    $statement = DB::getInstance()->prepare('SELECT id, nome FROM problema ORDER BY id');
     $statement->execute();
     $result = $statement->get_result();
     while($row = $result->fetch_assoc()) {

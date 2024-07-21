@@ -104,11 +104,25 @@ document.addEventListener('DOMContentLoaded', function() {
         
     }); 
 
+    
+    var btnApriPannello2 = document.getElementById('manage-problems');
+
+    var pannello2 = document.getElementById('overlay-card-problem');
+
+    btnApriPannello2.addEventListener('click', function() {
+        pannello2.style.display = 'block';
+    });
+
 });
 
 function toggleCard() {
     const ordineCard = document.getElementById('overlay-card');
     ordineCard.style.display = (ordineCard.style.display === 'block') ? 'none' : 'block';
+}
+
+function toggleCardProblems() {
+    const problemCard = document.getElementById('overlay-card-problem');
+    problemCard.style.display = (problemCard.style.display === 'block') ? 'none' : 'block';
 }
 
 
@@ -140,5 +154,60 @@ function updateStatus() {
     
 }
 
+// Adds new problem
+function addProblem() {
+    const problem = document.getElementById('problem-input').value;
+    if (!problem) {
+        alert('Il problema non può essere vuoto');
+        return;
+    }
 
+    $.ajax({
+        url: 'ticket-admin-crud.php',
+        type: 'POST',
+        data: {
+            state: 3,
+            problema: problem
+        },
+        success: function(response) {
+            if (response.success) {
+                alert('Problema aggiunto con successo');
+                location.reload();
+            } else {
+                alert('Errore durante l\'aggiunta del problema: ' + response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Errore AJAX:', xhr.responseText);
+        }
+    });
+}
 
+// Deletes a problem
+function deleteProblem() {
+    const problem = document.getElementById('problem-list').value;
+    if (problem == '0') {
+        alert('Selezionare un problema da eliminare');
+        return;
+    }
+
+    $.ajax({
+        url: 'ticket-admin-crud.php',
+        type: 'POST',
+        data: {
+            state: 4,
+            id: problem
+        },
+        success: function(response) {
+            if (response.success) {
+                alert('Problema eliminato con successo');
+                location.reload();
+            } else {
+                alert('Errore durante l\'eliminazione del problema: ' + response.message);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Errore AJAX:', xhr.responseText);
+        }
+    });
+}
