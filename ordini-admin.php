@@ -35,34 +35,6 @@ if($result->num_rows > 0 ){
 
 $body->setContent("sideBar", $sideBar->get());
 
-$response = [];
-
-if (!isset($_REQUEST['state'])) {
-    $_REQUEST['state'] = 0;
-}
-
-switch ($_REQUEST['state']) {
-    case 0:
-        break;
-    
-    //devo cambiare e finire
-    case 1:
-        $id = $_POST['id'];
-        $stmt = $mysqli->prepare(
-                                "SELECT * FROM ordine
-                                WHERE id = ?
-                                ");
-        $stmt->bind_param('i',  $id);
-        if ($stmt->execute()) {
-            $response['success'] = true;
-        } else {
-            $response['success'] = false;
-            $response['message'] = $stmt->error;
-        }
-        break;
-       
-        
-    }
 
     $body->close();
 

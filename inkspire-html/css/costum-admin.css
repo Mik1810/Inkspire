@@ -387,3 +387,7 @@ textarea{
 .width50px{
   width: 50px;
 }
+
+.pointer{
+  cursor: pointer;
+}

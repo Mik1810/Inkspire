@@ -101,6 +101,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             const row = document.createElement('tr');
                             row.setAttribute('data-id', product.id);
                             row.classList.add('custom-table-row');
+                            row.classList.add('pointer');
+
                             row.innerHTML = `
                                 <td>${product.codice} -</td>
                                 <td> ${product.nome}</td>
@@ -129,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 const row = document.createElement('tr');
                                                 row.setAttribute('data-id', variante.id);
                                                 row.classList.add('custom-table-row');
+                                                row.classList.add('pointer');
                                                 row.innerHTML = `
                                                     <td><img src="inkspire-html/images/${variante.url_immagine}"/ style="width: 40px"></td>
                                                     <td>${variante.colore}</td>
