@@ -28,7 +28,7 @@ $(document).ready(function() {
         const pagina = $('#page').text();
         console.log(pagina)
         $.ajax({
-            url: 'shop.php',
+            url: 'shop.php?',
             type: 'POST',
             data: {
                 category: categoria,

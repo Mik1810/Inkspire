@@ -36,6 +36,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [ ] Rimuovere visualizzazione cvv da account.js
 - [ ] Modificare il modo in cui si verifica se un utente è loggato (fare chiamata al server "logged-in" potrebbe aiutarmi)
 - [ ] rimuovere nome e cognome da indirizzo nell'ER
+- [ ] cambiare filtro sui prodotti (shop.js) farlo in Get
 
 # Giulia
 - [x] Info personali: gestire gli indirizzi e le carte associati all'utente
