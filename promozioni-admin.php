@@ -13,7 +13,7 @@
     $sideBar = new Template("side-bar");
 
     $statement = DB::getInstance()->prepare(
-        "SELECT promozione.id, prodotto.codice, variante.colore, variante.prezzo, promozione.prezzo_nuovo
+        "SELECT promozione.id, prodotto.codice, variante.colore, variante.prezzo, variante.url_immagine, promozione.prezzo_nuovo
         FROM promozione
         JOIN variante on promozione.prodotto = variante.id
         JOIN prodotto on variante.prodotto = prodotto.id 
@@ -32,6 +32,8 @@
             $body->setContent("prezzo",  $row['prezzo']);
             $body->setContent("prezzo-nuovo",  $row['prezzo_nuovo']);
             $body->setContent("id", $row['id']);
+            $body->setContent("immagine",  $row['url_immagine']);
+
         }
     }
 
