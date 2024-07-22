@@ -2,7 +2,7 @@
     function updateDescrizione(event) {
         let target = event.target;
         const id = target.getAttribute('data-id')
-        const descrizione = target.parentNode.querySelector('#descrizione-input').value;  
+        const descrizione = target.parentNode.querySelector('#descrizione-input').value.trim();  
         
         $.ajax({
             url: 'prodotti-admin-crud.php',
@@ -14,7 +14,7 @@
             },
             success: function (response){
                 console.log('Server response:', response); 
-                
+                console.log('descr: ', descrizione, 'fine')
                     if (response.success) {
                         alert('Descrizione aggiornata');
                     } else {

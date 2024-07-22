@@ -79,10 +79,12 @@
             <div class="col-sm-12 mb-4 mb-xl-0">
               <h4 class="font-weight-bold text-dark"><[prodotto]></h4>
               
-              <textarea id="descrizione-input" class="descrizione-input font-weight-normal mb-2 text-muted width100px" data-id="<[prodottoId]>">
+              <div class="display-grid">
+              <textarea id="descrizione-input" class="col1 form-text-area" data-id="<[prodottoId]>">
                 <[descrizione]>
               </textarea>
-              <button class="pink-btn" id="descrizione-btn" onclick="updateDescrizione(event)" data-id="<[prodottoId]>">Aggiorna</button>
+              <button class="col2 pink-btn" id="descrizione-btn" onclick="updateDescrizione(event)" data-id="<[prodottoId]>">Aggiorna</button>
+            </div>
 
             </div>
             
