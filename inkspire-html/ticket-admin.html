@@ -132,10 +132,18 @@
             </div>
           </div>
           <div class="row">
+            <div class="col-xl-12 grid-margin stretch-card">
+              <li class="nav-item dropdown d-lg-flex d-none">
+                <button type="button" style="background-color: var(--primary-color); width: 150px;" class="custom-file-button" id="manage-problems">Gestisci i problemi</button>
+              </li>
+            </div>
+          </div>
+          <div class="row">
             <div class="col-xl-11 grid-margin-lg-0 grid-margin stretch-card">
               <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">Ticket</h4>
+                    
                     <!-- Category selector -->
     
                     <div class="form-inline">
@@ -216,6 +224,26 @@
 
 
     <button class="update-button disabled-btn" data-id="" id="update-button" onclick="updateStatus()">Rispondi</button> 
+</div>
+
+<!-- Pannello pop-up per la gestione dei problemi -->
+<div class="overlay-card-problem" id="overlay-card-problem">
+  <div class="close-icon" onclick="toggleCardProblems()">&times;</div>
+  <h4 class="font-weight-bold text-dark" id="addProblemCard">Aggiungi problema</h4>
+  <br>
+  <div class="form-group">
+    <input type="text" class="form-control" id="problem-input" placeholder="Inserisci nome qui">
+  </div>
+  <button class="update-button pink-btn" onclick="addProblem()">Aggiungi</button> 
+  <hr>
+  <h4 class="font-weight-bold text-dark" id="deleteProblemCard">Oppure elimina problema esistente</h4>
+  <br>
+  <div class="form-group">
+    <select name="problem-list" id="problem-list" class="form-control">
+      <[opzioni_problema]>
+    </select>
+  </div>
+  <button class="update-button pink-btn" onclick="deleteProblem()">Elimina</button> 
 </div>
 
   <!-- container-scroller -->
