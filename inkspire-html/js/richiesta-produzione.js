@@ -52,6 +52,8 @@ card.style.display = (card.style.display === 'block') ? 'none' : 'block';
                                 const row = document.createElement('tr');
                                 row.setAttribute('data-id', product.id);
                                 row.classList.add('custom-table-row');
+                                row.classList.add('pointer');
+
                                 row.innerHTML = `
                                     <td><img src="inkspire-html/images/${product.url_immagine}" style="width: 40px"></td>
                                     <td>${product.nome}</td>
