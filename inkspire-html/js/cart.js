@@ -175,7 +175,12 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(async () => {
             const address_id = document.querySelector("#address-select").value
             await save_shipping_method()
-            window.location.href = `payment.php?address_id=${address_id}`
+            if(address_id === 0 || address_id === "0") {
+                alert("Non sei loggato!");
+                window.location.href = `cart.php`
+            } else{
+                window.location.href = `payment.php?address_id=${address_id}`
+            }
         }, 3000);
     }
 
