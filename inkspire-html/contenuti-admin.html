@@ -135,7 +135,25 @@ textarea{
 </head>
 <body>
     <div class="container-scroller">
+      <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row" style="background: #f4f7fa;">
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
+          <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"></a>
+        </div>
+        <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+          <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+            
+          </button>
+          <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item dropdown d-flex">
+              <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" href="logout.php">
+               <i style="font-size: 32px;" class="fa fa-sign-out"></i>
+              </a>
+            </li>  
+          </ul>
+  
+        </div>
         
+      </nav>
         <!-- partial -->
         <div class="container-fluid page-body-wrapper">
           <!-- partial:partials/_sidebar.html -->
@@ -254,14 +272,7 @@ textarea{
 
             </div>
             <!-- content-wrapper ends -->
-            <!-- partial:partials/_footer.html -->
-            <footer class="footer">
-              <div class="d-sm-flex justify-content-center justify-content-sm-between">
-                <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
-                <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap dashboard templates</a> from Bootstrapdash.com</span>
-              </div>
-            </footer>
-            <!-- partial -->
+
           </div>
           <!-- main-panel ends -->
         </div>
@@ -273,24 +284,7 @@ textarea{
 
   <!-- container-scroller -->
   <script  src="inkspire-html/js/contenuti-admin.js"></script>
-  <!-- base:js -->
-  <script src="js/vendor.bundle.base.js"></script>
-  <!-- endinject -->
-  <!-- Plugin js for this page-->
-  <!-- End plugin js for this page-->
-  <!-- inject:js -->
-  <script src="js/off-canvas.js"></script>
-  <script src="js/hoverable-collapse.js"></script>
-  <script src="js/template.js"></script>
-  <!-- endinject -->
-  <!-- plugin js for this page -->
-  <script src="js/Chart.min.js"></script>
-  <script src="js/jquery.barrating.min.js"></script>
-  <!-- End plugin js for this page -->
-  <!-- Custom js for this page-->
-  <script src="js/dashboard.js"></script>
-  <!-- End custom js for this page
-  <script src="inkspire-html/js/prodotti-admin.js"></script>-->
+
 </body>
 
 </html>

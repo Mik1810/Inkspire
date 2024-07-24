@@ -88,7 +88,8 @@ switch ($_REQUEST['state']) {
                 $search = '%' . $_GET['search'] . '%';
                 $stmt = $mysqli->prepare("SELECT prodotto.id AS prod, codice, nome, variante.id AS var, url_immagine, colore FROM prodotto 
                 JOIN variante ON prodotto.id = variante.prodotto
-                WHERE codice LIKE ? OR nome LIKE ?");
+                WHERE codice LIKE ? OR nome LIKE ?
+                LIMIT 4");
                 $stmt->bind_param("ss", $search, $search);
 
                 if ($stmt->execute()) {

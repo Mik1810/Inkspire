@@ -77,6 +77,24 @@ if($result_venditori->num_rows > 0) {
         $venditori_options .= "<option value='$venditore_id'>$venditore_nome</option>";
     }
 }
+
+// Genera dinamicamente la select per l'eliminazione delle categorie
+
+// Titolo del menu a tendina, non selezionabile
+$options = "<option value='0' disabled selected>Seleziona una categoria</option>";
+
+// Opzioni della tendina
+$statement = DB::getInstance()->prepare('SELECT nome FROM categoria');
+$statement->execute();
+$result = $statement->get_result();
+while($row = $result->fetch_assoc()) {
+    $options .= "<option value='{$row['nome']}'>{$row['nome']}</option>";
+}
+
+// Mi serve per fare il controllo dopo
+$categoria = $_POST['nome'] ?? 0;
+
+$body->setContent("opzioni_categoria", $options);
 $body->setContent("foreach_venditori", $venditori_options);
 
 $body->setContent("sideBar", $sideBar->get());

@@ -41,6 +41,19 @@
       <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center" style="background-color: var(--primary-color);">
         <a class="navbar-brand brand-logo-mini" href="admin_dashboard.php"><img src="images/logo-mini.svg" alt="logo"/></a>
       </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+          
+        </button>
+        <ul class="navbar-nav navbar-nav-right">
+          <li class="nav-item dropdown d-flex">
+            <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" href="logout.php">
+             <i style="font-size: 32px;" class="fa fa-sign-out"></i>
+            </a>
+          </li>  
+        </ul>
+
+      </div>
       
     </nav>
     <!-- partial -->
@@ -95,14 +108,7 @@
           </div>
         </div>
         <!-- content-wrapper ends -->
-        <!-- partial:partials/_footer.html -->
-        <footer class="footer">
-          <div class="d-sm-flex justify-content-center justify-content-sm-between">
-            <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
-            <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/" target="_blank">Bootstrap dashboard templates</a> from Bootstrapdash.com</span>
-          </div>
-        </footer>
-        <!-- partial -->
+        
       </div>
       <!-- main-panel ends -->
     </div>
@@ -123,20 +129,21 @@
 
   <div class="overlay-card" id="create-card">
     <div class="close-icon" id="close-button">&times;</div>
-    <div id="prodotti-div">
+    <div id="prodotti-div" class="margin-bottom">
         <h5 id="card-title">Seleziona il prodotto:</h5>
         <input type="text" id="product-search-input" placeholder="Cerca prodotto..." class="custom-input nome-input">
         <div id="search-results">
             <table>
             </table>
         </div>
-        <div id="chosen-results">
+        <div class="divider"></div>
+        <div id="chosen-results" class="margin-bottom">
             <table>
             </table>
         </div>
         </div>
         
-        <div id="gravita-div">
+        <div id="gravita-div" class="margin-bottom">
             <h5 id="seleziona-gravita" >Gravità:</h5>  
             <select class="form-select">
                 <option value="Giallo">Giallo</option>

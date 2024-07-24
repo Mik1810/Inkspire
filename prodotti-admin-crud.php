@@ -67,6 +67,7 @@ switch ($_REQUEST['state']) {
         }
         break;
 
+    // Aggiunta di una categoria
     case 5:
         $nome_categoria = $_POST['nome_categoria'];
         $stmt = $mysqli->prepare("INSERT INTO categoria (nome) VALUES (?)");
@@ -76,6 +77,24 @@ switch ($_REQUEST['state']) {
         } else {
             $response['success'] = false;
             $response['message'] = $stmt->error;
+        }
+        break;
+
+    // Cancellazione di una categoria esistente
+    case 6:
+        $nome = $_POST['nome'];
+        $stmt = DB::getInstance()->prepare("DELETE FROM categoria WHERE nome = ?");
+        $stmt->bind_param("s", $nome);
+        try {
+            $stmt->execute();
+            $response['success'] = true;
+        } catch (mysqli_sql_exception $e) {
+            $response['success'] = false;
+            if ($e->getCode() == 1451) {
+                $response['message'] = "impossibile eliminare la categoria, è associata a dei prodotti";
+            } else {
+                $response['message'] = $stmt->error;
+            }
         }
         break;
 }

@@ -49,6 +49,7 @@ e riepilogo (guardare link inviato su whatsapp)
 - [x] Modifica ticket nel db (mettere identificativo, data, risposta)
 - [x] Far funzionare i ticket e trova template ticket
 - [x] Visualizzazione dei ticket in account
+- [ ] Controllare le chiavi primarie nell'ER
 
 Da pensarci in seguito:
 - [ ] Italianizzare e cambiare scritte why (nella home)
