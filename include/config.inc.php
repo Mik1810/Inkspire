@@ -3,9 +3,9 @@
     $config['skin'] = "inkspire-html";
     $config['dashboard'] = "admin";
 
-    $config['user'] = "root";
-    $config['password'] = "";
+    $config['user'] = "inkspire";
+    $config['password'] = "inkspire";
     $config['host'] = "localhost";
-    $config['dbname'] = "inkspire";
+    $config['dbname'] = "Inkspire";
 
 ?>
